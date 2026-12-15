@@ -1,0 +1,168 @@
+{
+  "name": "Benchmark przepustowości CPU symulatora Impuls R0",
+  "provenance": "ARTEFAKT_EKSPERYMENTU",
+  "protocol": {
+    "repeats": 5,
+    "sims_per_repeat": 2000,
+    "warmup_sims": 50,
+    "steps": 128,
+    "record_frames": false,
+    "workload_word12_hex": "0xB4D",
+    "workload_active_bits": 7
+  },
+  "environment": {
+    "utc_timestamp": "2026-12-15T22:28:25.834340Z",
+    "os": "Windows-11-10.0.26300-SP0",
+    "os_system": "Windows",
+    "os_release": "11",
+    "os_machine": "AMD64",
+    "cpu_model": "Intel(R) Core(TM) Ultra 9 275HX",
+    "cpu_cores": 24,
+    "python_version": "3.12.10",
+    "python_implementation": "CPython",
+    "python_executable": "C:\\Users\\User\\Desktop\\impuls\\.venv\\Scripts\\python.exe",
+    "git_commit": "a33b2a3f90c30f5d9cc79978d9eec82d781f1c9d",
+    "git_origin_main": "a33b2a3f90c30f5d9cc79978d9eec82d781f1c9d",
+    "git_head_synced_with_origin_main": true,
+    "git_branch_status": "## main...origin/main",
+    "git_remotes": [
+      "origin\thttps://github.com/olga-zydziak-repo/impuls.git (fetch)",
+      "origin\thttps://github.com/olga-zydziak-repo/impuls.git (push)"
+    ],
+    "dirty": true
+  },
+  "benchmarks": {
+    "25x15_rys1_zegar_pamiec": {
+      "label": "Plansza 25x15 (rys1_zegar_pamiec)",
+      "width": 25,
+      "height": 15,
+      "edge_count": 31,
+      "output_pulses_B": 59,
+      "simulate_bitboard": {
+        "repeats": 5,
+        "sims_per_repeat": 2000,
+        "steps": 128,
+        "repeat_seconds": [
+          0.109785,
+          0.135864,
+          0.133069,
+          0.149936,
+          0.129993
+        ],
+        "repeat_sims_per_sec": [
+          18217.38,
+          14720.56,
+          15029.84,
+          13339.04,
+          15385.46
+        ],
+        "median_seconds": 0.133069,
+        "min_seconds": 0.109785,
+        "max_seconds": 0.149936,
+        "range_seconds": 0.04015,
+        "stdev_seconds": 0.014448,
+        "median_sims_per_sec": 15029.84,
+        "min_sims_per_sec": 13339.04,
+        "max_sims_per_sec": 18217.38,
+        "range_sims_per_sec": 4878.33,
+        "median_us_per_sim": 66.53
+      },
+      "simulate_reference": {
+        "repeats": 5,
+        "sims_per_repeat": 2000,
+        "steps": 128,
+        "repeat_seconds": [
+          0.684136,
+          0.657291,
+          0.636138,
+          0.689748,
+          0.678338
+        ],
+        "repeat_sims_per_sec": [
+          2923.39,
+          3042.79,
+          3143.97,
+          2899.61,
+          2948.38
+        ],
+        "median_seconds": 0.678338,
+        "min_seconds": 0.636138,
+        "max_seconds": 0.689748,
+        "range_seconds": 0.05361,
+        "stdev_seconds": 0.022157,
+        "median_sims_per_sec": 2948.38,
+        "min_sims_per_sec": 2899.61,
+        "max_sims_per_sec": 3143.97,
+        "range_sims_per_sec": 244.36,
+        "median_us_per_sim": 339.17
+      },
+      "speedup_bitboard_over_reference": 5.1
+    },
+    "10x8_loop12": {
+      "label": "Plansza 10x8 (pętla 12-krokowa)",
+      "width": 10,
+      "height": 8,
+      "edge_count": 18,
+      "output_pulses_B": 66,
+      "simulate_bitboard": {
+        "repeats": 5,
+        "sims_per_repeat": 2000,
+        "steps": 128,
+        "repeat_seconds": [
+          0.14355,
+          0.120988,
+          0.107037,
+          0.100056,
+          0.128356
+        ],
+        "repeat_sims_per_sec": [
+          13932.47,
+          16530.63,
+          18685.18,
+          19988.75,
+          15581.7
+        ],
+        "median_seconds": 0.120988,
+        "min_seconds": 0.100056,
+        "max_seconds": 0.14355,
+        "range_seconds": 0.043493,
+        "stdev_seconds": 0.017257,
+        "median_sims_per_sec": 16530.63,
+        "min_sims_per_sec": 13932.47,
+        "max_sims_per_sec": 19988.75,
+        "range_sims_per_sec": 6056.28,
+        "median_us_per_sim": 60.49
+      },
+      "simulate_reference": {
+        "repeats": 5,
+        "sims_per_repeat": 2000,
+        "steps": 128,
+        "repeat_seconds": [
+          0.473154,
+          0.52756,
+          0.502371,
+          0.548077,
+          0.523399
+        ],
+        "repeat_sims_per_sec": [
+          4226.95,
+          3791.04,
+          3981.12,
+          3649.12,
+          3821.18
+        ],
+        "median_seconds": 0.523399,
+        "min_seconds": 0.473154,
+        "max_seconds": 0.548077,
+        "range_seconds": 0.074923,
+        "stdev_seconds": 0.028429,
+        "median_sims_per_sec": 3821.18,
+        "min_sims_per_sec": 3649.12,
+        "max_sims_per_sec": 4226.95,
+        "range_sims_per_sec": 577.83,
+        "median_us_per_sim": 261.7
+      },
+      "speedup_bitboard_over_reference": 4.33
+    }
+  }
+}

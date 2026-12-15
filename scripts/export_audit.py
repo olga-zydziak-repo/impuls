@@ -14,7 +14,7 @@ try:
 except ImportError:
     from env_info import collect_env_info  # type: ignore[no-redef]
 
-TEXT_SUFFIXES = frozenset({".py", ".md", ".toml", ".json"})
+TEXT_SUFFIXES = frozenset({".py", ".md", ".toml", ".json", ".html", ".css", ".js"})
 TEXT_FILENAMES = frozenset({".gitignore"})
 
 

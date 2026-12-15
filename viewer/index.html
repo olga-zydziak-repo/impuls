@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Impuls R0 — Stół Laboratoryjny</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <span class="brand-title">IMPULS <span class="brand-tag">R0 LAB</span></span>
+        <span class="brand-sub">Symulator mikroświata • reguła <code>exactly_one</code></span>
+      </div>
+
+      <div class="controls-row">
+        <label class="field">
+          <span>Preset</span>
+          <select id="preset-select"></select>
+        </label>
+
+        <label class="field">
+          <span>Artefakt (<code>artifacts/</code>)</span>
+          <select id="artifact-select"></select>
+        </label>
+
+        <label class="field">
+          <span>Scenariusz wejściowy</span>
+          <select id="scenario-select"></select>
+        </label>
+
+        <button id="btn-random-word" class="btn btn-secondary" type="button" title="Wylosuj nowe słowo 12-bitowe na porcie A (t=0..11)">
+          Losuj 12-bit
+        </button>
+      </div>
+    </header>
+
+    <section id="provenance-banner" class="provenance-banner prov-wzorcowy">
+      <div class="prov-left">
+        <span id="provenance-badge" class="prov-badge">PRESET WZORCOWY</span>
+        <span id="modified-badge" class="prov-badge prov-modified hidden">EDYCJA LOKALNA</span>
+        <span id="circuit-title" class="circuit-title">—</span>
+      </div>
+      <div id="circuit-desc" class="circuit-desc">Ładowanie układu…</div>
+    </section>
+
+    <main class="workspace">
+      <section class="panel board-panel">
+        <div class="panel-header">
+          <div class="tool-group" role="group" aria-label="Narzędzia edycji planszy">
+            <button id="tool-disable" class="btn btn-tool active" type="button">
+              Wyłącz/włącz pole (<code>disabled</code>)
+            </button>
+            <button id="tool-arrow" class="btn btn-tool" type="button">
+              Dodaj/usuń strzałkę
+            </button>
+            <button id="btn-toggle-control" class="btn btn-secondary" type="button" disabled>
+              Przełącz pole kontrolne
+            </button>
+            <button id="btn-reset-circuit" class="btn btn-secondary" type="button">
+              Przywróć układ
+            </button>
+          </div>
+
+          <div class="sim-actions">
+            <span id="pending-badge" class="pending-badge hidden">Niezsymulowane zmiany</span>
+            <button id="btn-resimulate" class="btn btn-primary" type="button">
+              Symuluj ponownie
+            </button>
+          </div>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="grid-canvas" aria-label="Plansza 2D symulatora Impuls"></canvas>
+        </div>
+
+        <div class="board-footer">
+          <div class="legend">
+            <span class="legend-item"><i class="swatch sw-active"></i>Aktywne pole (<code>1</code>)</span>
+            <span class="legend-item"><i class="swatch sw-collision"></i>Kolizja (<code>&ge;2</code>, wygaszenie)</span>
+            <span class="legend-item"><i class="swatch sw-disabled"></i>Pole wyłączone (<code>disabled</code>)</span>
+            <span class="legend-item"><i class="swatch sw-input"></i>Wejście (<code>A</code>, <code>RESET</code>)</span>
+            <span class="legend-item"><i class="swatch sw-output"></i>Czujnik (<code>B</code>)</span>
+          </div>
+          <div id="hover-readout" class="hover-readout">Najedź na pole lub użyj narzędzia edycji.</div>
+        </div>
+      </section>
+
+      <aside class="panel telemetry-panel">
+        <h2>Stan kroku i telemetria</h2>
+
+        <div class="time-controls">
+          <div class="time-readout">
+            <span class="time-label">Krok</span>
+            <span id="step-counter" class="time-value">t = 0 / 127</span>
+          </div>
+
+          <div class="transport-row">
+            <button id="btn-play" class="btn btn-primary" type="button">Play</button>
+            <button id="btn-prev" class="btn btn-secondary" type="button">Krok -1</button>
+            <button id="btn-next" class="btn btn-secondary" type="button">Krok +1</button>
+            <button id="btn-reset-time" class="btn btn-secondary" type="button">Reset (t=0)</button>
+          </div>
+
+          <label class="speed-control">
+            <span>Prędkość: <strong id="speed-label">8 kroków/s</strong></span>
+            <input id="speed-slider" type="range" min="1" max="30" value="8" />
+          </label>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="metric-label">Aktywne w t</span>
+            <span id="stat-active-now" class="metric-value">0</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Kolizje w t</span>
+            <span id="stat-collisions-now" class="metric-value metric-danger">0</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Krawędzie</span>
+            <span id="stat-edges" class="metric-value">0</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Wyłączone</span>
+            <span id="stat-disabled" class="metric-value metric-warn">0</span>
+          </div>
+        </div>
+
+        <div class="detail-box">
+          <h3>Kolizje w bieżącym kroku</h3>
+          <div id="collisions-list" class="mono-box">Brak</div>
+        </div>
+
+        <div class="detail-box">
+          <h3>Impulsy na czujniku B (0..127)</h3>
+          <div id="output-pulses" class="mono-box">—</div>
+        </div>
+
+        <div class="detail-box">
+          <h3>Tryb strzałki — skrót</h3>
+          <p class="hint-text">
+            W trybie <strong>Dodaj/usuń strzałkę</strong> przeciągnij myszą z pola na sąsiednie pole ortogonalne
+            (lub kliknij źródło, a potem sąsiada), a następnie kliknij <strong>Symuluj ponownie</strong>.
+          </p>
+        </div>
+
+        <div id="status-banner" class="status-banner hidden"></div>
+      </aside>
+    </main>
+
+    <section class="panel scope-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Oscyloskop czasowy (<code>0..127</code>)</h2>
+          <p class="scope-hint">
+            Kliknij oś czasu lub wiersz wyjścia, aby ustawić krok <code>t</code>. Kliknij wiersz wejścia (<code>A</code>, <code>RESET</code>), aby przełączyć bit <code>0/1</code> i natychmiast przeliczyć przebieg.
+          </p>
+        </div>
+        <div id="scope-summary" class="scope-summary"></div>
+      </div>
+
+      <div class="scope-stage">
+        <canvas id="scope-canvas" aria-label="Oscyloskop szpilek czasowych"></canvas>
+      </div>
+    </section>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

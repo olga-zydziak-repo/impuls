@@ -22,9 +22,12 @@ source .venv/bin/activate
 |---|---|---|
 | `inventor/` | **STREFA SWOBODNA** | Kod nowych modułów badawczych i metod rozwijanych w bieżącej nodze. |
 | `judges/` | **STREFA NIETYKALNA** | Zamrożeni sędziowie, zbiory konfirmacyjne i testy regresji werdyktów (zakaz modyfikacji przez wykonawcę metody w trakcie nogi). |
-| `artifacts/` | Wyniki | Surowe artefakty JSON z przebiegów eksperymentalnych. |
+| `sim/` | Symulator bazowy `R0` | Silnik fizyki `Impuls` (`simulate_reference` i `simulate_bitboard`) oraz presety (`sim/presets.py`). |
+| `tests/` | Testy weryfikacyjne | Testy jednostkowe wierności fizyki R0 i test dymny API wizualizatora (`tests/test_sim_r0.py`). |
+| `viewer/` | Wizualizator laboratoryjny | Interfejs HTML5/CSS/Canvas/JS z planszą 2D i oscyloskopem czasowym `0..127`. |
+| `artifacts/` | Wyniki | Surowe artefakty JSON z przebiegów eksperymentalnych i benchmarków (`artifacts/bench_r0_sim.json`). |
 | `docs/legs/` | Dokumentacja nóg | Dokumenty `RECON_`, `PRE_`, `ANEKS_`, `DZIENNIK_`, `RAPORT_`, `ERRATUM_`. |
-| `scripts/` | Narzędzia | Skrypty uruchomieniowe, odtwarzalności (`env_info.py`) i eksportu do audytu (`export_audit.py`). |
+| `scripts/` | Narzędzia | Skrypty uruchomieniowe (`run_viewer.py`, `bench_sim.py`), odtwarzalności (`env_info.py`) i eksportu audytu (`export_audit.py`). |
 | `audit_out/` | Ignorowane (`.gitignore`) | Wygenerowane migawki audytowe (`AUDIT_SNAPSHOT.txt`, `impuls_repo.zip`). |
 | `raw_archives/` | Ignorowane (`.gitignore`) | Archiwa źródłowe przeniesione po rozpakowaniu (np. `.zip`). |
 
@@ -37,6 +40,22 @@ Generowanie migawki środowiska i paczki do audytu zewnętrznego (Windows PowerS
 ```
 
 (W środowisku POSIX: `.venv/bin/python scripts/export_audit.py`.)
+
+## Testy R0, benchmark CPU i wizualizator laboratoryjny
+
+- Testy jednostkowe fizyki i API:
+  ```powershell
+  .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+  ```
+- Benchmark przepustowości CPU (`artifacts/bench_r0_sim.json`):
+  ```powershell
+  .\.venv\Scripts\python.exe scripts/bench_sim.py
+  ```
+- Przeglądarkowy stół laboratoryjny (serwer lokalny na `http://127.0.0.1:8765/`):
+  ```powershell
+  .\.venv\Scripts\python.exe scripts/run_viewer.py --host 127.0.0.1 --port 8765
+  ```
+  (W środowisku POSIX: `.venv/bin/python scripts/run_viewer.py --host 127.0.0.1 --port 8765`.)
 
 ## Procedura zakończenia etapu (obowiązkowy `git push`)
 
@@ -56,6 +75,7 @@ Każdy etap pracy inżynierskiej kończy się stałą sekwencją trzech kroków 
 - `KATALOG_NOG.md` — wykaz nóg badawczych oraz sekcja `Parking` z wyzwalaczami powrotu.
 - `KSIEGA_PREDYKCJI.md` — predykcje zapisywane przed przebiegami konfirmacyjnymi i ich rozliczenie.
 - `docs/legs/RECON_00_SETUP.md` — raport ze stanu bazowego środowiska i repozytorium.
+- `docs/legs/RAPORT_R0_SIM_VIEWER.md` — raport weryfikacji fizyki R0, benchmarku CPU i wizualizatora.
 
 ## Twarde niezmienniki projektu
 
