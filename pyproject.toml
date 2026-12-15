@@ -1,0 +1,10 @@
+[project]
+name = "impuls-inventor"
+version = "0.1.0"
+description = "Impuls / Inventor — odtwarzalne środowisko badawcze z rozdziałem metody i sędziego"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+gnn = ["torch>=2.2"]
