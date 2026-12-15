@@ -61,7 +61,9 @@ def build_audit_export(repo_root: Path | None = None) -> tuple[Path, Path]:
     zip_path = audit_dir / "impuls_repo.zip"
 
     env_info = collect_env_info(root)
-    status_rc, status_out, status_err = _run_git_text(["status", "--short"], root)
+    remote_rc, remote_out, remote_err = _run_git_text(["remote", "-v"], root)
+    origin_rc, origin_out, _ = _run_git_text(["rev-parse", "--verify", "origin/main"], root)
+    status_rc, status_out, status_err = _run_git_text(["status", "--short", "--branch"], root)
     log_rc, log_out, log_err = _run_git_text(["log", "-n", "5", "--stat"], root)
     tracked_files = _list_tracked_files(root)
 
@@ -81,7 +83,21 @@ def build_audit_export(repo_root: Path | None = None) -> tuple[Path, Path]:
     lines.append("=== ENV INFO (scripts/env_info.py) ===")
     lines.append(json.dumps(env_info, indent=2, ensure_ascii=False))
     lines.append("")
-    lines.append("=== GIT STATUS (--short) ===")
+    lines.append("=== GIT REMOTE (-v) ===")
+    if remote_rc != 0:
+        lines.append(f"(git remote failed: {remote_err})")
+    elif remote_out:
+        lines.append(remote_out)
+    else:
+        lines.append("(no remotes configured)")
+    lines.append("")
+    lines.append("=== GIT ORIGIN/MAIN (rev-parse origin/main) ===")
+    if origin_rc == 0 and origin_out.strip():
+        lines.append(origin_out.strip())
+    else:
+        lines.append("(origin/main not found)")
+    lines.append("")
+    lines.append("=== GIT STATUS (--short --branch) ===")
     if status_rc != 0:
         lines.append(f"(git status failed: {status_err})")
     elif status_out:

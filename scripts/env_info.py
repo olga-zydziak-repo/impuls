@@ -81,8 +81,19 @@ def collect_env_info(repo_root: Path | None = None) -> dict[str, Any]:
     commit_rc, commit_out = _run_git(["rev-parse", "HEAD"], root)
     git_commit: str | None = commit_out.strip() if commit_rc == 0 and commit_out.strip() else None
 
+    origin_rc, origin_out = _run_git(["rev-parse", "--verify", "origin/main"], root)
+    git_origin_main: str | None = origin_out.strip() if origin_rc == 0 and origin_out.strip() else None
+
     status_rc, status_out = _run_git(["status", "--porcelain"], root)
     dirty: bool | None = bool(status_out) if status_rc == 0 else None
+
+    branch_rc, branch_out = _run_git(["status", "--short", "--branch"], root)
+    git_branch_status: str | None = (
+        branch_out.splitlines()[0] if branch_rc == 0 and branch_out else None
+    )
+
+    remote_rc, remote_out = _run_git(["remote", "-v"], root)
+    git_remotes: list[str] = remote_out.splitlines() if remote_rc == 0 and remote_out else []
 
     return {
         "utc_timestamp": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
@@ -96,6 +107,12 @@ def collect_env_info(repo_root: Path | None = None) -> dict[str, Any]:
         "python_implementation": platform.python_implementation(),
         "python_executable": sys.executable,
         "git_commit": git_commit,
+        "git_origin_main": git_origin_main,
+        "git_head_synced_with_origin_main": (
+            git_commit is not None and git_origin_main is not None and git_commit == git_origin_main
+        ),
+        "git_branch_status": git_branch_status,
+        "git_remotes": git_remotes,
         "dirty": dirty,
     }
 

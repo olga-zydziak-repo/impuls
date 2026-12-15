@@ -38,6 +38,18 @@ Generowanie migawki środowiska i paczki do audytu zewnętrznego (Windows PowerS
 
 (W środowisku POSIX: `.venv/bin/python scripts/export_audit.py`.)
 
+## Procedura zakończenia etapu (obowiązkowy `git push`)
+
+Każdy etap pracy inżynierskiej kończy się stałą sekwencją trzech kroków (w podanej kolejności):
+
+1. `git commit` ze zwięzłym opisem zmian.
+2. Nieinteraktywne wypchnięcie gałęzi `main` na zdalne `origin`:
+   - POSIX: `GIT_TERMINAL_PROMPT=0 git push -u origin main`
+   - Windows PowerShell: `$env:GIT_TERMINAL_PROMPT='0'; git push -u origin main`
+3. Uruchomienie eksportera audytu **dopiero po udanym `git push`**, aby `audit_out/AUDIT_SNAPSHOT.txt` potwierdzał synchronizację `HEAD` z `origin/main`:
+   - POSIX: `.venv/bin/python scripts/export_audit.py`
+   - Windows PowerShell: `.\.venv\Scripts\python.exe scripts/export_audit.py`
+
 ## Księgi projektu
 
 - `KSIEGA_TWIERDZEN.md` — rejestr twierdzeń, artefaktów, zakresów pomiaru i statusów.

@@ -46,3 +46,9 @@ Sprawdzono działanie `scripts/env_info.py` wewnątrz `.venv` — skrypt zwraca 
 
 - Szkielet repozytorium, środowisko Python `3.12.10`, księgi projektu oraz eksporter audytowy są gotowe do przyjęcia bazowego kodu symulatora `R0` lub rozpoczęcia fazy `RECON` kolejnej nogi.
 - Dopóki kod symulatora `R0` nie zostanie dostarczony do repozytorium, żadne twierdzenia dotyczące symulatora, odtwarzalności `wynik.json` ani wydajności CPU nie mogą uzyskać statusu `PASS`.
+
+## 6. Aktualizacja `SETUP_01_GIT_PUSH` (zdalne `origin` i status `Impuls_Model_01`)
+
+- **Zdalne repozytorium**: skonfigurowano `origin` na `https://github.com/olga-zydziak-repo/impuls.git` i zweryfikowano nieinteraktywny dostęp (`GIT_TERMINAL_PROMPT=0 git ls-remote origin`, kod wyjścia `0`, zdalne repozytorium początkowo puste).
+- **Procedura audytowa**: wpisano do `README.md` obowiązkową sekwencję zakończenia etapu (`git commit` → `GIT_TERMINAL_PROMPT=0 git push -u origin main` → `export_audit.py`) oraz rozszerzono `scripts/env_info.py` i `scripts/export_audit.py` o `git remote -v`, `git status --short --branch` i `git rev-parse origin/main`.
+- **Status prototypu `R0`/`R1`**: ponowna kontrola katalogu roboczego potwierdziła brak `Impuls_Model_01.zip`, `Impuls_Model/`, `demo.py` oraz `wynik.json`. Repozytorium oczekuje jeszcze na import kodu bazowego symulatora `Impuls_Model_01` lub decyzję o jego implementacji od zera.
