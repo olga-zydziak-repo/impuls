@@ -17,6 +17,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from sim.grid import DEFAULT_STEPS, Circuit, _normalize_inputs  # noqa: E402
 from sim.presets import list_presets  # noqa: E402
+from sim.tours import list_tours  # noqa: E402
 
 VIEWER_DIR = REPO_ROOT / "viewer"
 ARTIFACTS_DIR = REPO_ROOT / "artifacts"
@@ -31,6 +32,20 @@ STATIC_CONTENT_TYPES = {
 MAX_POST_BYTES = 2 * 1024 * 1024
 
 
+OPTIONAL_ARTIFACT_FIELDS = (
+    "zones",
+    "story",
+    "discovered_bricks",
+    "readout_windows",
+    "expected_outputs",
+    "expected_rule",
+    "judge_demo",
+    "attempt_info",
+    "provenance_note",
+    "cell_notes",
+)
+
+
 def _list_artifacts(artifacts_dir: Path) -> list[dict[str, Any]]:
     if not artifacts_dir.is_dir():
         return []
@@ -42,6 +57,7 @@ def _list_artifacts(artifacts_dir: Path) -> list[dict[str, Any]]:
         loadable = False
         provenance = "ARTEFAKT_EKSPERYMENTU"
         title = path.name
+        attempt_info = None
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
             if isinstance(data, dict):
@@ -54,18 +70,21 @@ def _list_artifacts(artifacts_dir: Path) -> list[dict[str, Any]]:
                     provenance = data["provenance"].strip()
                 if isinstance(data.get("name"), str) and data["name"].strip():
                     title = data["name"].strip()
+                if isinstance(data.get("attempt_info"), dict):
+                    attempt_info = data["attempt_info"]
         except (OSError, ValueError):
             kind = "invalid"
-        entries.append(
-            {
-                "filename": path.name,
-                "title": title,
-                "provenance": provenance,
-                "kind": kind,
-                "loadable": loadable,
-                "size_bytes": path.stat().st_size,
-            }
-        )
+        entry: dict[str, Any] = {
+            "filename": path.name,
+            "title": title,
+            "provenance": provenance,
+            "kind": kind,
+            "loadable": loadable,
+            "size_bytes": path.stat().st_size,
+        }
+        if attempt_info is not None:
+            entry["attempt_info"] = attempt_info
+        entries.append(entry)
     return entries
 
 
@@ -175,6 +194,10 @@ def _make_handler(
                 presets_data = [spec.to_dict() for spec in list_presets()]
                 self._send_json(HTTPStatus.OK, {"presets": presets_data})
                 return
+            if path == "/api/tours":
+                tours_data = [spec.to_dict() for spec in list_tours()]
+                self._send_json(HTTPStatus.OK, {"tours": tours_data})
+                return
             if path == "/api/artifacts":
                 self._send_json(
                     HTTPStatus.OK, {"artifacts": _list_artifacts(artifacts_dir)}
@@ -196,11 +219,22 @@ def _make_handler(
                         HTTPStatus.BAD_REQUEST, {"error": f"Failed to parse artifact: {exc}"}
                     )
                     return
+                artifact_provenance = (
+                    str(data.get("provenance")).strip()
+                    if isinstance(data, dict) and isinstance(data.get("provenance"), str) and data.get("provenance").strip()
+                    else "ARTEFAKT_EKSPERYMENTU"
+                )
+                rich_meta = (
+                    {k: data[k] for k in OPTIONAL_ARTIFACT_FIELDS if k in data}
+                    if isinstance(data, dict)
+                    else {}
+                )
                 self._send_json(
                     HTTPStatus.OK,
                     {
                         "filename": raw_name,
-                        "provenance": "ARTEFAKT_EKSPERYMENTU",
+                        "provenance": artifact_provenance,
+                        "meta": rich_meta,
                         "data": data,
                     },
                 )

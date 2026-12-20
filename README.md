@@ -22,9 +22,9 @@ source .venv/bin/activate
 |---|---|---|
 | `inventor/` | **STREFA SWOBODNA** | Kod nowych modułów badawczych i metod rozwijanych w bieżącej nodze. |
 | `judges/` | **STREFA NIETYKALNA** | Zamrożeni sędziowie, zbiory konfirmacyjne i testy regresji werdyktów (zakaz modyfikacji przez wykonawcę metody w trakcie nogi). |
-| `sim/` | Symulator bazowy `R0` | Silnik fizyki `Impuls` (`simulate_reference` i `simulate_bitboard`) oraz presety (`sim/presets.py`). |
-| `tests/` | Testy weryfikacyjne | Testy jednostkowe wierności fizyki R0 i test dymny API wizualizatora (`tests/test_sim_r0.py`). |
-| `viewer/` | Wizualizator laboratoryjny | Interfejs HTML5/CSS/Canvas/JS z planszą 2D i oscyloskopem czasowym `0..127`. |
+| `sim/` | Symulator bazowy `R0` | Silnik fizyki `Impuls` (`simulate_reference` i `simulate_bitboard`), presety (`sim/presets.py`) oraz sceny poglądowe (`sim/tours.py`). |
+| `tests/` | Testy weryfikacyjne | Testy jednostkowe wierności fizyki R0 (`tests/test_sim_r0.py`) oraz scen poglądowych i API (`tests/test_viewer_tours.py`). |
+| `viewer/` | Wizualizator „Stół Odkryć” | Interfejs HTML5/CSS/Canvas/JS (Tryb Przyjazny z 3 Aktami, kafelkami wzoru i werdyktem Sędziego + Tryb Inżynierski z oscyloskopem `0..127`). |
 | `artifacts/` | Wyniki | Surowe artefakty JSON z przebiegów eksperymentalnych i benchmarków (`artifacts/bench_r0_sim.json`). |
 | `docs/legs/` | Dokumentacja nóg | Dokumenty `RECON_`, `PRE_`, `ANEKS_`, `DZIENNIK_`, `RAPORT_`, `ERRATUM_`. |
 | `scripts/` | Narzędzia | Skrypty uruchomieniowe (`run_viewer.py`, `bench_sim.py`), odtwarzalności (`env_info.py`) i eksportu audytu (`export_audit.py`). |
@@ -76,6 +76,7 @@ Każdy etap pracy inżynierskiej kończy się stałą sekwencją trzech kroków 
 - `KSIEGA_PREDYKCJI.md` — predykcje zapisywane przed przebiegami konfirmacyjnymi i ich rozliczenie.
 - `docs/legs/RECON_00_SETUP.md` — raport ze stanu bazowego środowiska i repozytorium.
 - `docs/legs/RAPORT_R0_SIM_VIEWER.md` — raport weryfikacji fizyki R0, benchmarku CPU i wizualizatora.
+- `docs/legs/RAPORT_R0B_FRIENDLY_VIEWER.md` — raport przebudowy wizualizatora na „Stół Odkryć” i porządków audytowych ksiąg R0.
 
 ## Twarde niezmienniki projektu
 

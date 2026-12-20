@@ -3,113 +3,199 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Impuls R0 — Stół Laboratoryjny</title>
+  <title>IMPULS — Stół Odkryć</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
-<body>
+<body class="mode-friendly">
   <div class="app-shell">
     <header class="topbar">
       <div class="brand-block">
-        <span class="brand-title">IMPULS <span class="brand-tag">R0 LAB</span></span>
-        <span class="brand-sub">Symulator mikroświata • reguła <code>exactly_one</code></span>
+        <span class="brand-title">IMPULS <span class="brand-tag">STÓŁ ODKRYĆ</span></span>
+        <span class="brand-sub">Przegląd prawdziwej fizyki symulatora (reguła: dokładnie jeden impuls)</span>
       </div>
 
-      <div class="controls-row">
-        <label class="field">
-          <span>Preset</span>
+      <div class="topbar-controls">
+        <div class="view-switcher" role="group" aria-label="Przełącznik widoku">
+          <span class="switcher-label">Widok:</span>
+          <button id="view-friendly" class="switch-btn active" type="button">Przyjazny</button>
+          <button id="view-engineering" class="switch-btn" type="button">Inżynierski</button>
+        </div>
+
+        <label class="field compact-field">
+          <span>Klasyczne presety (25×15)</span>
           <select id="preset-select"></select>
         </label>
 
-        <label class="field">
-          <span>Artefakt (<code>artifacts/</code>)</span>
+        <label class="field compact-field">
+          <span>Artefakty (<code>artifacts/</code>)</span>
           <select id="artifact-select"></select>
         </label>
-
-        <label class="field">
-          <span>Scenariusz wejściowy</span>
-          <select id="scenario-select"></select>
-        </label>
-
-        <button id="btn-random-word" class="btn btn-secondary" type="button" title="Wylosuj nowe słowo 12-bitowe na porcie A (t=0..11)">
-          Losuj 12-bit
-        </button>
       </div>
     </header>
 
-    <section id="provenance-banner" class="provenance-banner prov-wzorcowy">
-      <div class="prov-left">
-        <span id="provenance-badge" class="prov-badge">PRESET WZORCOWY</span>
-        <span id="modified-badge" class="prov-badge prov-modified hidden">EDYCJA LOKALNA</span>
-        <span id="circuit-title" class="circuit-title">—</span>
-      </div>
-      <div id="circuit-desc" class="circuit-desc">Ładowanie układu…</div>
+    <section class="acts-section" aria-label="Ścieżka 3 Aktów odkrywania">
+      <div id="acts-bar" class="acts-grid"></div>
+
+      <article id="story-card" class="story-card prov-pogladowy">
+        <div class="story-head">
+          <div class="story-badges">
+            <span id="provenance-badge" class="prov-badge">PRZYKŁAD POGLĄDOWY R0</span>
+            <span id="modified-badge" class="prov-badge prov-modified hidden">EDYCJA LOKALNA</span>
+            <span id="provenance-note" class="prov-note">
+              Scena poglądowa na prawdziwej fizyce symulatora (agent Inventor nie został jeszcze uruchomiony)
+            </span>
+          </div>
+          <h1 id="story-title" class="story-title">O co tu chodzi?</h1>
+        </div>
+        <p id="story-text" class="story-text">Ładowanie sceny…</p>
+        <div id="scenario-buttons" class="scenario-buttons"></div>
+      </article>
     </section>
 
     <main class="workspace">
-      <section class="panel board-panel">
-        <div class="panel-header">
-          <div class="tool-group" role="group" aria-label="Narzędzia edycji planszy">
-            <button id="tool-disable" class="btn btn-tool active" type="button">
-              Wyłącz/włącz pole (<code>disabled</code>)
-            </button>
-            <button id="tool-arrow" class="btn btn-tool" type="button">
-              Dodaj/usuń strzałkę
-            </button>
-            <button id="btn-toggle-control" class="btn btn-secondary" type="button" disabled>
-              Przełącz pole kontrolne
-            </button>
-            <button id="btn-reset-circuit" class="btn btn-secondary" type="button">
-              Przywróć układ
-            </button>
+      <div class="main-column">
+        <section class="panel board-panel">
+          <div class="panel-header">
+            <div class="tool-group" role="group" aria-label="Tryb myszy na planszy">
+              <button id="tool-inspect" class="btn btn-tool active" type="button">
+                Podgląd i wyjaśnienie
+              </button>
+              <button id="tool-disable" class="btn btn-tool" type="button">
+                Zablokuj pole
+              </button>
+              <button id="tool-arrow" class="btn btn-tool" type="button">
+                Rysuj strzałkę
+              </button>
+            </div>
+
+            <div class="board-options">
+              <label class="checkbox-label">
+                <input id="chk-show-zones" type="checkbox" checked />
+                <span>Pokaż nazwy klocków</span>
+              </label>
+              <button id="btn-toggle-control" class="btn btn-secondary" type="button" disabled>
+                Przełącz pole kontrolne
+              </button>
+              <button id="btn-reset-circuit" class="btn btn-secondary" type="button">
+                Przywróć układ
+              </button>
+            </div>
           </div>
 
-          <div class="sim-actions">
-            <span id="pending-badge" class="pending-badge hidden">Niezsymulowane zmiany</span>
-            <button id="btn-resimulate" class="btn btn-primary" type="button">
-              Symuluj ponownie
-            </button>
+          <div class="canvas-stage">
+            <canvas id="grid-canvas" aria-label="Plansza 2D symulatora Impuls"></canvas>
           </div>
-        </div>
 
-        <div class="canvas-stage">
-          <canvas id="grid-canvas" aria-label="Plansza 2D symulatora Impuls"></canvas>
-        </div>
-
-        <div class="board-footer">
-          <div class="legend">
-            <span class="legend-item"><i class="swatch sw-active"></i>Aktywne pole (<code>1</code>)</span>
-            <span class="legend-item"><i class="swatch sw-collision"></i>Kolizja (<code>&ge;2</code>, wygaszenie)</span>
-            <span class="legend-item"><i class="swatch sw-disabled"></i>Pole wyłączone (<code>disabled</code>)</span>
-            <span class="legend-item"><i class="swatch sw-input"></i>Wejście (<code>A</code>, <code>RESET</code>)</span>
-            <span class="legend-item"><i class="swatch sw-output"></i>Czujnik (<code>B</code>)</span>
+          <div id="live-commentary" class="live-commentary">
+            <span class="commentary-tag">Co dzieje się w kroku <strong id="commentary-step">t = 0</strong></span>
+            <span id="commentary-text" class="commentary-text">Ładowanie symulacji…</span>
           </div>
-          <div id="hover-readout" class="hover-readout">Najedź na pole lub użyj narzędzia edycji.</div>
-        </div>
-      </section>
 
-      <aside class="panel telemetry-panel">
-        <h2>Stan kroku i telemetria</h2>
+          <div class="board-footer">
+            <div class="legend">
+              <span class="legend-item"><i class="swatch sw-active"></i>Impuls (<code>1</code>)</span>
+              <span class="legend-item"><i class="swatch sw-collision"></i>Kolizja (&ge;2 impulsy → wygaszenie)</span>
+              <span class="legend-item"><i class="swatch sw-disabled"></i>Zablokowane pole</span>
+              <span class="legend-item"><i class="swatch sw-input"></i>Wejście (<code>A</code>, <code>RESET</code>)</span>
+              <span class="legend-item"><i class="swatch sw-output"></i>Czujnik (<code>B</code>)</span>
+            </div>
+            <div id="hover-readout" class="hover-readout">Kliknij pole na planszy, aby zobaczyć jego rolę.</div>
+          </div>
+        </section>
 
-        <div class="time-controls">
+        <section class="panel patterns-panel">
+          <div class="patterns-header">
+            <div>
+              <h2>Wizualne kafelki wzoru i okrążenia na czujniku <code>B</code></h2>
+              <p class="patterns-sub">
+                Jasny kafelek = <strong>1</strong> (impuls), ciemny = <strong>0</strong> (cisza). Kliknij kafelek wejścia, aby zmienić wzór na żywo.
+              </p>
+            </div>
+            <div class="pattern-actions">
+              <button id="btn-random-word" class="btn btn-secondary" type="button">Losuj inny wzór</button>
+              <button id="btn-single-pulse" class="btn btn-secondary" type="button">Tylko 1 impuls</button>
+            </div>
+          </div>
+
+          <div id="judge-verdict-box" class="judge-verdict hidden">
+            <div class="judge-verdict-head">
+              <span id="judge-verdict-pill" class="verdict-pill verdict-pass">ZALICZONE ✓</span>
+              <strong id="judge-verdict-summary"></strong>
+            </div>
+            <p id="judge-requirement-text" class="judge-requirement"></p>
+          </div>
+
+          <div class="strip-block">
+            <div class="strip-label-row">
+              <span class="strip-title">Wysłany wzór na wejściu <code>A</code> (kroki 0–11)</span>
+              <span id="input-word-info" class="strip-meta">Kliknij kafelek, by przełączyć 0/1</span>
+            </div>
+            <div id="input-tiles" class="tiles-row"></div>
+          </div>
+
+          <div id="reset-strip-block" class="strip-block hidden">
+            <div class="strip-label-row">
+              <span class="strip-title">Sygnał Hamulca <code>RESET</code></span>
+              <span id="reset-info" class="strip-meta"></span>
+            </div>
+            <div id="reset-summary-bar" class="reset-summary-bar"></div>
+          </div>
+
+          <div class="laps-block">
+            <div class="strip-label-row">
+              <span class="strip-title">Co odebrał czujnik <code>B</code> (okrążenie po okrążeniu)</span>
+              <span class="strip-meta">Kliknij dowolny kafelek, aby skoczyć do tego kroku czasu</span>
+            </div>
+            <div id="output-laps" class="laps-list"></div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="side-column">
+        <section class="panel time-panel">
+          <h2>Sterowanie czasem</h2>
           <div class="time-readout">
-            <span class="time-label">Krok</span>
+            <span class="time-label">Aktualny krok</span>
             <span id="step-counter" class="time-value">t = 0 / 127</span>
           </div>
 
           <div class="transport-row">
             <button id="btn-play" class="btn btn-primary" type="button">Play</button>
+            <button id="btn-reset-time" class="btn btn-secondary" type="button">Od początku</button>
             <button id="btn-prev" class="btn btn-secondary" type="button">Krok -1</button>
             <button id="btn-next" class="btn btn-secondary" type="button">Krok +1</button>
-            <button id="btn-reset-time" class="btn btn-secondary" type="button">Reset (t=0)</button>
           </div>
 
           <label class="speed-control">
-            <span>Prędkość: <strong id="speed-label">8 kroków/s</strong></span>
-            <input id="speed-slider" type="range" min="1" max="30" value="8" />
+            <span>Prędkość animacji: <strong id="speed-label">6 kroków/s</strong></span>
+            <input id="speed-slider" type="range" min="1" max="30" value="6" />
           </label>
-        </div>
+        </section>
 
-        <div class="metrics-grid">
+        <section class="panel inspector-panel">
+          <h2>Wyjaśnienie klikniętego pola</h2>
+          <div id="inspector-card" class="inspector-card">
+            Kliknij dowolne pole lub kolorowy klocek na planszy — pokażę po polsku, co robi ta część układu.
+          </div>
+        </section>
+
+        <section class="panel bricks-panel">
+          <h2>Biblioteka Odkrytych Klocków</h2>
+          <div id="bricks-list" class="bricks-list"></div>
+        </section>
+
+        <div id="status-banner" class="status-banner hidden"></div>
+      </aside>
+    </main>
+
+    <details id="engineering-details" class="panel engineering-details">
+      <summary class="engineering-summary">
+        <span>Szczegóły inżynierskie i oscyloskop czasowy (<code>0..127</code>)</span>
+        <span id="scope-summary" class="scope-summary"></span>
+      </summary>
+
+      <div class="engineering-body">
+        <div class="eng-metrics-row">
           <div class="metric-card">
             <span class="metric-label">Aktywne w t</span>
             <span id="stat-active-now" class="metric-value">0</span>
@@ -128,43 +214,26 @@
           </div>
         </div>
 
-        <div class="detail-box">
-          <h3>Kolizje w bieżącym kroku</h3>
-          <div id="collisions-list" class="mono-box">Brak</div>
+        <div class="eng-lists-row">
+          <div class="detail-box">
+            <h3>Kolizje w bieżącym kroku</h3>
+            <div id="collisions-list" class="mono-box">Brak</div>
+          </div>
+          <div class="detail-box">
+            <h3>Lista impulsów czujnika B (0..127)</h3>
+            <div id="output-pulses" class="mono-box">—</div>
+          </div>
         </div>
 
-        <div class="detail-box">
-          <h3>Impulsy na czujniku B (0..127)</h3>
-          <div id="output-pulses" class="mono-box">—</div>
-        </div>
+        <p class="scope-hint">
+          Kliknij oś czasu lub wiersz wyjścia, aby ustawić krok <code>t</code>. Kliknij wiersz wejścia (<code>A</code>, <code>RESET</code>), aby przełączyć bit <code>0/1</code> i natychmiast przeliczyć przebieg.
+        </p>
 
-        <div class="detail-box">
-          <h3>Tryb strzałki — skrót</h3>
-          <p class="hint-text">
-            W trybie <strong>Dodaj/usuń strzałkę</strong> przeciągnij myszą z pola na sąsiednie pole ortogonalne
-            (lub kliknij źródło, a potem sąsiada), a następnie kliknij <strong>Symuluj ponownie</strong>.
-          </p>
+        <div class="scope-stage">
+          <canvas id="scope-canvas" aria-label="Oscyloskop szpilek czasowych"></canvas>
         </div>
-
-        <div id="status-banner" class="status-banner hidden"></div>
-      </aside>
-    </main>
-
-    <section class="panel scope-panel">
-      <div class="panel-header">
-        <div>
-          <h2>Oscyloskop czasowy (<code>0..127</code>)</h2>
-          <p class="scope-hint">
-            Kliknij oś czasu lub wiersz wyjścia, aby ustawić krok <code>t</code>. Kliknij wiersz wejścia (<code>A</code>, <code>RESET</code>), aby przełączyć bit <code>0/1</code> i natychmiast przeliczyć przebieg.
-          </p>
-        </div>
-        <div id="scope-summary" class="scope-summary"></div>
       </div>
-
-      <div class="scope-stage">
-        <canvas id="scope-canvas" aria-label="Oscyloskop szpilek czasowych"></canvas>
-      </div>
-    </section>
+    </details>
   </div>
 
   <script src="/app.js"></script>
