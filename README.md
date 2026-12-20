@@ -79,6 +79,8 @@ Każdy etap pracy inżynierskiej kończy się stałą sekwencją trzech kroków 
 - `docs/legs/RAPORT_R0B_FRIENDLY_VIEWER.md` — raport przebudowy wizualizatora na „Stół Odkryć” i porządków audytowych ksiąg R0.
 - `docs/legs/PRE_01_HRA.md` — ratyfikowany kontrakt badawczy nogi `NOGA_01_HRA` (`v1.0`).
 - `docs/legs/RAPORT_S0_NOGA01.md` — raport kalibracji S0 i zamrożenia Sędziego `judges/FROZEN_MANIFEST.json`.
+- `docs/legs/DZIENNIK_01_HRA.md` — dziennik przebiegów konfirmacyjnych nogi `NOGA_01_HRA`.
+- `docs/legs/RAPORT_01_HRA.md` — raport wyników biegu konfirmacyjnego S1 (oczekuje na audyt niezależny).
 
 ## Twarde niezmienniki projektu
 
