@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "contract": "docs/legs/PRE_01_HRA.md",
+  "contract_version": "v1.0",
+  "line_ending_normalization": "CRLF->LF",
+  "frozen_utc": "2026-12-20T17:52:08.960110Z",
+  "files": {
+    "judges/__init__.py": {
+      "sha256_lf": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_lf_bytes": 0
+    },
+    "judges/_oracle_witnesses.py": {
+      "sha256_lf": "1fb73dde2052dad4f1dfe5f1b2520674cf42a2990a66959fc4c47bd78f283048",
+      "size_lf_bytes": 9669
+    },
+    "judges/integrity.py": {
+      "sha256_lf": "177b3c2c95daf27599edffae6f41db5e16ace22b3288ac991278fa4da4112200",
+      "size_lf_bytes": 3935
+    },
+    "judges/noga01_hra_judge.py": {
+      "sha256_lf": "5b2bba133c58c5bf2d517a90b211be97aacdb3ac1dff5d7844d141c8f1778b9d",
+      "size_lf_bytes": 49071
+    },
+    "judges/s0_calibration.py": {
+      "sha256_lf": "95908a4d72edd8dc67eabe803cba81e47e8eda33f43c46019a13ea5ab9373671",
+      "size_lf_bytes": 18788
+    }
+  }
+}

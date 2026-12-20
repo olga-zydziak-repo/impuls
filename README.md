@@ -77,6 +77,8 @@ Każdy etap pracy inżynierskiej kończy się stałą sekwencją trzech kroków 
 - `docs/legs/RECON_00_SETUP.md` — raport ze stanu bazowego środowiska i repozytorium.
 - `docs/legs/RAPORT_R0_SIM_VIEWER.md` — raport weryfikacji fizyki R0, benchmarku CPU i wizualizatora.
 - `docs/legs/RAPORT_R0B_FRIENDLY_VIEWER.md` — raport przebudowy wizualizatora na „Stół Odkryć” i porządków audytowych ksiąg R0.
+- `docs/legs/PRE_01_HRA.md` — ratyfikowany kontrakt badawczy nogi `NOGA_01_HRA` (`v1.0`).
+- `docs/legs/RAPORT_S0_NOGA01.md` — raport kalibracji S0 i zamrożenia Sędziego `judges/FROZEN_MANIFEST.json`.
 
 ## Twarde niezmienniki projektu
 
