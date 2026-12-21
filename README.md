@@ -80,7 +80,10 @@ Każdy etap pracy inżynierskiej kończy się stałą sekwencją trzech kroków 
 - `docs/legs/PRE_01_HRA.md` — ratyfikowany kontrakt badawczy nogi `NOGA_01_HRA` (`v1.0`).
 - `docs/legs/RAPORT_S0_NOGA01.md` — raport kalibracji S0 i zamrożenia Sędziego `judges/FROZEN_MANIFEST.json`.
 - `docs/legs/DZIENNIK_01_HRA.md` — dziennik przebiegów konfirmacyjnych nogi `NOGA_01_HRA`.
-- `docs/legs/RAPORT_01_HRA.md` — raport wyników biegu konfirmacyjnego S1 (oczekuje na audyt niezależny).
+- `docs/legs/RAPORT_01_HRA.md` — raport wyników biegu konfirmacyjnego S1 (zatwierdzony po audycie niezależnym — TW-03: PASS).
+- `docs/legs/RECON_02_RSI.md` — rozpoznanie nogi `NOGA_02_RSI` (wnioski z audytu `TW-03`, weryfikacja parzystości szachownicowej i budżetu CPU).
+- `docs/legs/PRE_02_RSI.md` — ratyfikowany kontrakt badawczy nogi `NOGA_02_RSI` (`v1.0`).
+- `docs/legs/RAPORT_S0_NOGA02.md` — raport kalibracji S0 i zamrożenia 20-zadaniowego Sędziego `judges/noga02_rsi_judge.py`.
 
 ## Twarde niezmienniki projektu
 
