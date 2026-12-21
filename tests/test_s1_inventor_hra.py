@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import ast
+import json
+import time
 import unittest
 from pathlib import Path
 from typing import Any, Mapping, Sequence
@@ -271,6 +273,48 @@ class TestS1DevSeedDiscoveryAndAnonymization(unittest.TestCase):
                 1,
                 f"Inventor_HRA failed hidden judge on anonymized {tid}: {verdict}",
             )
+
+    def test_tw03_regression_seed101_subset(self) -> None:
+        t0 = time.perf_counter()
+        judge = Noga01HraJudge()
+        cfg_hra = MethodConfig("Inventor_HRA", "hra", enable_exapt=True, enable_residual=True)
+        agent = InventorAgent(cfg_hra, seed=101)
+        self.assertEqual(len(agent.library), 0)
+
+        for tid in PHASE1_TASK_IDS:
+            h = judge.get_task_handle(tid)
+            sim = judge.make_budgeted_simulator(tid)
+            agent.solve_phase1_task(h, sim)
+
+        self.assertTrue(agent.library.has_memory_ge6())
+        self.assertTrue(agent.library.has_inhibit())
+
+        e1_3_delta: int | None = None
+        for tid in ("E1_3_mem12_reset", "E2_4_demux", "E3_3_masked_mem8_with_reset"):
+            h = judge.get_task_handle(tid)
+            sim = judge.make_budgeted_simulator(tid)
+            circuit, _ = agent.solve_phase2_task(h, sim)
+            verdict = judge.submit(tid, circuit, sim_calls_used=sim.sim_calls)
+            self.assertEqual(verdict.passed, 1, f"TW-03 regression failed on {tid}: {verdict}")
+            if tid == "E1_3_mem12_reset" and verdict.matched_delta is not None:
+                e1_3_delta = verdict.matched_delta["B"]
+
+        elapsed = time.perf_counter() - t0
+        self.assertLess(elapsed, 1.5, f"TW-03 regression test too slow: {elapsed:.3f}s")
+
+        trace_path = REPO_ROOT / "artifacts" / "trace_s1_seed101_E1_3.json"
+        self.assertTrue(trace_path.is_file(), "Missing trace_s1_seed101_E1_3.json")
+        trace_data = json.loads(trace_path.read_text(encoding="utf-8"))
+        seq_a = trace_data["inputs"]["A"]
+        self.assertGreater(sum(seq_a), 0, "trace_s1_seed101_E1_3.json must have non-zero bits on A")
+
+        windows = trace_data.get("readout_windows", [])
+        self.assertEqual(len(windows), 3)
+        self.assertIsNotNone(e1_3_delta)
+        for idx, win in enumerate(windows):
+            expected_start = e1_3_delta + idx * 12
+            self.assertEqual(win["start"], expected_start)
+            self.assertEqual(win["end"], expected_start + 11)
 
 
 if __name__ == "__main__":

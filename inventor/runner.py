@@ -328,32 +328,67 @@ def _export_viewer_traces_seed101(
 ) -> list[str]:
     """Export compact (<25 KB) viewer-ready traces from seed 101 (successes + any failure)."""
     target_map = {
-        "E1_3_mem12_reset": "trace_s1_seed101_E1_3.json",
-        "E2_4_demux": "trace_s1_seed101_E2_4.json",
-        "E3_3_masked_mem8_with_reset": "trace_s1_seed101_E3_3.json",
-        "E3_4_switched_mem8_demux": "trace_s1_seed101_E3_4.json",
+        "E1_3_mem12_reset": ("trace_s1_seed101_E1_3.json", 12),
+        "E2_4_demux": ("trace_s1_seed101_E2_4.json", 12),
+        "E3_3_masked_mem8_with_reset": ("trace_s1_seed101_E3_3.json", 8),
+        "E3_4_switched_mem8_demux": ("trace_s1_seed101_E3_4.json", 8),
     }
     exported: list[str] = []
 
-    def _write_trace(tid: str, filename: str) -> None:
+    def _pick_representative_case(handle: TaskHandle) -> dict[str, Any]:
+        primary_port = next(iter(handle.inputs.keys()))
+        best_case = handle.public_cases[-1]
+        best_rank: tuple[int, int, int, int] = (-1, -1, -1, -1)
+        for idx, c in enumerate(handle.public_cases):
+            primary_seq = c["inputs"][primary_port]
+            primary_ones = sum(primary_seq)
+            has_primary = 1 if primary_ones > 0 else 0
+            # Prefer a visually rich mixed bit pattern (both 0s and 1s in the opening window)
+            window_12 = primary_seq[:12]
+            is_mixed = 1 if (any(window_12) and not all(window_12)) else 0
+            active_ports = sum(1 for seq in c["inputs"].values() if any(seq))
+            preferred_kind = 1 if c["kind"] in ("reset", "switch", "mute", "stream") else 0
+            # Prefer non-trivial patterns over all-ones when both ports are active
+            rank = (has_primary, preferred_kind, active_ports, is_mixed)
+            if rank > best_rank or (rank == best_rank and idx == 0 and c["kind"] == "stream"):
+                best_rank = rank
+                best_case = c
+        return best_case
+
+    def _build_readout_windows(
+        matched_delta: dict[str, int] | None,
+        window_len: int,
+        steps: int,
+    ) -> list[dict[str, Any]]:
+        if not matched_delta:
+            return []
+        delta = min(matched_delta.values())
+        windows: list[dict[str, Any]] = []
+        for lap in range(3):
+            start = delta + lap * window_len
+            end = start + window_len - 1
+            if end >= steps:
+                break
+            windows.append({"label": f"Okrążenie {lap + 1}", "start": start, "end": end})
+        return windows
+
+    def _write_trace(tid: str, filename: str, window_len: int) -> None:
         item = captured[tid]
         handle: TaskHandle = item["handle"]
         circuit: Circuit = item["circuit"]
         verdict = item["verdict"]
-        # Pick a representative non-trivial public case (prefer reset/switch/truth_table)
-        rep_case = handle.public_cases[-1]
-        for c in handle.public_cases:
-            if c["kind"] in ("reset", "switch", "mute", "stream"):
-                rep_case = c
-                if sum(sum(seq) for seq in c["inputs"].values()) > 0:
-                    break
+        rep_case = _pick_representative_case(handle)
+        readout_windows = _build_readout_windows(
+            verdict.matched_delta, window_len, handle.steps
+        )
 
         payload: dict[str, Any] = {
             "name": f"Inventor-HRA (seed 101) — {tid}",
             "provenance": "ARTEFAKT_EKSPERYMENTU",
             "provenance_note": (
                 f"Wynik biegu konfirmacyjnego S1 (seed 101): passed={verdict.passed}, "
-                f"sim_calls={item['sim_calls_used']}/{handle.max_sim_calls}."
+                f"sim_calls={item['sim_calls_used']}/{handle.max_sim_calls}, "
+                f"case={rep_case['case_id']}."
             ),
             "story": (
                 f"Zadanie {tid} ({handle.width}x{handle.height}, rodzina {verdict.family}). "
@@ -364,6 +399,7 @@ def _export_viewer_traces_seed101(
             "circuit": circuit.to_dict(),
             "inputs": {k: list(v) for k, v in rep_case["inputs"].items()},
             "zones": item["zones"],
+            "readout_windows": readout_windows,
             "discovered_bricks": item["viewer_bricks"],
             "attempt_info": {
                 "attempt": item["sim_calls_used"],
@@ -378,14 +414,14 @@ def _export_viewer_traces_seed101(
         )
         exported.append(f"artifacts/{filename}")
 
-    for tid, fname in target_map.items():
+    for tid, (fname, wlen) in target_map.items():
         if tid in captured:
-            _write_trace(tid, fname)
+            _write_trace(tid, fname, wlen)
 
     # Honest demo rule: if ANY Phase II task on seed 101 failed, export its failure trace too
     for tid in PHASE2_TASK_IDS:
         if tid in captured and captured[tid]["verdict"].passed == 0:
-            _write_trace(tid, f"trace_s1_seed101_FAIL_{tid}.json")
+            _write_trace(tid, f"trace_s1_seed101_FAIL_{tid}.json", 8)
 
     return exported
 

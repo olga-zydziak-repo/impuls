@@ -5,7 +5,7 @@
 - **Kontrakt**: `docs/legs/PRE_01_HRA.md` (`v1.0 — RATYFIKOWANY 2026-12-20`)
 - **Artefakt główny**: `artifacts/s1_noga01_results.json`
 - **Dziennik przebiegów konfirmacyjnych**: `docs/legs/DZIENNIK_01_HRA.md` (1 jednorazowy bieg na ziarnach `[101, 102, 103, 104, 105]`, zero strojenia na ziarnach konfirmacyjnych)
-- **Status w Księdze Twierdzeń**: `OCZEKUJE NA AUDYT WERDYKTU S1` (`TW-03` pozostawiono do niezależnej akceptacji po przeglądzie `AUDIT_SNAPSHOT.txt`)
+- **Status w Księdze Twierdzeń**: `ZATWIERDZONY PO AUDYCIE NIEZALEŻNYM — TW-03: PASS` (commit bazowy biegu S1: `b656a9b4`)
 
 ---
 
@@ -78,3 +78,11 @@ Dosłowne zestawienie kryteriów z sekcji 4 kontraktu `PRE_01_HRA.md`:
 ## 7. Rekomendowany jeden krok dalej
 
 Po niezależnym audycie migawki `AUDIT_SNAPSHOT.txt` i ewentualnym zatwierdzeniu wpisu `TW-03` w `KSIEGA_TWIERDZEN.md` rekomendowanym kolejnym krokiem jest otwarcie fazy `RECON` nowej nogi (trudniejszy zestaw zadań wielopętlowych / wyższych funkcji boolowskich lub `NOGA_02_RSI` z `Parking` w `KATALOG_NOG.md`, wykorzystująca już wbudowane haki `OperatorRegistry` w `inventor/adapter.py`).
+
+## 8. Wnioski z audytu niezależnego (granice zakresu `TW-03`)
+
+Niezależny audyt migawki `AUDIT_SNAPSHOT.txt` dla commita `b656a9b4` zatwierdził mechaniczny werdykt `PASS` wobec kontraktu `docs/legs/PRE_01_HRA.md` (`v1.0`), wskazując jednocześnie trzy ścisłe granice zakresu twierdzenia `TW-03`, które wyznaczają kierunek kolejnych nóg badawczych:
+
+1. **Konstrukcyjna sonda 3-ścieżkowa w `inventor/hra_discovery.py`**: ekstrakcja bramki `INHIBIT` w Silniku B weryfikuje anomalię rezydualną $r(t)=1$ oraz pełną tabelę prawdy na prawdziwym `BudgetedSimulator`, lecz samą geometrię sondy interferencyjnej dostarcza ręcznie zakodowany konstruktor `_build_local_three_path_probe`. Twierdzenie `TW-03` nie dowodzi zatem samorzutnego wynalezienia topologii sondy z czystego przeszukiwania grafów.
+2. **Predefiniowane gniazda kompozycji i tożsamość `AND` w `inventor/composer.py` / `inventor/router.py`**: mimo pełnej ślepoty na nazwy zadań i portów, przestrzeń syntezy symbolicznej korzysta z ludzkiego rusztowania gniazd (`pre_mask`, `loop_gate`, `post_mute`, `post_demux`) oraz wbudowanej dekompozycji `AND = a XOR INHIBIT(a, b)`. Nie stanowi to jeszcze w pełni otwartego odkrywania gramatyki kompozycyjnej bez ręcznych szablonów gniazd.
+3. **Bezkosztowy przesiew symboliczny przez `TaskHandle.check_case_set` oraz nasycenie sufitu Fazy II**: synteza symboliczna odpytuje publiczny predykat `TaskHandle.check_case_set` bez obciążania budżetu symulacji fizycznych (co było dozwolone kontraktem `PRE_01_HRA v1.0`), a wynik `100,00%` we wszystkich `5/5` ziaren oznacza osiągnięcie sufitu obecnego 12-zadaniowego egzaminu Fazy II. Kolejna noga (`NOGA_02_RSI` / trudniejszy egzamin wielopętlowy) powinna usunąć rusztowanie ręcznych gniazd i podnieść poprzeczkę poza obecny sufit.

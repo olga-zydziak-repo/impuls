@@ -1,8 +1,8 @@
 {
   "name": "Inventor-HRA (seed 101) — E3_3_masked_mem8_with_reset",
   "provenance": "ARTEFAKT_EKSPERYMENTU",
-  "provenance_note": "Wynik biegu konfirmacyjnego S1 (seed 101): passed=1, sim_calls=6/6000.",
-  "story": "Zadanie E3_3_masked_mem8_with_reset (14x9, rodzina E3_COMPOSITE). Agent Inventor-HRA zużył 6 z 6000 wywołań symulatora i uzyskał werdykt Sędziego: ZALICZONE (1/1) (dokładność na hidden_cases: 1.0000).",
+  "provenance_note": "Wynik biegu konfirmacyjnego S1 (seed 101): passed=1, sim_calls=6/6000, case=pub_04_reset_masked.",
+  "story": "Zadanie E3_3_masked_mem8_with_reset (14x9, rodzina E3_COMPOSITE). Agent Inventor-HRA zużył 6 z 6000 wywołań symulatora i uzyskał werdykt Sędziego: ZALICZONE (1/1) (status testów ukrytych: PASS).",
   "circuit": {
     "width": 14,
     "height": 9,
@@ -439,10 +439,10 @@
       1,
       1,
       1,
+      0,
       1,
       1,
-      1,
-      1,
+      0,
       1,
       0,
       0,
@@ -567,12 +567,12 @@
     ],
     "MASK": [
       0,
+      1,
       0,
       0,
+      1,
       0,
-      0,
-      0,
-      0,
+      1,
       0,
       0,
       0,
@@ -853,6 +853,23 @@
       "x2": 11,
       "y2": 3,
       "color": "violet"
+    }
+  ],
+  "readout_windows": [
+    {
+      "label": "Okrążenie 1",
+      "start": 16,
+      "end": 23
+    },
+    {
+      "label": "Okrążenie 2",
+      "start": 24,
+      "end": 31
+    },
+    {
+      "label": "Okrążenie 3",
+      "start": 32,
+      "end": 39
     }
   ],
   "discovered_bricks": [

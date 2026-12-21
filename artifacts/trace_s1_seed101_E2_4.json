@@ -1,8 +1,8 @@
 {
   "name": "Inventor-HRA (seed 101) — E2_4_demux",
   "provenance": "ARTEFAKT_EKSPERYMENTU",
-  "provenance_note": "Wynik biegu konfirmacyjnego S1 (seed 101): passed=1, sim_calls=6/6000.",
-  "story": "Zadanie E2_4_demux (12x8, rodzina E2_LOGIC). Agent Inventor-HRA zużył 6 z 6000 wywołań symulatora i uzyskał werdykt Sędziego: ZALICZONE (1/1) (dokładność na hidden_cases: 1.0000).",
+  "provenance_note": "Wynik biegu konfirmacyjnego S1 (seed 101): passed=1, sim_calls=6/6000, case=pub_00_truth_table.",
+  "story": "Zadanie E2_4_demux (12x8, rodzina E2_LOGIC). Agent Inventor-HRA zużył 6 z 6000 wywołań symulatora i uzyskał werdykt Sędziego: ZALICZONE (1/1) (status testów ukrytych: PASS).",
   "circuit": {
     "width": 12,
     "height": 8,
@@ -765,6 +765,23 @@
       "x2": 4,
       "y2": 3,
       "color": "violet"
+    }
+  ],
+  "readout_windows": [
+    {
+      "label": "Okrążenie 1",
+      "start": 14,
+      "end": 25
+    },
+    {
+      "label": "Okrążenie 2",
+      "start": 26,
+      "end": 37
+    },
+    {
+      "label": "Okrążenie 3",
+      "start": 38,
+      "end": 49
     }
   ],
   "discovered_bricks": [
