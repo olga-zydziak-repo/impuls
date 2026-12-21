@@ -84,6 +84,8 @@ Każdy etap pracy inżynierskiej kończy się stałą sekwencją trzech kroków 
 - `docs/legs/RECON_02_RSI.md` — rozpoznanie nogi `NOGA_02_RSI` (wnioski z audytu `TW-03`, weryfikacja parzystości szachownicowej i budżetu CPU).
 - `docs/legs/PRE_02_RSI.md` — ratyfikowany kontrakt badawczy nogi `NOGA_02_RSI` (`v1.0`).
 - `docs/legs/RAPORT_S0_NOGA02.md` — raport kalibracji S0 i zamrożenia 20-zadaniowego Sędziego `judges/noga02_rsi_judge.py`.
+- `docs/legs/DZIENNIK_02_RSI.md` — dziennik przebiegów konfirmacyjnych nogi `NOGA_02_RSI`.
+- `docs/legs/RAPORT_02_RSI.md` — raport wyników biegu konfirmacyjnego S1 nogi `NOGA_02_RSI` (oczekuje na audyt werdyktu S1 — propozycja `TW-13`).
 
 ## Twarde niezmienniki projektu
 

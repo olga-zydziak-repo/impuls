@@ -1,0 +1,588 @@
+{
+  "name": "Inventor_RSI Gen2 (seed 201) — R2_2_sr_oscillator_latch8",
+  "provenance": "ARTEFAKT_EKSPERYMENTU",
+  "provenance_note": "Wynik biegu konfirmacyjnego S1 NOGA_02_RSI (seed 201): passed=1, sim_calls=18/8000, matched_delta={'Q0': 10}.",
+  "story": "Zadanie R2_2_sr_oscillator_latch8 (13×8, rodzina R2_STATEFUL). Agent Inventor_RSI (Gen2, ziarno 201) zużył 18 z 8000 wywołań symulatora i uzyskał werdykt Sędziego: ZALICZONE (1/1) (dokładność jawna: 1.0000).",
+  "circuit": {
+    "width": 13,
+    "height": 8,
+    "physics": {
+      "activation_rule": "exactly_one",
+      "neighborhood": "orthogonal"
+    },
+    "edges": [
+      [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      [
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      [
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      [
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      [
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      [
+        [
+          6,
+          2
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      [
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          2
+        ]
+      ],
+      [
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          4
+        ]
+      ],
+      [
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ]
+      ],
+      [
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      [
+        [
+          7,
+          3
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      [
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      [
+        [
+          7,
+          4
+        ],
+        [
+          8,
+          4
+        ]
+      ],
+      [
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ]
+      ],
+      [
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ]
+      ],
+      [
+        [
+          8,
+          2
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      [
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ]
+      ],
+      [
+        [
+          8,
+          3
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      [
+        [
+          8,
+          4
+        ],
+        [
+          9,
+          4
+        ]
+      ],
+      [
+        [
+          9,
+          4
+        ],
+        [
+          10,
+          4
+        ]
+      ],
+      [
+        [
+          10,
+          4
+        ],
+        [
+          11,
+          4
+        ]
+      ]
+    ],
+    "inputs": {
+      "P0": [
+        1,
+        4
+      ],
+      "P1": [
+        7,
+        0
+      ]
+    },
+    "outputs": {
+      "Q0": [
+        11,
+        4
+      ]
+    },
+    "disabled": []
+  },
+  "steps": 128,
+  "inputs": {
+    "P0": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "P1": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "zones": [
+    {
+      "id": "zone_core_R2_2_sr_oscillator_latch8",
+      "label": "Aktywny podgraf kandydata RSI (Gen2)",
+      "x1": 1,
+      "y1": 0,
+      "x2": 11,
+      "y2": 4,
+      "color": "cyan"
+    },
+    {
+      "id": "zone_hub_R2_2_sr_oscillator_latch8",
+      "label": "Węzeł nieliniowy (stopień wej. >= 3)",
+      "x1": 6,
+      "y1": 2,
+      "x2": 8,
+      "y2": 4,
+      "color": "violet"
+    }
+  ],
+  "discovered_bricks": [
+    {
+      "id": "M1_core_0",
+      "title": "Makro Gen1 (stripped_core, 1→1 piny)",
+      "origin": "Kompilacja RSI Fazy I (Pokolenie 1, aktywny)",
+      "rule_human": "Zminimalizowany przyczynowo podgraf 3×2 (6 krawędzi, offsety synch. [0], cykl=6, węzeł>=3=False)."
+    },
+    {
+      "id": "M1_core_1",
+      "title": "Makro Gen1 (stripped_core, 1→1 piny)",
+      "origin": "Kompilacja RSI Fazy I (Pokolenie 1, aktywny)",
+      "rule_human": "Zminimalizowany przyczynowo podgraf 6×3 (15 krawędzi, offsety synch. [0], cykl=None, węzeł>=3=True)."
+    },
+    {
+      "id": "M1_hub_2_0",
+      "title": "Makro Gen1 (factored_hub, 2→1 piny)",
+      "origin": "Kompilacja RSI Fazy I (Pokolenie 1, aktywny)",
+      "rule_human": "Zminimalizowany przyczynowo podgraf 2×3 (5 krawędzi, offsety synch. [0, -1], cykl=None, węzeł>=3=True)."
+    },
+    {
+      "id": "M1_core_3",
+      "title": "Makro Gen1 (stripped_core, 1→1 piny)",
+      "origin": "Kompilacja RSI Fazy I (Pokolenie 1, aktywny)",
+      "rule_human": "Zminimalizowany przyczynowo podgraf 3×3 (8 krawędzi, offsety synch. [0], cykl=8, węzeł>=3=False)."
+    },
+    {
+      "id": "M2_core_4",
+      "title": "Makro Gen2 (stripped_core, 2→1 piny)",
+      "origin": "Kompilacja RSI Fazy I (Pokolenie 2, aktywny)",
+      "rule_human": "Zminimalizowany przyczynowo podgraf 7×4 (24 krawędzi, offsety synch. [0, -2], cykl=None, węzeł>=3=True)."
+    },
+    {
+      "id": "M2_core_5",
+      "title": "Makro Gen2 (stripped_core, 2→1 piny)",
+      "origin": "Kompilacja RSI Fazy I (Pokolenie 2, aktywny)",
+      "rule_human": "Zminimalizowany przyczynowo podgraf 4×3 (10 krawędzi, offsety synch. [0, 11], cykl=6, węzeł>=3=True)."
+    }
+  ],
+  "attempt_info": {
+    "attempt": 18,
+    "total": 8000
+  }
+}
