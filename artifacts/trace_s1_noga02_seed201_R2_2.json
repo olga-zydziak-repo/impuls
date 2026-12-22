@@ -543,6 +543,23 @@
       "color": "violet"
     }
   ],
+  "readout_windows": [
+    {
+      "label": "Okrążenie 1",
+      "start": 10,
+      "end": 17
+    },
+    {
+      "label": "Okrążenie 2",
+      "start": 18,
+      "end": 25
+    },
+    {
+      "label": "Okrążenie 3",
+      "start": 26,
+      "end": 33
+    }
+  ],
   "discovered_bricks": [
     {
       "id": "M1_core_0",

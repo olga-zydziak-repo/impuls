@@ -5,7 +5,7 @@
 - **Kontrakt**: `docs/legs/PRE_02_RSI.md` (`v1.0 — RATYFIKOWANY 2026-12-21`)
 - **Artefakt główny**: `artifacts/s1_noga02_results.json`
 - **Dziennik przebiegów konfirmacyjnych**: `docs/legs/DZIENNIK_02_RSI.md` (1 jednorazowy bieg na zamrożonych ziarnach `[201, 202, 203, 204, 205]`; całe strojenie i diagnostyka odbyły się przed konfirmacją wyłącznie na ziarnach deweloperskich `11`, `17`, `23`)
-- **Status w Księdze Twierdzeń**: `PROPOZYCJA TW-13 — OCZEKUJE NA AUDYT WERDYKTU S1`
+- **Status w Księdze Twierdzeń**: `ZATWIERDZONY PO AUDYCIE NIEZALEŻNYM — TW-13: PASS (commit biegu S1: 043c63c5)`
 
 ---
 
@@ -142,3 +142,14 @@ W `3/5` ziaren (`203`, `204`, `205`) ewolucja AST w `Gen2` zbiegła autonomiczni
   - `artifacts/trace_s1_noga02_seed201_R2_1.json` (`9 459` B, `R2_1_mem8_reset_shifted`, `passed=1`, `37` krawędzi),
   - `artifacts/trace_s1_noga02_seed201_R2_2.json` (`7 947` B, `R2_2_sr_oscillator_latch8`, `passed=1`, `23` krawędzie),
   - **`artifacts/trace_s1_noga02_seed201_FAIL_R1_1.json`** (`9 916` B, **`R1_1_demux_1to2 [FAIL]`**, `passed=0`, `40` krawędzi — uczciwy ślad porażki z ziarna `201` po wyczerpaniu budżetu `8 000` wywołań).
+
+---
+
+## 7. Wnioski z audytu niezależnego (granice zakresu TW-13)
+
+Niezależny audyt migawki `AUDIT_SNAPSHOT.txt` dla commita `043c63c5` zatwierdził mechaniczny werdykt `PASS` wobec kontraktu `docs/legs/PRE_02_RSI.md` (`v1.0`), wskazując cztery ścisłe granice zakresu twierdzenia `TW-13`:
+
+1. **Dysocjacja ablacyjna Poziomu (a) i Poziomu (b) oraz regresja na ziarnie `201`**: wariant ablacyjny `Abl_NoHeuristicPruning` (`56,67%`, `34/60`, `2 055,3` wyw./zal.) osiągnął o `+5,01 pp` wyższą skuteczność niż pełny `Inventor_RSI_Gen2` (`51,66%`, `31/60`, `1 354,1` wyw./zal.), co potwierdza, że Poziom (b) obniżył koszt próbek na zaliczone zadanie, lecz nie zwiększył skuteczności końcowej ponad sam Poziom (a); dodatkowo na ziarnie `201` wystąpiła jednostkowa regresja `Gen2 < Gen1` (`33,33% < 50,00%`).
+2. **Stała logika kanonizacji i wpinania w `inventor/rsi/compiler.py`**: lokalna kanonizacja symetrii 3-wejściowej `_contract_symmetric_fork_neck` oraz zaprojektowane reguły dopasowania opóźnień wewnątrz `SpliceMotifOp` są zakodowane przez programistę — samodoskonalenie kompiluje relokowalne motywy grafowe zasilające ten mechanizm, a nie sam kod algorytmu wpinania.
+3. **Ograniczony zasięg ewolucji `HeuristicAST`**: ewolucja drzewa heurystyki jest ograniczona do addytywnego członu kształtującego `Clamp(-0.08, 0.16)` nad bazową funkcją oceny `H_0`, co stabilizuje przeszukiwanie kosztem zawężenia przestrzeni możliwych zmian strategii.
+4. **Nierozwiązany sufit złożoności wybranych zadań Fazy II**: zadanie `R1_2_mux_2to1` uzyskało wynik `0/5` we wszystkich 6 wariantach metod, a dla pełnego `Inventor_RSI_Gen2` zadania `R3_1_dual_loop_6_8_mute` i `R3_4_switched_mem8_demux` również pozostały na poziomie `0/5`.

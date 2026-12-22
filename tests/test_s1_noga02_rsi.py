@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import ast
+import json
 import random
+import time
 import unittest
 from pathlib import Path
 
@@ -13,8 +15,8 @@ from inventor.rsi.heuristics import default_gen0_heuristic
 from inventor.rsi.primitives import PRIMITIVE_OPERATORS, PrimitiveOperatorSet
 from inventor.rsi.runner import (
     METHOD_CONFIGS,
-    _evaluate_phase2_with_workshop,
     _run_phase1_round,
+    compute_contract_verdict,
     deterministic_task_rng,
 )
 from judges.integrity import verify_frozen_judges
@@ -175,8 +177,6 @@ class TestS1RsiDevSeed11Progression(unittest.TestCase):
         tid_check = PHASE2_TASK_IDS[0]
         ws_b0 = RsiWorkshop(config=METHOD_CONFIGS["B0_PrimitiveSearch"])
         ws_g0 = RsiWorkshop(config=METHOD_CONFIGS["B0_PrimitiveSearch"])
-        for ws_pair, out_list in ((ws_b0, []), (ws_g0, [])):
-            pass
         h = judge.get_task_handle(tid_check)
         sim1 = judge.make_budgeted_simulator(tid_check)
         sim2 = judge.make_budgeted_simulator(tid_check)
@@ -218,6 +218,115 @@ class TestS1RsiDevSeed11Progression(unittest.TestCase):
             or any(abs(w) > 1e-6 for w in ws_rsi.case_policy.weights),
             "Expected Level (b) HeuristicAST or CaseOrderPolicy to evolve after Phase I",
         )
+
+    def test_tw13_regression_artifact_and_fast_live_subset(self) -> None:
+        t0 = time.perf_counter()
+
+        # 1) Verify verdict and contract thresholds in artifacts/s1_noga02_results.json
+        results_path = REPO_ROOT / "artifacts" / "s1_noga02_results.json"
+        self.assertTrue(results_path.is_file(), "Missing artifacts/s1_noga02_results.json")
+        results = json.loads(results_path.read_text(encoding="utf-8"))
+        self.assertTrue(results["frozen_judges_verified"])
+        self.assertEqual(results["seeds"], [201, 202, 203, 204, 205])
+
+        verdict = results["verdict"]
+        self.assertEqual(verdict["mechanical_verdict"], "PASS")
+        self.assertFalse(verdict["degradation_detected"])
+
+        recomputed = compute_contract_verdict(results["per_seed"])
+        self.assertEqual(recomputed["mechanical_verdict"], "PASS")
+
+        conds = verdict["conditions"]
+        self.assertTrue(conds["cond_a_vs_B0"]["passed"])
+        self.assertGreaterEqual(
+            conds["cond_a_vs_B0"]["measured_diff_pp"],
+            conds["cond_a_vs_B0"]["required_margin_pp"],
+        )
+        self.assertTrue(conds["cond_b_vs_B1"]["passed"])
+        self.assertGreaterEqual(
+            conds["cond_b_vs_B1"]["measured_diff_pp"],
+            conds["cond_b_vs_B1"]["required_margin_pp"],
+        )
+
+        cond_c = conds["cond_c_curve_and_efficiency"]
+        self.assertTrue(cond_c["passed"])
+        self.assertTrue(cond_c["strict_gen_order"])
+        self.assertTrue(cond_c["calls_decreased_vs_b0"])
+        self.assertAlmostEqual(cond_c["gen2_mean_pp"], 51.66, places=2)
+        self.assertAlmostEqual(cond_c["gen1_mean_pp"], 46.67, places=2)
+        self.assertAlmostEqual(cond_c["gen0_mean_pp"], 6.67, places=2)
+        self.assertGreater(cond_c["gen2_mean_pp"], cond_c["gen1_mean_pp"])
+        self.assertGreater(cond_c["gen1_mean_pp"], cond_c["gen0_mean_pp"])
+        self.assertLess(cond_c["gen2_calls_per_passed"], cond_c["b0_calls_per_passed"])
+
+        # 2) Fast live subset on seed 201: IA_1_clock6 + IA_3_pulse_edge -> cycle-6 & 2-pin FactoredHubMotif
+        #    -> pass R1_3_gated_xor and R2_2_sr_oscillator_latch8 on hidden_cases
+        judge = Noga02RsiJudge()
+        ws = RsiWorkshop(config=METHOD_CONFIGS["Abl_NoHeuristicPruning"])
+        self.assertEqual(len(ws.compiled_motifs), 0)
+
+        ia_sub = _run_phase1_round(
+            judge, ws, ("IA_1_clock6", "IA_3_pulse_edge"), seed=201, round_gen=1
+        )
+        self.assertEqual(ia_sub["passed"], 2, f"Expected both IA subset tasks to pass: {ia_sub}")
+
+        has_cycle6 = any(m.cycle_len == 6 for m in ws.compiled_motifs.values())
+        has_factored_hub_2pin = any(
+            m.motif_class == "factored_hub" and len(m.in_pins) == 2
+            for m in ws.compiled_motifs.values()
+        )
+        self.assertTrue(has_cycle6, "Expected compiled cycle-6 motif from IA_1_clock6")
+        self.assertTrue(
+            has_factored_hub_2pin, "Expected compiled 2-pin FactoredHubMotif from IA_3_pulse_edge"
+        )
+
+        ws_eval = ws.clone()
+        for tid in ("R1_3_gated_xor", "R2_2_sr_oscillator_latch8"):
+            h = judge.get_task_handle(tid)
+            sim = judge.make_budgeted_simulator(tid)
+            circuit, _ = solve_task_with_workshop(
+                RsiBoardAdapter(h, sim),
+                ws_eval,
+                deterministic_task_rng(201, tid),
+                is_phase1=False,
+                round_gen=ws_eval.generation,
+                record_registry=False,
+            )
+            task_verdict = judge.submit(tid, circuit, sim_calls_used=sim.sim_calls)
+            self.assertEqual(
+                task_verdict.passed,
+                1,
+                f"TW-13 live regression failed on {tid}: {task_verdict}",
+            )
+            self.assertTrue(
+                task_verdict.hidden_passed,
+                f"TW-13 hidden_cases check failed on {tid}: {task_verdict}",
+            )
+            self.assertLessEqual(sim.sim_calls, h.max_sim_calls)
+
+        # 3) Verify all 5 seed-201 viewer trace files
+        trace_paths = sorted((REPO_ROOT / "artifacts").glob("trace_s1_noga02_seed201_*.json"))
+        self.assertEqual(len(trace_paths), 5, f"Expected 5 seed-201 traces, got {len(trace_paths)}")
+        for tp in trace_paths:
+            self.assertLess(
+                tp.stat().st_size,
+                25_000,
+                f"Trace file {tp.name} exceeds 25 KB ({tp.stat().st_size} B)",
+            )
+            td = json.loads(tp.read_text(encoding="utf-8"))
+            self.assertIn("Q0", td["circuit"]["outputs"], f"Missing Q0 output in {tp.name}")
+            windows = td.get("readout_windows", [])
+            self.assertIsInstance(windows, list)
+            self.assertGreaterEqual(len(windows), 1, f"Empty readout_windows in {tp.name}")
+            steps = int(td.get("steps", 128))
+            for win in windows:
+                self.assertIn("label", win)
+                self.assertGreaterEqual(win["start"], 0)
+                self.assertLessEqual(win["start"], win["end"])
+                self.assertLess(win["end"], steps)
+
+        elapsed = time.perf_counter() - t0
+        self.assertLess(elapsed, 2.0, f"TW-13 regression test too slow: {elapsed:.3f}s")
 
 
 if __name__ == "__main__":

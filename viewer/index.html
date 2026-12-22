@@ -106,7 +106,7 @@
         <section class="panel patterns-panel">
           <div class="patterns-header">
             <div>
-              <h2>Wizualne kafelki wzoru i okrążenia na czujniku <code>B</code></h2>
+              <h2>Wizualne kafelki wzoru i okrążenia na czujniku <code id="patterns-output-port">B</code></h2>
               <p class="patterns-sub">
                 Jasny kafelek = <strong>1</strong> (impuls), ciemny = <strong>0</strong> (cisza). Kliknij kafelek wejścia, aby zmienić wzór na żywo.
               </p>
@@ -127,7 +127,7 @@
 
           <div class="strip-block">
             <div class="strip-label-row">
-              <span class="strip-title">Wysłany wzór na wejściu <code>A</code> (kroki 0–11)</span>
+              <span class="strip-title">Wysłany wzór na wejściu <code id="input-port-name">A</code> (kroki 0–11)</span>
               <span id="input-word-info" class="strip-meta">Kliknij kafelek, by przełączyć 0/1</span>
             </div>
             <div id="input-tiles" class="tiles-row"></div>
@@ -135,7 +135,7 @@
 
           <div id="reset-strip-block" class="strip-block hidden">
             <div class="strip-label-row">
-              <span class="strip-title">Sygnał Hamulca <code>RESET</code></span>
+              <span id="control-strip-title" class="strip-title">Sygnał Hamulca <code>RESET</code></span>
               <span id="reset-info" class="strip-meta"></span>
             </div>
             <div id="reset-summary-bar" class="reset-summary-bar"></div>
@@ -143,7 +143,7 @@
 
           <div class="laps-block">
             <div class="strip-label-row">
-              <span class="strip-title">Co odebrał czujnik <code>B</code> (okrążenie po okrążeniu)</span>
+              <span class="strip-title">Co odebrał czujnik <code id="output-port-name">B</code> (okrążenie po okrążeniu)</span>
               <span class="strip-meta">Kliknij dowolny kafelek, aby skoczyć do tego kroku czasu</span>
             </div>
             <div id="output-laps" class="laps-list"></div>
@@ -220,7 +220,7 @@
             <div id="collisions-list" class="mono-box">Brak</div>
           </div>
           <div class="detail-box">
-            <h3>Lista impulsów czujnika B (0..127)</h3>
+            <h3>Lista impulsów czujnika <span id="eng-output-port">B</span> (0..127)</h3>
             <div id="output-pulses" class="mono-box">—</div>
           </div>
         </div>

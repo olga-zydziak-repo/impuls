@@ -104,11 +104,15 @@
     judgeVerdictPill: document.getElementById("judge-verdict-pill"),
     judgeVerdictSummary: document.getElementById("judge-verdict-summary"),
     judgeRequirementText: document.getElementById("judge-requirement-text"),
+    patternsOutputPort: document.getElementById("patterns-output-port"),
+    inputPortName: document.getElementById("input-port-name"),
     inputWordInfo: document.getElementById("input-word-info"),
     inputTiles: document.getElementById("input-tiles"),
     resetStripBlock: document.getElementById("reset-strip-block"),
+    controlStripTitle: document.getElementById("control-strip-title"),
     resetInfo: document.getElementById("reset-info"),
     resetSummaryBar: document.getElementById("reset-summary-bar"),
+    outputPortName: document.getElementById("output-port-name"),
     outputLaps: document.getElementById("output-laps"),
     stepCounter: document.getElementById("step-counter"),
     btnPlay: document.getElementById("btn-play"),
@@ -127,6 +131,7 @@
     statEdges: document.getElementById("stat-edges"),
     statDisabled: document.getElementById("stat-disabled"),
     collisionsList: document.getElementById("collisions-list"),
+    engOutputPort: document.getElementById("eng-output-port"),
     outputPulses: document.getElementById("output-pulses"),
     scopeCanvas: document.getElementById("scope-canvas"),
   };
@@ -457,18 +462,25 @@
     `;
   }
 
-  function computeEffectiveExpectedB() {
+  function computeEffectiveExpectedOutput(primaryInputPort, primaryOutputPort) {
     if (!state.expectedOutputs && !state.expectedRule) return null;
-    if (state.expectedRule === "copy1_then_clear" && state.inputs && state.inputs.A) {
+    if (
+      state.expectedRule === "copy1_then_clear" &&
+      state.inputs &&
+      Array.isArray(state.inputs[primaryInputPort])
+    ) {
       const exp = new Array(STEPS).fill(0);
       const firstWindow = state.readoutWindows[0];
       const start = firstWindow ? firstWindow.start : 17;
       for (let i = 0; i < 12; i++) {
         if (start + i < STEPS) {
-          exp[start + i] = state.inputs.A[i] ? 1 : 0;
+          exp[start + i] = state.inputs[primaryInputPort][i] ? 1 : 0;
         }
       }
       return exp;
+    }
+    if (state.expectedOutputs && Array.isArray(state.expectedOutputs[primaryOutputPort])) {
+      return state.expectedOutputs[primaryOutputPort];
     }
     if (state.expectedOutputs && Array.isArray(state.expectedOutputs.B)) {
       return state.expectedOutputs.B;
@@ -476,14 +488,29 @@
     return null;
   }
 
+  function formatActiveStepsSummary(activeSteps) {
+    if (activeSteps.length === 0) return "0 w całym przebiegu";
+    const minT = activeSteps[0];
+    const maxT = activeSteps[activeSteps.length - 1];
+    const isContiguous = activeSteps.length >= 3 && maxT - minT + 1 === activeSteps.length;
+    if (isContiguous) {
+      return `1 w krokach ${minT}–${maxT}`;
+    }
+    if (activeSteps.length <= 8) {
+      return `1 w krokach ${activeSteps.join(", ")}`;
+    }
+    return `1 w krokach ${minT}–${maxT} (${activeSteps.length} imp.)`;
+  }
+
   function renderPatternPanels() {
     if (!state.circuit || !state.simulation) return;
 
     const portNames = Object.keys(state.circuit.inputs || {});
-    const primaryPort = portNames.includes("A") ? "A" : portNames[0];
-    const primarySeq = (primaryPort && state.inputs[primaryPort]) || new Array(STEPS).fill(0);
+    const primaryPort = portNames.includes("A") ? "A" : (portNames[0] || "A");
+    const primarySeq = (state.inputs && state.inputs[primaryPort]) || new Array(STEPS).fill(0);
     const wordBits = primarySeq.slice(0, 12);
     const wordOnes = wordBits.filter(Boolean).length;
+    if (els.inputPortName) els.inputPortName.textContent = primaryPort;
     els.inputWordInfo.textContent = `Wzór: ${wordBits.join("")} (${wordOnes} z 12 zapalonych) — kliknij kafelek, by zmienić`;
 
     els.inputTiles.innerHTML = "";
@@ -494,9 +521,9 @@
       btn.className = `bit-tile input-tile ${bit ? "bit-on" : ""}`;
       if (state.step === i) btn.classList.add("is-current-step");
       btn.innerHTML = `<span class="tile-bit">${bit}</span><span class="tile-idx">t=${i}</span>`;
-      btn.title = `Krok t=${i}: kliknij, aby zmienić bit wejścia ${primaryPort || "A"} na ${bit ? 0 : 1}`;
+      btn.title = `Krok t=${i}: kliknij, aby zmienić bit wejścia ${primaryPort} na ${bit ? 0 : 1}`;
       btn.addEventListener("click", () => {
-        if (!primaryPort) return;
+        if (!primaryPort || !Array.isArray(state.inputs[primaryPort])) return;
         state.inputs[primaryPort][i] = bit ? 0 : 1;
         state.activeScenarioIdx = -1;
         renderScenarioButtons();
@@ -505,8 +532,29 @@
       els.inputTiles.appendChild(btn);
     }
 
-    if (state.inputs && Array.isArray(state.inputs.RESET)) {
+    const hasReset = Boolean(state.inputs && Array.isArray(state.inputs.RESET));
+    const secondaryPorts = portNames.filter(
+      (name) => name !== primaryPort && name !== "RESET" && state.inputs && Array.isArray(state.inputs[name])
+    );
+    const secondaryInfo = secondaryPorts.map((name) => {
+      const steps = [];
+      (state.inputs[name] || []).forEach((v, idx) => {
+        if (v) steps.push(idx);
+      });
+      return { name, steps };
+    });
+    const hasStatefulWindow = Boolean(
+      state.readoutWindows && state.readoutWindows.some((w) => w.end - w.start + 1 === 8)
+    );
+    const showExtraControl =
+      secondaryInfo.some((item) => item.steps.length > 0) ||
+      (secondaryPorts.length > 0 && hasStatefulWindow);
+
+    if (hasReset && secondaryPorts.length === 0) {
       els.resetStripBlock.classList.remove("hidden");
+      if (els.controlStripTitle) {
+        els.controlStripTitle.innerHTML = "Sygnał Hamulca <code>RESET</code>";
+      }
       const activeResetSteps = [];
       state.inputs.RESET.forEach((v, idx) => {
         if (v) activeResetSteps.push(idx);
@@ -520,12 +568,52 @@
         els.resetInfo.textContent = "Wyłączony (cisza)";
         els.resetSummaryBar.textContent = "RESET = 0 w całym przebiegu — Hamulec nie działa";
       }
+    } else if (hasReset || showExtraControl) {
+      els.resetStripBlock.classList.remove("hidden");
+      const ctrlItems = [];
+      if (hasReset) {
+        const resetSteps = [];
+        state.inputs.RESET.forEach((v, idx) => {
+          if (v) resetSteps.push(idx);
+        });
+        ctrlItems.push({ name: "RESET", steps: resetSteps });
+      }
+      secondaryInfo.forEach((item) => ctrlItems.push(item));
+
+      if (els.controlStripTitle) {
+        els.controlStripTitle.textContent =
+          ctrlItems.length > 1 ? "Sygnały sterujące " : "Sygnał sterujący ";
+        ctrlItems.forEach((item, idx) => {
+          if (idx > 0) els.controlStripTitle.appendChild(document.createTextNode(", "));
+          const codeEl = document.createElement("code");
+          codeEl.textContent = item.name;
+          els.controlStripTitle.appendChild(codeEl);
+        });
+      }
+      const totalActive = ctrlItems.reduce((acc, item) => acc + item.steps.length, 0);
+      els.resetInfo.textContent =
+        totalActive > 0 ? `Aktywny (${totalActive} imp.)` : "Wyłączony (cisza)";
+      els.resetSummaryBar.textContent = ctrlItems
+        .map((item) => `${item.name} = ${formatActiveStepsSummary(item.steps)}`)
+        .join(" • ");
     } else {
       els.resetStripBlock.classList.add("hidden");
     }
 
-    const outB = (state.simulation.outputs && state.simulation.outputs.B) || new Array(STEPS).fill(0);
-    const expectedB = computeEffectiveExpectedB();
+    const outNames = Object.keys(
+      (state.simulation && state.simulation.outputs) || (state.circuit && state.circuit.outputs) || {}
+    );
+    const primaryOutPort = outNames.includes("B") ? "B" : (outNames[0] || "B");
+    const extraOutPorts = outNames.filter((name) => name !== primaryOutPort);
+    const outLabelText = outNames.length > 1 ? outNames.join(" / ") : primaryOutPort;
+    if (els.patternsOutputPort) els.patternsOutputPort.textContent = outLabelText;
+    if (els.outputPortName) els.outputPortName.textContent = outLabelText;
+    if (els.engOutputPort) els.engOutputPort.textContent = outLabelText;
+
+    const outPrimary =
+      (state.simulation.outputs && state.simulation.outputs[primaryOutPort]) ||
+      new Array(STEPS).fill(0);
+    const expectedPrimary = computeEffectiveExpectedOutput(primaryPort, primaryOutPort);
     const windows =
       state.readoutWindows && state.readoutWindows.length > 0
         ? state.readoutWindows
@@ -547,7 +635,21 @@
       header.className = "lap-header";
 
       const leftHead = document.createElement("div");
-      leftHead.innerHTML = `<span class="lap-name">${win.label}</span> <span class="lap-range">(kroki ${start}–${end})</span>`;
+      const nameSpan = document.createElement("span");
+      nameSpan.className = "lap-name";
+      nameSpan.textContent = win.label;
+      leftHead.appendChild(nameSpan);
+      leftHead.appendChild(document.createTextNode(" "));
+      const rangeSpan = document.createElement("span");
+      rangeSpan.className = "lap-range";
+      rangeSpan.textContent = `(kroki ${start}–${end})`;
+      leftHead.appendChild(rangeSpan);
+      if (extraOutPorts.length > 0) {
+        leftHead.appendChild(document.createTextNode(" • czujnik "));
+        const portCode = document.createElement("code");
+        portCode.textContent = primaryOutPort;
+        leftHead.appendChild(portCode);
+      }
       header.appendChild(leftHead);
 
       const actualRow = document.createElement("div");
@@ -558,8 +660,8 @@
 
       for (let offset = 0; offset < len; offset++) {
         const t = start + offset;
-        const actualBit = outB[t] ? 1 : 0;
-        const expBit = expectedB ? (expectedB[t] ? 1 : 0) : null;
+        const actualBit = t < outPrimary.length && outPrimary[t] ? 1 : 0;
+        const expBit = expectedPrimary ? (t < expectedPrimary.length && expectedPrimary[t] ? 1 : 0) : null;
         const mismatch = expBit !== null && actualBit !== expBit;
         if (mismatch) {
           lapMismatches.push(offset + 1);
@@ -572,7 +674,7 @@
         if (state.step === t) tile.classList.add("is-current-step");
         if (mismatch) tile.classList.add("is-mismatch");
         tile.innerHTML = `<span class="tile-bit">${actualBit}</span><span class="tile-idx">#${offset + 1}</span>`;
-        tile.title = `Krok t=${t}: czujnik B = ${actualBit}${expBit !== null ? ` (oczekiwano ${expBit})` : ""}. Kliknij, by przejść do t=${t}.`;
+        tile.title = `Krok t=${t}: czujnik ${primaryOutPort} = ${actualBit}${expBit !== null ? ` (oczekiwano ${expBit})` : ""}. Kliknij, by przejść do t=${t}.`;
         tile.addEventListener("click", () => {
           setPlaying(false);
           setStep(t);
@@ -580,7 +682,7 @@
         actualRow.appendChild(tile);
       }
 
-      if (expectedB !== null) {
+      if (expectedPrimary !== null) {
         const badge = document.createElement("span");
         if (lapMismatches.length === 0) {
           lapCard.classList.add("lap-pass");
@@ -593,7 +695,7 @@
         }
         header.appendChild(badge);
       } else {
-        const onesInLap = outB.slice(start, end + 1).filter(Boolean).length;
+        const onesInLap = outPrimary.slice(start, end + 1).filter(Boolean).length;
         const badge = document.createElement("span");
         badge.className = "lap-range";
         badge.textContent = onesInLap === 0 ? "cisza (same zera)" : `${onesInLap} impulsów`;
@@ -603,12 +705,58 @@
       lapCard.appendChild(header);
       lapCard.appendChild(actualRow);
 
-      if (expectedB !== null) {
+      extraOutPorts.forEach((extraPort) => {
+        const extraSeq =
+          (state.simulation.outputs && state.simulation.outputs[extraPort]) ||
+          new Array(STEPS).fill(0);
+        const extraOnes = extraSeq.slice(start, end + 1).filter(Boolean).length;
+
+        const extraWrap = document.createElement("div");
+        extraWrap.className = "expected-row-wrap";
+
+        const extraLabel = document.createElement("span");
+        extraLabel.className = "expected-row-label";
+        extraLabel.appendChild(document.createTextNode("Czujnik "));
+        const extraCode = document.createElement("code");
+        extraCode.textContent = extraPort;
+        extraLabel.appendChild(extraCode);
+        extraLabel.appendChild(
+          document.createTextNode(
+            ` (${extraOnes === 0 ? "cisza — same zera" : `${extraOnes} impulsów`}):`
+          )
+        );
+        extraWrap.appendChild(extraLabel);
+
+        const extraRow = document.createElement("div");
+        extraRow.className = "tiles-row";
+        if (len !== 12) {
+          extraRow.style.gridTemplateColumns = `repeat(${len}, minmax(0, 1fr))`;
+        }
+        for (let offset = 0; offset < len; offset++) {
+          const t = start + offset;
+          const extraBit = t < extraSeq.length && extraSeq[t] ? 1 : 0;
+          const tile = document.createElement("button");
+          tile.type = "button";
+          tile.className = `bit-tile ${extraBit ? "bit-on" : ""}`;
+          if (state.step === t) tile.classList.add("is-current-step");
+          tile.innerHTML = `<span class="tile-bit">${extraBit}</span><span class="tile-idx">#${offset + 1}</span>`;
+          tile.title = `Krok t=${t}: czujnik ${extraPort} = ${extraBit}. Kliknij, by przejść do t=${t}.`;
+          tile.addEventListener("click", () => {
+            setPlaying(false);
+            setStep(t);
+          });
+          extraRow.appendChild(tile);
+        }
+        extraWrap.appendChild(extraRow);
+        lapCard.appendChild(extraWrap);
+      });
+
+      if (expectedPrimary !== null) {
         const expWrap = document.createElement("div");
         expWrap.className = "expected-row-wrap";
         const expLabel = document.createElement("span");
         expLabel.className = "expected-row-label";
-        const expSlice = expectedB.slice(start, end + 1);
+        const expSlice = expectedPrimary.slice(start, end + 1);
         const expAllZero = expSlice.every((v) => !v);
         expLabel.textContent = expAllZero
           ? "Wymaganie Sędziego: cisza (same zera)"
@@ -634,7 +782,7 @@
       els.outputLaps.appendChild(lapCard);
     });
 
-    if (expectedB !== null) {
+    if (expectedPrimary !== null) {
       els.judgeVerdictBox.classList.remove("hidden", "verdict-is-pass", "verdict-is-fail");
       els.judgeVerdictPill.classList.remove("verdict-pass", "verdict-fail");
       if (allMismatches.length === 0) {
@@ -653,7 +801,7 @@
       }
       els.judgeRequirementText.textContent =
         (state.judgeDemo && state.judgeDemo.requirement) ||
-        "Sędzia porównuje wynik czujnika B z oczekiwanym wzorem w każdym okrążeniu.";
+        `Sędzia porównuje wynik czujnika ${primaryOutPort} z oczekiwanym wzorem w każdym okrążeniu.`;
     } else {
       els.judgeVerdictBox.classList.add("hidden");
     }

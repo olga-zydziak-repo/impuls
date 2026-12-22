@@ -452,6 +452,26 @@ def export_viewer_traces(
             }
         )
 
+    def _build_readout_windows(
+        tid: str,
+        matched_delta: dict[str, int] | None,
+        steps: int,
+        is_fail: bool,
+    ) -> list[dict[str, Any]]:
+        win_len = 8 if ("mem8" in tid or "latch8" in tid) else 12
+        if not is_fail and isinstance(matched_delta, dict) and matched_delta:
+            start_delta = min(int(v) for v in matched_delta.values())
+        else:
+            start_delta = 12
+        windows: list[dict[str, Any]] = []
+        for lap in range(3):
+            start = start_delta + lap * win_len
+            end = start + win_len - 1
+            if end >= steps:
+                break
+            windows.append({"label": f"Okrążenie {lap + 1}", "start": start, "end": end})
+        return windows
+
     def _build_trace_payload(tid: str, circuit: Circuit, rec: dict[str, Any], is_fail: bool) -> dict[str, Any]:
         handle = judge.get_task_handle(tid)
         # Pick the most informative public input (first case with non-zero activity across ports)
@@ -513,6 +533,10 @@ def export_viewer_traces(
                 "wszystkich prób jawnych i ukrytych."
             )
 
+        readout_windows = _build_readout_windows(
+            tid, rec.get("matched_delta"), handle.steps, is_fail
+        )
+
         return {
             "name": f"Inventor_RSI Gen2 (seed {seed}) — {tid}" + (" [FAIL]" if is_fail else ""),
             "provenance": "ARTEFAKT_EKSPERYMENTU",
@@ -526,6 +550,7 @@ def export_viewer_traces(
             "steps": handle.steps,
             "inputs": inp,
             "zones": zones,
+            "readout_windows": readout_windows,
             "discovered_bricks": bricks,
             "attempt_info": {
                 "attempt": rec["sim_calls_used"],
