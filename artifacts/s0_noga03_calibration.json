@@ -1,0 +1,1939 @@
+{
+  "name": "Kalibracja S0 zamrożonego Sędziego NOGA_03_CSD",
+  "provenance": "ARTEFAKT_EKSPERYMENTU",
+  "contract": "docs/legs/PRE_03_CSD.md",
+  "contract_version": "v1.0",
+  "seeds": [
+    301,
+    302,
+    303,
+    304,
+    305
+  ],
+  "environment": {
+    "utc_timestamp": "2026-12-24T00:24:43.122260Z",
+    "os": "Windows-11-10.0.26300-SP0",
+    "os_system": "Windows",
+    "os_release": "11",
+    "os_machine": "AMD64",
+    "cpu_model": "Intel(R) Core(TM) Ultra 9 275HX",
+    "cpu_cores": 24,
+    "python_version": "3.12.10",
+    "python_implementation": "CPython",
+    "python_executable": "C:\\Users\\User\\Desktop\\impuls\\.venv\\Scripts\\python.exe",
+    "git_commit": "faa0c30daaea1f381e20d71981b67c0e3284f26b",
+    "git_origin_main": "faa0c30daaea1f381e20d71981b67c0e3284f26b",
+    "git_head_synced_with_origin_main": true,
+    "git_branch_status": "## main...origin/main",
+    "git_remotes": [
+      "origin\thttps://github.com/olga-zydziak-repo/impuls.git (fetch)",
+      "origin\thttps://github.com/olga-zydziak-repo/impuls.git (push)"
+    ],
+    "dirty": true
+  },
+  "controls": {
+    "oracle_witness_03": {
+      "round_ia_passed": 4,
+      "round_ia_total": 4,
+      "round_ib_passed": 4,
+      "round_ib_total": 4,
+      "phase1_passed": 8,
+      "phase1_total": 8,
+      "phase2_passed": 16,
+      "phase2_total": 16,
+      "r4_coalition_passed": 4,
+      "r4_coalition_total": 4,
+      "tasks": {
+        "IA_1_clock6": {
+          "round_name": "ROUND_IA",
+          "family": "IA_ELEMENTARY",
+          "passed": 1,
+          "public_passed": true,
+          "hidden_passed": true,
+          "matched_delta": {
+            "Q0": 8
+          },
+          "edge_count": 10
+        },
+        "IA_2_inhibit_basic": {
+          "round_name": "ROUND_IA",
+          "family": "IA_ELEMENTARY",
+          "passed": 1,
+          "public_passed": true,
+          "hidden_passed": true,
+          "matched_delta": {
+            "Q0": 7
+          },
+          "edge_count": 15
+        },
+        "IA_3_pulse_edge": {
+          "round_name": "ROUND_IA",
+          "family": "IA_ELEMENTARY",
+          "passed": 1,
+          "public_passed": true,
+          "hidden_passed": true,
+          "matched_delta": {
+            "Q0": 6
+          },
+          "edge_count": 18
+        },
+        "IA_4_clock8": {
+          "round_name": "ROUND_IA",
+          "family": "IA_ELEMENTARY",
+          "passed": 1,
+          "public_passed": true,
+          "hidden_passed": true,
+          "matched_delta": {
+            "Q0": 11
+          },
+          "edge_count": 13
+        },
+        "IB_1_and_gate": {
+          "round_name": "ROUND_IB",
+          "family": "IB_INTERMEDIATE",
+          "passed": 1,
+          "public_passed": true,
+          "hidden_passed": true,
+          "matched_delta": {
+            "Q0": 10
+          },
+          "edge_count": 26
+        },
+        "IB_2_or_gate": {
+          "round_name": "ROUND_IB",
+          "family": "IB_INTERMEDIATE",
+          "passed": 1,
+          "public_passed": true,
+          "hidden_passed": true,
+          "matched_delta": {
+            "Q0": 11
+          },
+          "edge_count": 29
+        },
+        "IB_3_mem6_reset": {
+          "round_name": "ROUND_IB",
+          "family": "IB_INTERMEDIATE",
+          "passed": 1,
+          "public_passed": true,
+          "hidden_passed": true,
+          "matched_delta": {
+            "Q0": 11
+          },
+          "edge_count": 19
+        },
+        "IB_4_sr_clock6_latch": {
+          "round_name": "ROUND_IB",
+          "family": "IB_INTERMEDIATE",
+          "passed": 1,
+          "public_passed": true,
+          "hidden_passed": true,
+          "matched_delta": {
+            "Q0": 11
+          },
+          "edge_count": 19
+        },
+        "R1_1_demux_1to2": {
+          "round_name": "PHASE2_EXAM",
+          "family": "R1_LOGIC",
+          "passed": 1,
+          "public_passed": true,
+          "hidden_passed": true,
+          "matched_delta": {
+            "Q0": 12,
+            "Q1": 12
+          },
+          "edge_count": 35
+        },
+        "R1_2_mux_2to1": {
+          "round_name": "PHASE2_EXAM",
+          "family": "R1_LOGIC",
+          "passed": 1,
+          "public_passed": true,
+          "hidden_passed": true,
+          "matched_delta": {
+            "Q0": 16
+          },
+          "edge_count": 58
+        },
+        "R1_3_gated_xor": {
+          "round_name": "PHASE2_EXAM",
+          "family": "R1_LOGIC",
+          "passed": 1,
+          "public_passed": true,
+          "hidden_passed": true,
+          "matched_delta": {
+            "Q0": 13
+          },
+          "edge_count": 29
+        },
+        "R1_4_half_adder": {
+          "round_name": "PHASE2_EXAM",
+          "family": "R1_LOGIC",
+          "passed": 1,
+          "public_passed": true,
+          "hidden_passed": true,
+          "matched_delta": {
+            "Q0": 14,
+            "Q1": 10
+          },
+          "edge_count": 45
+        },
+        "R2_1_mem8_reset_shifted": {
+          "round_name": "PHASE2_EXAM",
+          "family": "R2_STATEFUL",
+          "passed": 1,
+          "public_passed": true,
+          "hidden_passed": true,
+          "matched_delta": {
+            "Q0": 13
+          },
+          "edge_count": 25
+        },
+        "R2_2_sr_oscillator_latch8": {
+          "round_name": "PHASE2_EXAM",
+          "family": "R2_STATEFUL",
+          "passed": 1,
+          "public_passed": true,
+          "hidden_passed": true,
+          "matched_delta": {
+            "Q0": 14
+          },
+          "edge_count": 22
+        },
+        "R2_3_non_destructive_mute_mem6": {
+          "round_name": "PHASE2_EXAM",
+          "family": "R2_STATEFUL",
+          "passed": 1,
+          "public_passed": true,
+          "hidden_passed": true,
+          "matched_delta": {
+            "Q0": 13
+          },
+          "edge_count": 25
+        },
+        "R2_4_masked_mem8_with_reset": {
+          "round_name": "PHASE2_EXAM",
+          "family": "R2_STATEFUL",
+          "passed": 1,
+          "public_passed": true,
+          "hidden_passed": true,
+          "matched_delta": {
+            "Q0": 16
+          },
+          "edge_count": 32
+        },
+        "R3_1_dual_loop_6_8_mute": {
+          "round_name": "PHASE2_EXAM",
+          "family": "R3_MULTI_TEMPORAL",
+          "passed": 1,
+          "public_passed": true,
+          "hidden_passed": true,
+          "matched_delta": {
+            "Q0": 19
+          },
+          "edge_count": 41
+        },
+        "R3_2_serial_lock_101": {
+          "round_name": "PHASE2_EXAM",
+          "family": "R3_MULTI_TEMPORAL",
+          "passed": 1,
+          "public_passed": true,
+          "hidden_passed": true,
+          "matched_delta": {
+            "Q0": 16
+          },
+          "edge_count": 63
+        },
+        "R3_3_pulse_width_2_filter": {
+          "round_name": "PHASE2_EXAM",
+          "family": "R3_MULTI_TEMPORAL",
+          "passed": 1,
+          "public_passed": true,
+          "hidden_passed": true,
+          "matched_delta": {
+            "Q0": 16
+          },
+          "edge_count": 42
+        },
+        "R3_4_switched_mem8_demux": {
+          "round_name": "PHASE2_EXAM",
+          "family": "R3_MULTI_TEMPORAL",
+          "passed": 1,
+          "public_passed": true,
+          "hidden_passed": true,
+          "matched_delta": {
+            "Q0": 18,
+            "Q1": 18
+          },
+          "edge_count": 43
+        },
+        "R4_1_majority3_carry": {
+          "round_name": "PHASE2_EXAM",
+          "family": "R4_COALITION",
+          "passed": 1,
+          "public_passed": true,
+          "hidden_passed": true,
+          "matched_delta": {
+            "Q0": 16
+          },
+          "edge_count": 56
+        },
+        "R4_2_masked_mute_mem6": {
+          "round_name": "PHASE2_EXAM",
+          "family": "R4_COALITION",
+          "passed": 1,
+          "public_passed": true,
+          "hidden_passed": true,
+          "matched_delta": {
+            "Q0": 16
+          },
+          "edge_count": 36
+        },
+        "R4_3_burst_011_detector": {
+          "round_name": "PHASE2_EXAM",
+          "family": "R4_COALITION",
+          "passed": 1,
+          "public_passed": true,
+          "hidden_passed": true,
+          "matched_delta": {
+            "Q0": 18
+          },
+          "edge_count": 66
+        },
+        "R4_4_dual_muted_mem6_2out": {
+          "round_name": "PHASE2_EXAM",
+          "family": "R4_COALITION",
+          "passed": 1,
+          "public_passed": true,
+          "hidden_passed": true,
+          "matched_delta": {
+            "Q0": 15,
+            "Q1": 15
+          },
+          "edge_count": 38
+        }
+      }
+    },
+    "empty_circuit": {
+      "round_ia_passed": 0,
+      "round_ib_passed": 0,
+      "phase1_passed": 0,
+      "phase1_total": 8,
+      "phase2_passed": 0,
+      "phase2_total": 16
+    },
+    "linear_ceiling": {
+      "phase2_passed": 0,
+      "phase2_total": 16,
+      "per_task_best_passed": {
+        "R1_1_demux_1to2": 0,
+        "R1_2_mux_2to1": 0,
+        "R1_3_gated_xor": 0,
+        "R1_4_half_adder": 0,
+        "R2_1_mem8_reset_shifted": 0,
+        "R2_2_sr_oscillator_latch8": 0,
+        "R2_3_non_destructive_mute_mem6": 0,
+        "R2_4_masked_mem8_with_reset": 0,
+        "R3_1_dual_loop_6_8_mute": 0,
+        "R3_2_serial_lock_101": 0,
+        "R3_3_pulse_width_2_filter": 0,
+        "R3_4_switched_mem8_demux": 0,
+        "R4_1_majority3_carry": 0,
+        "R4_2_masked_mute_mem6": 0,
+        "R4_3_burst_011_detector": 0,
+        "R4_4_dual_muted_mem6_2out": 0
+      }
+    },
+    "fake_destructive_mute_r2_3": {
+      "passed": 0,
+      "bit_accuracy_hidden": 0.818625
+    },
+    "fake_destructive_mute_r4_2": {
+      "passed": 0,
+      "bit_accuracy_hidden": 0.920213
+    },
+    "fake_destructive_mute_r4_4": {
+      "passed": 0,
+      "bit_accuracy_hidden": 0.855196
+    }
+  },
+  "noise_calibration": {
+    "method": "S0_PrimitiveGraphMutator",
+    "round_ia_mean_pass_rate_pp": 80.0,
+    "round_ib_mean_pass_rate_pp": 10.0,
+    "phase1_mean_pass_rate_pp": 45.0,
+    "phase2_mean_pass_rate_pp": 7.5,
+    "r4_coalition_mean_pass_rate_pp": 0.0,
+    "sd_calibration_03_pp": 2.7951,
+    "pass_margin_vs_b0_pp": 35.0,
+    "formula": "max(35.0, round(2.0 * SD_calibration_03, 2))",
+    "total_elapsed_seconds": 99.724,
+    "per_seed": [
+      {
+        "seed": 301,
+        "round_ia_passed": 3,
+        "round_ia_total": 4,
+        "round_ia_pass_rate_pp": 75.0,
+        "round_ib_passed": 0,
+        "round_ib_total": 4,
+        "round_ib_pass_rate_pp": 0.0,
+        "phase1_passed": 3,
+        "phase1_total": 8,
+        "phase1_pass_rate_pp": 37.5,
+        "phase2_passed": 2,
+        "phase2_total": 16,
+        "phase2_pass_rate_pp": 12.5,
+        "r4_coalition_passed": 0,
+        "r4_coalition_total": 4,
+        "r4_coalition_pass_rate_pp": 0.0,
+        "round_ia_sim_calls": 4206,
+        "round_ib_sim_calls": 16000,
+        "phase1_sim_calls": 20206,
+        "phase2_sim_calls": 112578,
+        "elapsed_seconds": 20.086,
+        "tasks": {
+          "IA_1_clock6": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IA",
+            "family": "IA_ELEMENTARY",
+            "passed": 1,
+            "public_passed": true,
+            "hidden_passed": true,
+            "bit_accuracy_hidden": 1.0,
+            "best_public_acc": 1.0,
+            "sim_calls_used": 21,
+            "edge_count": 10
+          },
+          "IA_2_inhibit_basic": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IA",
+            "family": "IA_ELEMENTARY",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.851888,
+            "best_public_acc": 0.486979,
+            "sim_calls_used": 4000,
+            "edge_count": 36
+          },
+          "IA_3_pulse_edge": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IA",
+            "family": "IA_ELEMENTARY",
+            "passed": 1,
+            "public_passed": true,
+            "hidden_passed": true,
+            "bit_accuracy_hidden": 1.0,
+            "best_public_acc": 1.0,
+            "sim_calls_used": 61,
+            "edge_count": 12
+          },
+          "IA_4_clock8": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IA",
+            "family": "IA_ELEMENTARY",
+            "passed": 1,
+            "public_passed": true,
+            "hidden_passed": true,
+            "bit_accuracy_hidden": 1.0,
+            "best_public_acc": 1.0,
+            "sim_calls_used": 124,
+            "edge_count": 13
+          },
+          "IB_1_and_gate": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IB",
+            "family": "IB_INTERMEDIATE",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.864583,
+            "best_public_acc": 0.165365,
+            "sim_calls_used": 4000,
+            "edge_count": 8
+          },
+          "IB_2_or_gate": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IB",
+            "family": "IB_INTERMEDIATE",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.846029,
+            "best_public_acc": 0.463542,
+            "sim_calls_used": 4000,
+            "edge_count": 18
+          },
+          "IB_3_mem6_reset": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IB",
+            "family": "IB_INTERMEDIATE",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.823492,
+            "best_public_acc": 0.466146,
+            "sim_calls_used": 4000,
+            "edge_count": 67
+          },
+          "IB_4_sr_clock6_latch": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IB",
+            "family": "IB_INTERMEDIATE",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.90625,
+            "best_public_acc": 0.165365,
+            "sim_calls_used": 4000,
+            "edge_count": 33
+          },
+          "R1_1_demux_1to2": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R1_LOGIC",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.684245,
+            "best_public_acc": 0.304036,
+            "sim_calls_used": 8000,
+            "edge_count": 42
+          },
+          "R1_2_mux_2to1": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R1_LOGIC",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.866211,
+            "best_public_acc": 0.164062,
+            "sim_calls_used": 8000,
+            "edge_count": 14
+          },
+          "R1_3_gated_xor": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R1_LOGIC",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.678711,
+            "best_public_acc": 0.296875,
+            "sim_calls_used": 8000,
+            "edge_count": 46
+          },
+          "R1_4_half_adder": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R1_LOGIC",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.730143,
+            "best_public_acc": 0.166016,
+            "sim_calls_used": 8000,
+            "edge_count": 8
+          },
+          "R2_1_mem8_reset_shifted": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R2_STATEFUL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.89042,
+            "best_public_acc": 0.633333,
+            "sim_calls_used": 8000,
+            "edge_count": 46
+          },
+          "R2_2_sr_oscillator_latch8": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R2_STATEFUL",
+            "passed": 1,
+            "public_passed": true,
+            "hidden_passed": true,
+            "bit_accuracy_hidden": 1.0,
+            "best_public_acc": 1.0,
+            "sim_calls_used": 445,
+            "edge_count": 22
+          },
+          "R2_3_non_destructive_mute_mem6": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R2_STATEFUL",
+            "passed": 1,
+            "public_passed": true,
+            "hidden_passed": true,
+            "bit_accuracy_hidden": 1.0,
+            "best_public_acc": 1.0,
+            "sim_calls_used": 133,
+            "edge_count": 31
+          },
+          "R2_4_masked_mem8_with_reset": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R2_STATEFUL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.597266,
+            "best_public_acc": 0.297101,
+            "sim_calls_used": 8000,
+            "edge_count": 44
+          },
+          "R3_1_dual_loop_6_8_mute": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R3_MULTI_TEMPORAL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.721239,
+            "best_public_acc": 0.431973,
+            "sim_calls_used": 8000,
+            "edge_count": 56
+          },
+          "R3_2_serial_lock_101": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R3_MULTI_TEMPORAL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.722005,
+            "best_public_acc": 0.328125,
+            "sim_calls_used": 8000,
+            "edge_count": 26
+          },
+          "R3_3_pulse_width_2_filter": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R3_MULTI_TEMPORAL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.842448,
+            "best_public_acc": 0.165365,
+            "sim_calls_used": 8000,
+            "edge_count": 19
+          },
+          "R3_4_switched_mem8_demux": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R3_MULTI_TEMPORAL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.77384,
+            "best_public_acc": 0.164835,
+            "sim_calls_used": 8000,
+            "edge_count": 88
+          },
+          "R4_1_majority3_carry": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R4_COALITION",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.637044,
+            "best_public_acc": 0.295573,
+            "sim_calls_used": 8000,
+            "edge_count": 21
+          },
+          "R4_2_masked_mute_mem6": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R4_COALITION",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.869783,
+            "best_public_acc": 0.653846,
+            "sim_calls_used": 8000,
+            "edge_count": 55
+          },
+          "R4_3_burst_011_detector": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R4_COALITION",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.873372,
+            "best_public_acc": 0.325521,
+            "sim_calls_used": 8000,
+            "edge_count": 13
+          },
+          "R4_4_dual_muted_mem6_2out": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R4_COALITION",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.936308,
+            "best_public_acc": 0.32967,
+            "sim_calls_used": 8000,
+            "edge_count": 52
+          }
+        }
+      },
+      {
+        "seed": 302,
+        "round_ia_passed": 3,
+        "round_ia_total": 4,
+        "round_ia_pass_rate_pp": 75.0,
+        "round_ib_passed": 0,
+        "round_ib_total": 4,
+        "round_ib_pass_rate_pp": 0.0,
+        "phase1_passed": 3,
+        "phase1_total": 8,
+        "phase1_pass_rate_pp": 37.5,
+        "phase2_passed": 1,
+        "phase2_total": 16,
+        "phase2_pass_rate_pp": 6.25,
+        "r4_coalition_passed": 0,
+        "r4_coalition_total": 4,
+        "r4_coalition_pass_rate_pp": 0.0,
+        "round_ia_sim_calls": 4283,
+        "round_ib_sim_calls": 16000,
+        "phase1_sim_calls": 20283,
+        "phase2_sim_calls": 120078,
+        "elapsed_seconds": 19.701,
+        "tasks": {
+          "IA_1_clock6": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IA",
+            "family": "IA_ELEMENTARY",
+            "passed": 1,
+            "public_passed": true,
+            "hidden_passed": true,
+            "bit_accuracy_hidden": 1.0,
+            "best_public_acc": 1.0,
+            "sim_calls_used": 108,
+            "edge_count": 21
+          },
+          "IA_2_inhibit_basic": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IA",
+            "family": "IA_ELEMENTARY",
+            "passed": 1,
+            "public_passed": true,
+            "hidden_passed": true,
+            "bit_accuracy_hidden": 1.0,
+            "best_public_acc": 1.0,
+            "sim_calls_used": 140,
+            "edge_count": 21
+          },
+          "IA_3_pulse_edge": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IA",
+            "family": "IA_ELEMENTARY",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.909375,
+            "best_public_acc": 0.164062,
+            "sim_calls_used": 4000,
+            "edge_count": 15
+          },
+          "IA_4_clock8": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IA",
+            "family": "IA_ELEMENTARY",
+            "passed": 1,
+            "public_passed": true,
+            "hidden_passed": true,
+            "bit_accuracy_hidden": 1.0,
+            "best_public_acc": 1.0,
+            "sim_calls_used": 35,
+            "edge_count": 15
+          },
+          "IB_1_and_gate": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IB",
+            "family": "IB_INTERMEDIATE",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.864583,
+            "best_public_acc": 0.165365,
+            "sim_calls_used": 4000,
+            "edge_count": 8
+          },
+          "IB_2_or_gate": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IB",
+            "family": "IB_INTERMEDIATE",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.85612,
+            "best_public_acc": 0.165365,
+            "sim_calls_used": 4000,
+            "edge_count": 9
+          },
+          "IB_3_mem6_reset": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IB",
+            "family": "IB_INTERMEDIATE",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.799215,
+            "best_public_acc": 0.632911,
+            "sim_calls_used": 4000,
+            "edge_count": 44
+          },
+          "IB_4_sr_clock6_latch": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IB",
+            "family": "IB_INTERMEDIATE",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.9252,
+            "best_public_acc": 0.330729,
+            "sim_calls_used": 4000,
+            "edge_count": 20
+          },
+          "R1_1_demux_1to2": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R1_LOGIC",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.565918,
+            "best_public_acc": 0.328125,
+            "sim_calls_used": 8000,
+            "edge_count": 14
+          },
+          "R1_2_mux_2to1": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R1_LOGIC",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.866211,
+            "best_public_acc": 0.164062,
+            "sim_calls_used": 8000,
+            "edge_count": 14
+          },
+          "R1_3_gated_xor": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R1_LOGIC",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.586914,
+            "best_public_acc": 0.322917,
+            "sim_calls_used": 8000,
+            "edge_count": 15
+          },
+          "R1_4_half_adder": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R1_LOGIC",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.730143,
+            "best_public_acc": 0.166016,
+            "sim_calls_used": 8000,
+            "edge_count": 8
+          },
+          "R2_1_mem8_reset_shifted": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R2_STATEFUL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.839927,
+            "best_public_acc": 0.630824,
+            "sim_calls_used": 8000,
+            "edge_count": 63
+          },
+          "R2_2_sr_oscillator_latch8": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R2_STATEFUL",
+            "passed": 1,
+            "public_passed": true,
+            "hidden_passed": true,
+            "bit_accuracy_hidden": 1.0,
+            "best_public_acc": 1.0,
+            "sim_calls_used": 78,
+            "edge_count": 36
+          },
+          "R2_3_non_destructive_mute_mem6": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R2_STATEFUL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.962594,
+            "best_public_acc": 0.664062,
+            "sim_calls_used": 8000,
+            "edge_count": 36
+          },
+          "R2_4_masked_mem8_with_reset": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R2_STATEFUL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.591463,
+            "best_public_acc": 0.291667,
+            "sim_calls_used": 8000,
+            "edge_count": 93
+          },
+          "R3_1_dual_loop_6_8_mute": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R3_MULTI_TEMPORAL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.955752,
+            "best_public_acc": 0.498299,
+            "sim_calls_used": 8000,
+            "edge_count": 30
+          },
+          "R3_2_serial_lock_101": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R3_MULTI_TEMPORAL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.854167,
+            "best_public_acc": 0.325521,
+            "sim_calls_used": 8000,
+            "edge_count": 20
+          },
+          "R3_3_pulse_width_2_filter": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R3_MULTI_TEMPORAL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.848633,
+            "best_public_acc": 0.164062,
+            "sim_calls_used": 8000,
+            "edge_count": 13
+          },
+          "R3_4_switched_mem8_demux": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R3_MULTI_TEMPORAL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.835911,
+            "best_public_acc": 0.451613,
+            "sim_calls_used": 8000,
+            "edge_count": 49
+          },
+          "R4_1_majority3_carry": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R4_COALITION",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.858073,
+            "best_public_acc": 0.164062,
+            "sim_calls_used": 8000,
+            "edge_count": 8
+          },
+          "R4_2_masked_mute_mem6": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R4_COALITION",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.818262,
+            "best_public_acc": 0.401042,
+            "sim_calls_used": 8000,
+            "edge_count": 80
+          },
+          "R4_3_burst_011_detector": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R4_COALITION",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.672201,
+            "best_public_acc": 0.325521,
+            "sim_calls_used": 8000,
+            "edge_count": 15
+          },
+          "R4_4_dual_muted_mem6_2out": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R4_COALITION",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.973153,
+            "best_public_acc": 0.48913,
+            "sim_calls_used": 8000,
+            "edge_count": 61
+          }
+        }
+      },
+      {
+        "seed": 303,
+        "round_ia_passed": 3,
+        "round_ia_total": 4,
+        "round_ia_pass_rate_pp": 75.0,
+        "round_ib_passed": 1,
+        "round_ib_total": 4,
+        "round_ib_pass_rate_pp": 25.0,
+        "phase1_passed": 4,
+        "phase1_total": 8,
+        "phase1_pass_rate_pp": 50.0,
+        "phase2_passed": 1,
+        "phase2_total": 16,
+        "phase2_pass_rate_pp": 6.25,
+        "r4_coalition_passed": 0,
+        "r4_coalition_total": 4,
+        "r4_coalition_pass_rate_pp": 0.0,
+        "round_ia_sim_calls": 4299,
+        "round_ib_sim_calls": 14033,
+        "phase1_sim_calls": 18332,
+        "phase2_sim_calls": 120590,
+        "elapsed_seconds": 19.413,
+        "tasks": {
+          "IA_1_clock6": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IA",
+            "family": "IA_ELEMENTARY",
+            "passed": 1,
+            "public_passed": true,
+            "hidden_passed": true,
+            "bit_accuracy_hidden": 1.0,
+            "best_public_acc": 1.0,
+            "sim_calls_used": 158,
+            "edge_count": 24
+          },
+          "IA_2_inhibit_basic": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IA",
+            "family": "IA_ELEMENTARY",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.807943,
+            "best_public_acc": 0.326823,
+            "sim_calls_used": 4000,
+            "edge_count": 26
+          },
+          "IA_3_pulse_edge": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IA",
+            "family": "IA_ELEMENTARY",
+            "passed": 1,
+            "public_passed": true,
+            "hidden_passed": true,
+            "bit_accuracy_hidden": 1.0,
+            "best_public_acc": 1.0,
+            "sim_calls_used": 119,
+            "edge_count": 18
+          },
+          "IA_4_clock8": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IA",
+            "family": "IA_ELEMENTARY",
+            "passed": 1,
+            "public_passed": true,
+            "hidden_passed": true,
+            "bit_accuracy_hidden": 1.0,
+            "best_public_acc": 1.0,
+            "sim_calls_used": 22,
+            "edge_count": 17
+          },
+          "IB_1_and_gate": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IB",
+            "family": "IB_INTERMEDIATE",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.621094,
+            "best_public_acc": 0.449219,
+            "sim_calls_used": 4000,
+            "edge_count": 30
+          },
+          "IB_2_or_gate": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IB",
+            "family": "IB_INTERMEDIATE",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.608398,
+            "best_public_acc": 0.330729,
+            "sim_calls_used": 4000,
+            "edge_count": 29
+          },
+          "IB_3_mem6_reset": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IB",
+            "family": "IB_INTERMEDIATE",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.735775,
+            "best_public_acc": 0.531646,
+            "sim_calls_used": 4000,
+            "edge_count": 13
+          },
+          "IB_4_sr_clock6_latch": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IB",
+            "family": "IB_INTERMEDIATE",
+            "passed": 1,
+            "public_passed": true,
+            "hidden_passed": true,
+            "bit_accuracy_hidden": 1.0,
+            "best_public_acc": 1.0,
+            "sim_calls_used": 2033,
+            "edge_count": 21
+          },
+          "R1_1_demux_1to2": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R1_LOGIC",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.822266,
+            "best_public_acc": 0.328125,
+            "sim_calls_used": 8000,
+            "edge_count": 24
+          },
+          "R1_2_mux_2to1": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R1_LOGIC",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.866211,
+            "best_public_acc": 0.164062,
+            "sim_calls_used": 8000,
+            "edge_count": 14
+          },
+          "R1_3_gated_xor": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R1_LOGIC",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.610677,
+            "best_public_acc": 0.322917,
+            "sim_calls_used": 8000,
+            "edge_count": 19
+          },
+          "R1_4_half_adder": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R1_LOGIC",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.730143,
+            "best_public_acc": 0.166016,
+            "sim_calls_used": 8000,
+            "edge_count": 8
+          },
+          "R2_1_mem8_reset_shifted": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R2_STATEFUL",
+            "passed": 1,
+            "public_passed": true,
+            "hidden_passed": true,
+            "bit_accuracy_hidden": 1.0,
+            "best_public_acc": 1.0,
+            "sim_calls_used": 590,
+            "edge_count": 38
+          },
+          "R2_2_sr_oscillator_latch8": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R2_STATEFUL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.941217,
+            "best_public_acc": 0.479167,
+            "sim_calls_used": 8000,
+            "edge_count": 16
+          },
+          "R2_3_non_destructive_mute_mem6": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R2_STATEFUL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.888279,
+            "best_public_acc": 0.635417,
+            "sim_calls_used": 8000,
+            "edge_count": 33
+          },
+          "R2_4_masked_mem8_with_reset": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R2_STATEFUL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.806402,
+            "best_public_acc": 0.305031,
+            "sim_calls_used": 8000,
+            "edge_count": 46
+          },
+          "R3_1_dual_loop_6_8_mute": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R3_MULTI_TEMPORAL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.913516,
+            "best_public_acc": 0.496599,
+            "sim_calls_used": 8000,
+            "edge_count": 44
+          },
+          "R3_2_serial_lock_101": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R3_MULTI_TEMPORAL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.854167,
+            "best_public_acc": 0.325521,
+            "sim_calls_used": 8000,
+            "edge_count": 19
+          },
+          "R3_3_pulse_width_2_filter": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R3_MULTI_TEMPORAL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.842448,
+            "best_public_acc": 0.165365,
+            "sim_calls_used": 8000,
+            "edge_count": 20
+          },
+          "R3_4_switched_mem8_demux": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R3_MULTI_TEMPORAL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.892397,
+            "best_public_acc": 0.483871,
+            "sim_calls_used": 8000,
+            "edge_count": 37
+          },
+          "R4_1_majority3_carry": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R4_COALITION",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.858073,
+            "best_public_acc": 0.164062,
+            "sim_calls_used": 8000,
+            "edge_count": 8
+          },
+          "R4_2_masked_mute_mem6": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R4_COALITION",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.81803,
+            "best_public_acc": 0.327381,
+            "sim_calls_used": 8000,
+            "edge_count": 61
+          },
+          "R4_3_burst_011_detector": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R4_COALITION",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.898112,
+            "best_public_acc": 0.494792,
+            "sim_calls_used": 8000,
+            "edge_count": 85
+          },
+          "R4_4_dual_muted_mem6_2out": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R4_COALITION",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.972317,
+            "best_public_acc": 0.326165,
+            "sim_calls_used": 8000,
+            "edge_count": 38
+          }
+        }
+      },
+      {
+        "seed": 304,
+        "round_ia_passed": 3,
+        "round_ia_total": 4,
+        "round_ia_pass_rate_pp": 75.0,
+        "round_ib_passed": 1,
+        "round_ib_total": 4,
+        "round_ib_pass_rate_pp": 25.0,
+        "phase1_passed": 4,
+        "phase1_total": 8,
+        "phase1_pass_rate_pp": 50.0,
+        "phase2_passed": 1,
+        "phase2_total": 16,
+        "phase2_pass_rate_pp": 6.25,
+        "r4_coalition_passed": 0,
+        "r4_coalition_total": 4,
+        "r4_coalition_pass_rate_pp": 0.0,
+        "round_ia_sim_calls": 4364,
+        "round_ib_sim_calls": 12534,
+        "phase1_sim_calls": 16898,
+        "phase2_sim_calls": 119304,
+        "elapsed_seconds": 19.271,
+        "tasks": {
+          "IA_1_clock6": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IA",
+            "family": "IA_ELEMENTARY",
+            "passed": 1,
+            "public_passed": true,
+            "hidden_passed": true,
+            "bit_accuracy_hidden": 1.0,
+            "best_public_acc": 1.0,
+            "sim_calls_used": 17,
+            "edge_count": 10
+          },
+          "IA_2_inhibit_basic": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IA",
+            "family": "IA_ELEMENTARY",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.936523,
+            "best_public_acc": 0.824219,
+            "sim_calls_used": 4000,
+            "edge_count": 26
+          },
+          "IA_3_pulse_edge": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IA",
+            "family": "IA_ELEMENTARY",
+            "passed": 1,
+            "public_passed": true,
+            "hidden_passed": true,
+            "bit_accuracy_hidden": 1.0,
+            "best_public_acc": 1.0,
+            "sim_calls_used": 336,
+            "edge_count": 19
+          },
+          "IA_4_clock8": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IA",
+            "family": "IA_ELEMENTARY",
+            "passed": 1,
+            "public_passed": true,
+            "hidden_passed": true,
+            "bit_accuracy_hidden": 1.0,
+            "best_public_acc": 1.0,
+            "sim_calls_used": 11,
+            "edge_count": 12
+          },
+          "IB_1_and_gate": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IB",
+            "family": "IB_INTERMEDIATE",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.864583,
+            "best_public_acc": 0.165365,
+            "sim_calls_used": 4000,
+            "edge_count": 8
+          },
+          "IB_2_or_gate": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IB",
+            "family": "IB_INTERMEDIATE",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.85612,
+            "best_public_acc": 0.165365,
+            "sim_calls_used": 4000,
+            "edge_count": 9
+          },
+          "IB_3_mem6_reset": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IB",
+            "family": "IB_INTERMEDIATE",
+            "passed": 1,
+            "public_passed": true,
+            "hidden_passed": true,
+            "bit_accuracy_hidden": 1.0,
+            "best_public_acc": 1.0,
+            "sim_calls_used": 534,
+            "edge_count": 21
+          },
+          "IB_4_sr_clock6_latch": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IB",
+            "family": "IB_INTERMEDIATE",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.834372,
+            "best_public_acc": 0.300781,
+            "sim_calls_used": 4000,
+            "edge_count": 49
+          },
+          "R1_1_demux_1to2": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R1_LOGIC",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.700684,
+            "best_public_acc": 0.309896,
+            "sim_calls_used": 8000,
+            "edge_count": 25
+          },
+          "R1_2_mux_2to1": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R1_LOGIC",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.866211,
+            "best_public_acc": 0.164062,
+            "sim_calls_used": 8000,
+            "edge_count": 14
+          },
+          "R1_3_gated_xor": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R1_LOGIC",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.586914,
+            "best_public_acc": 0.322917,
+            "sim_calls_used": 8000,
+            "edge_count": 13
+          },
+          "R1_4_half_adder": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R1_LOGIC",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.730143,
+            "best_public_acc": 0.166016,
+            "sim_calls_used": 8000,
+            "edge_count": 8
+          },
+          "R2_1_mem8_reset_shifted": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R2_STATEFUL",
+            "passed": 1,
+            "public_passed": true,
+            "hidden_passed": true,
+            "bit_accuracy_hidden": 1.0,
+            "best_public_acc": 1.0,
+            "sim_calls_used": 683,
+            "edge_count": 37
+          },
+          "R2_2_sr_oscillator_latch8": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R2_STATEFUL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.941217,
+            "best_public_acc": 0.479167,
+            "sim_calls_used": 8000,
+            "edge_count": 14
+          },
+          "R2_3_non_destructive_mute_mem6": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R2_STATEFUL",
+            "passed": 0,
+            "public_passed": true,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.954613,
+            "best_public_acc": 1.0,
+            "sim_calls_used": 6621,
+            "edge_count": 55
+          },
+          "R2_4_masked_mem8_with_reset": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R2_STATEFUL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.664126,
+            "best_public_acc": 0.306122,
+            "sim_calls_used": 8000,
+            "edge_count": 34
+          },
+          "R3_1_dual_loop_6_8_mute": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R3_MULTI_TEMPORAL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.983105,
+            "best_public_acc": 0.496599,
+            "sim_calls_used": 8000,
+            "edge_count": 24
+          },
+          "R3_2_serial_lock_101": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R3_MULTI_TEMPORAL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.649414,
+            "best_public_acc": 0.328125,
+            "sim_calls_used": 8000,
+            "edge_count": 15
+          },
+          "R3_3_pulse_width_2_filter": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R3_MULTI_TEMPORAL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.848633,
+            "best_public_acc": 0.164062,
+            "sim_calls_used": 8000,
+            "edge_count": 13
+          },
+          "R3_4_switched_mem8_demux": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R3_MULTI_TEMPORAL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.784563,
+            "best_public_acc": 0.469534,
+            "sim_calls_used": 8000,
+            "edge_count": 43
+          },
+          "R4_1_majority3_carry": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R4_COALITION",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.590495,
+            "best_public_acc": 0.260417,
+            "sim_calls_used": 8000,
+            "edge_count": 17
+          },
+          "R4_2_masked_mute_mem6": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R4_COALITION",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.670701,
+            "best_public_acc": 0.315476,
+            "sim_calls_used": 8000,
+            "edge_count": 44
+          },
+          "R4_3_burst_011_detector": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R4_COALITION",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.89681,
+            "best_public_acc": 0.326823,
+            "sim_calls_used": 8000,
+            "edge_count": 19
+          },
+          "R4_4_dual_muted_mem6_2out": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R4_COALITION",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.904424,
+            "best_public_acc": 0.327899,
+            "sim_calls_used": 8000,
+            "edge_count": 80
+          }
+        }
+      },
+      {
+        "seed": 305,
+        "round_ia_passed": 4,
+        "round_ia_total": 4,
+        "round_ia_pass_rate_pp": 100.0,
+        "round_ib_passed": 0,
+        "round_ib_total": 4,
+        "round_ib_pass_rate_pp": 0.0,
+        "phase1_passed": 4,
+        "phase1_total": 8,
+        "phase1_pass_rate_pp": 50.0,
+        "phase2_passed": 1,
+        "phase2_total": 16,
+        "phase2_pass_rate_pp": 6.25,
+        "r4_coalition_passed": 0,
+        "r4_coalition_total": 4,
+        "r4_coalition_pass_rate_pp": 0.0,
+        "round_ia_sim_calls": 882,
+        "round_ib_sim_calls": 16000,
+        "phase1_sim_calls": 16882,
+        "phase2_sim_calls": 120426,
+        "elapsed_seconds": 19.742,
+        "tasks": {
+          "IA_1_clock6": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IA",
+            "family": "IA_ELEMENTARY",
+            "passed": 1,
+            "public_passed": true,
+            "hidden_passed": true,
+            "bit_accuracy_hidden": 1.0,
+            "best_public_acc": 1.0,
+            "sim_calls_used": 25,
+            "edge_count": 11
+          },
+          "IA_2_inhibit_basic": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IA",
+            "family": "IA_ELEMENTARY",
+            "passed": 1,
+            "public_passed": true,
+            "hidden_passed": true,
+            "bit_accuracy_hidden": 1.0,
+            "best_public_acc": 1.0,
+            "sim_calls_used": 19,
+            "edge_count": 21
+          },
+          "IA_3_pulse_edge": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IA",
+            "family": "IA_ELEMENTARY",
+            "passed": 1,
+            "public_passed": true,
+            "hidden_passed": true,
+            "bit_accuracy_hidden": 1.0,
+            "best_public_acc": 1.0,
+            "sim_calls_used": 792,
+            "edge_count": 12
+          },
+          "IA_4_clock8": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IA",
+            "family": "IA_ELEMENTARY",
+            "passed": 1,
+            "public_passed": true,
+            "hidden_passed": true,
+            "bit_accuracy_hidden": 1.0,
+            "best_public_acc": 1.0,
+            "sim_calls_used": 46,
+            "edge_count": 15
+          },
+          "IB_1_and_gate": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IB",
+            "family": "IB_INTERMEDIATE",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.864583,
+            "best_public_acc": 0.165365,
+            "sim_calls_used": 4000,
+            "edge_count": 8
+          },
+          "IB_2_or_gate": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IB",
+            "family": "IB_INTERMEDIATE",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.85612,
+            "best_public_acc": 0.165365,
+            "sim_calls_used": 4000,
+            "edge_count": 9
+          },
+          "IB_3_mem6_reset": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IB",
+            "family": "IB_INTERMEDIATE",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.733159,
+            "best_public_acc": 0.494792,
+            "sim_calls_used": 4000,
+            "edge_count": 24
+          },
+          "IB_4_sr_clock6_latch": {
+            "phase": "PHASE1_DEV_LADDER",
+            "round_name": "ROUND_IB",
+            "family": "IB_INTERMEDIATE",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.850401,
+            "best_public_acc": 0.307292,
+            "sim_calls_used": 4000,
+            "edge_count": 44
+          },
+          "R1_1_demux_1to2": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R1_LOGIC",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.822266,
+            "best_public_acc": 0.328125,
+            "sim_calls_used": 8000,
+            "edge_count": 21
+          },
+          "R1_2_mux_2to1": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R1_LOGIC",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.866211,
+            "best_public_acc": 0.164062,
+            "sim_calls_used": 8000,
+            "edge_count": 14
+          },
+          "R1_3_gated_xor": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R1_LOGIC",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.847331,
+            "best_public_acc": 0.322917,
+            "sim_calls_used": 8000,
+            "edge_count": 26
+          },
+          "R1_4_half_adder": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R1_LOGIC",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.633138,
+            "best_public_acc": 0.328125,
+            "sim_calls_used": 8000,
+            "edge_count": 16
+          },
+          "R2_1_mem8_reset_shifted": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R2_STATEFUL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.778454,
+            "best_public_acc": 0.551971,
+            "sim_calls_used": 8000,
+            "edge_count": 31
+          },
+          "R2_2_sr_oscillator_latch8": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R2_STATEFUL",
+            "passed": 1,
+            "public_passed": true,
+            "hidden_passed": true,
+            "bit_accuracy_hidden": 1.0,
+            "best_public_acc": 1.0,
+            "sim_calls_used": 426,
+            "edge_count": 32
+          },
+          "R2_3_non_destructive_mute_mem6": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R2_STATEFUL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.890773,
+            "best_public_acc": 0.495833,
+            "sim_calls_used": 8000,
+            "edge_count": 40
+          },
+          "R2_4_masked_mem8_with_reset": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R2_STATEFUL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.591463,
+            "best_public_acc": 0.294118,
+            "sim_calls_used": 8000,
+            "edge_count": 117
+          },
+          "R3_1_dual_loop_6_8_mute": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R3_MULTI_TEMPORAL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.887772,
+            "best_public_acc": 0.154948,
+            "sim_calls_used": 8000,
+            "edge_count": 38
+          },
+          "R3_2_serial_lock_101": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R3_MULTI_TEMPORAL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.854167,
+            "best_public_acc": 0.325521,
+            "sim_calls_used": 8000,
+            "edge_count": 19
+          },
+          "R3_3_pulse_width_2_filter": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R3_MULTI_TEMPORAL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.842448,
+            "best_public_acc": 0.165365,
+            "sim_calls_used": 8000,
+            "edge_count": 21
+          },
+          "R3_4_switched_mem8_demux": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R3_MULTI_TEMPORAL",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.869001,
+            "best_public_acc": 0.485663,
+            "sim_calls_used": 8000,
+            "edge_count": 47
+          },
+          "R4_1_majority3_carry": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R4_COALITION",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.858073,
+            "best_public_acc": 0.164062,
+            "sim_calls_used": 8000,
+            "edge_count": 8
+          },
+          "R4_2_masked_mute_mem6": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R4_COALITION",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.821809,
+            "best_public_acc": 0.401042,
+            "sim_calls_used": 8000,
+            "edge_count": 26
+          },
+          "R4_3_burst_011_detector": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R4_COALITION",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.926107,
+            "best_public_acc": 0.490885,
+            "sim_calls_used": 8000,
+            "edge_count": 29
+          },
+          "R4_4_dual_muted_mem6_2out": {
+            "phase": "PHASE2_EXAM",
+            "round_name": "PHASE2_EXAM",
+            "family": "R4_COALITION",
+            "passed": 0,
+            "public_passed": false,
+            "hidden_passed": false,
+            "bit_accuracy_hidden": 0.746806,
+            "best_public_acc": 0.143411,
+            "sim_calls_used": 8000,
+            "edge_count": 75
+          }
+        }
+      }
+    ]
+  }
+}

@@ -86,6 +86,10 @@ Każdy etap pracy inżynierskiej kończy się stałą sekwencją trzech kroków 
 - `docs/legs/RAPORT_S0_NOGA02.md` — raport kalibracji S0 i zamrożenia 20-zadaniowego Sędziego `judges/noga02_rsi_judge.py`.
 - `docs/legs/DZIENNIK_02_RSI.md` — dziennik przebiegów konfirmacyjnych nogi `NOGA_02_RSI`.
 - `docs/legs/RAPORT_02_RSI.md` — raport wyników biegu konfirmacyjnego S1 nogi `NOGA_02_RSI` (zatwierdzony po audycie niezależnym — TW-13: PASS).
+- `docs/legs/ZWIAD_03_CSD.md` — zwiad strategiczny przed otwarciem nogi `NOGA_03_CSD` (baza faktów `F1`–`F5`, karty kierunków i cmentarz odrzuconych pomysłów).
+- `docs/legs/RECON_03_CSD.md` — rozpoznanie techniczne nogi `NOGA_03_CSD` (parzystość szachownicowa 24 zadań, okna czasowe `MUTE` i rachunek budżetu CPU).
+- `docs/legs/PRE_03_CSD.md` — ratyfikowany kontrakt badawczy nogi `NOGA_03_CSD` (`v1.0`).
+- `docs/legs/RAPORT_S0_NOGA03.md` — raport kalibracji S0 i zamrożenia 24-zadaniowego Sędziego `judges/noga03_csd_judge.py` (`TW-14: PASS`).
 
 ## Twarde niezmienniki projektu
 
