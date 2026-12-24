@@ -1,0 +1,9 @@
+# DZIENNIK_03_CSD — Rejestr przebiegów na ziarnach konfirmacyjnych `[301, 302, 303, 304, 305]`
+
+- **Kontrakt**: `docs/legs/PRE_03_CSD.md` (`v1.0 — RATYFIKOWANY 2026-12-24`, S0 commit `9273f67e`)
+- **Zasada prowadzenia dziennika**: każdy przebieg dotykający zamrożonych ziaren konfirmacyjnych `[301, 302, 303, 304, 305]` (również przerwany lub nieudany) musi zostać tu odnotowany. Całe strojenie, diagnostykę i testy jednostkowe pakietu `inventor/csd/` prowadzi się wyłącznie na ziarnach deweloperskich `29` i `31`.
+
+| Nr | Data UTC | Zakres / Metody | Ziarna | Status | Artefakt | Uwagi |
+|---:|---|---|---|---|---|---|
+| 0 | `2026-12-24` | Wpis predykcji `KSIEGA_PREDYKCJI.md` przed otwarciem S1 | — | `ZAPISANO` | `KSIEGA_PREDYKCJI.md` | Predykcje (`P(PASS) = 0.68` oraz przedziały dla `B0`, `B1_RSI_Gen2`, `B2_StrongestNoga02_NoHeur`, `Abl_NoCoalitionArchive`, `Abl_NoBranchFusion`, `Inventor_CSD` i klastra wielogałęziowego) zamrożone przed utworzeniem pakietu `inventor/csd/` i przed jakimkolwiek dotknięciem ziaren `301..305`. |
+| 1 | `2026-12-24` | Jednorazowy pełny bieg konfirmacyjny S1: `B0_PrimitiveSearch`, `B1_RSI_Gen2`, `B2_StrongestNoga02_NoHeur`, `Abl_NoCoalitionArchive`, `Abl_NoBranchFusion`, `Inventor_CSD` + eksport 5 śladów podglądu dla ziarna `301` | `301, 302, 303, 304, 305` | `ZAKOŃCZONO (PASS)` | `artifacts/s1_noga03_results.json`, `artifacts/trace_s1_noga03_seed301_*.json` | Komenda: `.\.venv\Scripts\python.exe -m inventor.csd.runner --seeds 301 302 303 304 305 --output artifacts/s1_noga03_results.json --export-traces-seed 301`. Czas: `1 927.75 s` (`32 min 08 s`). Wyniki Fazy II (`N=80`): `B0=3.75%`, `B1=36.25%`, `B2=40.00%`, `Abl_NoCoalitionArchive=48.75%`, `Abl_NoBranchFusion=58.75%`, `Inventor_CSD=73.75%` (`59/80`, `R4=13/20`, `C4=11/20`, `3in=7/10`, `1 240.51` wyw./zal.). Werdykt mechaniczny `PRE_03_CSD v1.0`: `PASS`. |
