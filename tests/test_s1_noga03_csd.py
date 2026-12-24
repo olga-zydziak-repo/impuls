@@ -17,6 +17,7 @@ from inventor.csd.coalition import (
     evaluate_candidate_coalition,
 )
 from inventor.csd.compiler import (
+    _D4_CACHE,
     CompiledMotif,
     enumerate_3x3_2pin_hub_candidates,
     max_in_deg,
@@ -34,7 +35,11 @@ from inventor.csd.runner import (
     deterministic_task_rng_03,
 )
 from judges.integrity import verify_frozen_judges
-from judges.noga03_csd_judge import Noga03CsdJudge
+from judges.noga03_csd_judge import (
+    ROUND_IA_TASK_IDS,
+    ROUND_IB_TASK_IDS,
+    Noga03CsdJudge,
+)
 from sim.grid import Circuit, PhysicsConfig
 from tests.test_s0_noga03_csd_judge import scan_csd_source_for_violations
 from tests.test_s1_inventor_hra import scan_inventor_for_free_simulations
@@ -215,6 +220,7 @@ class TestS1CsdHonestyGuardsAndPrimitiveInvariants(unittest.TestCase):
 
 class TestS1CsdMechanismsAndDevSeed29(unittest.TestCase):
     def test_paid_2pin_superoptimization_coalition_archive_and_fusion_on_dev_seed_29(self) -> None:
+        _D4_CACHE.clear()
         t0 = time.perf_counter()
         judge = Noga03CsdJudge()
 
@@ -429,6 +435,106 @@ class TestS1CsdMechanismsAndDevSeed29(unittest.TestCase):
             self.assertGreaterEqual(len(td.get("readout_windows", [])), 1)
             self.assertGreaterEqual(len(td.get("zones", [])), 1)
             self.assertGreaterEqual(len(td.get("discovered_bricks", [])), 1)
+
+    def test_tw15_regression_live_subset(self) -> None:
+        """Fast live regression for TW-15 with clean _D4_CACHE isolation (< 18 s):
+        1) Seed 302 Phase I (ROUND_IA + ROUND_IB): compiles 5-edge superopt_hub and two 8-edge
+           superopt_2pin motifs without _contract_symmetric_fork_neck.
+        2) Seed 304 live Phase II pure 3-input fusion pair (R1_2_mux_2to1 + R4_1_majority3_carry):
+           both pass public + hidden with fusion_solved=True.
+        3) All 5 seed-301 viewer traces (< 25 KB) expose >= 2 active input ports on multi-input
+           tasks (R1_2, R4_2, R4_4, FAIL_R3_1) and 3 MUTE readout windows on mute tasks.
+        """
+        t0 = time.perf_counter()
+        judge = Noga03CsdJudge()
+
+        # 1) Seed 302 Phase I: full ROUND_IA + ROUND_IB compiles superopt_hub + 2x superopt_2pin
+        _D4_CACHE.clear()
+        ws302 = CsdWorkshop(config=CSD_METHOD_CONFIGS["Inventor_CSD"])
+        ia_302 = _run_csd_phase1_round(judge, ws302, ROUND_IA_TASK_IDS, seed=302, round_gen=1)
+        ib_302 = _run_csd_phase1_round(judge, ws302, ROUND_IB_TASK_IDS, seed=302, round_gen=2)
+        self.assertGreaterEqual(ia_302["passed"], 3)
+        self.assertEqual(ib_302["passed"], 4)
+        hubs_302 = [
+            m
+            for m in ws302.compiled_motifs.values()
+            if m.motif_class == "superopt_hub" and len(m.edges) == 5 and len(m.in_pins) == 2
+        ]
+        so2_302 = [
+            m
+            for m in ws302.compiled_motifs.values()
+            if m.motif_class == "superopt_2pin" and len(m.edges) == 8 and len(m.in_pins) == 2
+        ]
+        self.assertGreaterEqual(len(hubs_302), 1, "Expected 5-edge superopt_hub on seed 302")
+        self.assertGreaterEqual(len(so2_302), 2, "Expected two 8-edge superopt_2pin motifs on seed 302")
+
+        # 2) Seed 304 live pure 3-input fusion pair {R1_2_mux_2to1, R4_1_majority3_carry}
+        _D4_CACHE.clear()
+        ws304 = CsdWorkshop(config=CSD_METHOD_CONFIGS["Inventor_CSD"])
+        _run_csd_phase1_round(
+            judge,
+            ws304,
+            ("IA_1_clock6", "IA_3_pulse_edge", "IA_4_clock8"),
+            seed=304,
+            round_gen=1,
+        )
+        _run_csd_phase1_round(judge, ws304, ROUND_IB_TASK_IDS, seed=304, round_gen=2)
+        for tid in ("R1_2_mux_2to1", "R4_1_majority3_carry"):
+            h = judge.get_task_handle(tid)
+            sim = judge.make_budgeted_simulator(tid)
+            ad = CsdBoardAdapter(h, sim)
+            circ, meta = solve_task_with_csd_workshop(
+                ad,
+                ws304.clone(),
+                deterministic_task_rng_03(304, tid),
+                is_phase1=False,
+                round_gen=2,
+                record_registry=False,
+            )
+            verdict = judge.submit(tid, circ, sim_calls_used=sim.sim_calls)
+            self.assertEqual(verdict.passed, 1, f"TW-15 live regression failed on {tid}: {verdict}")
+            self.assertTrue(verdict.hidden_passed, f"TW-15 hidden check failed on {tid}: {verdict}")
+            self.assertTrue(
+                meta["fusion_stats"]["fusion_solved"],
+                f"Expected FuseSubgoalElitesOp to solve {tid}: {meta['fusion_stats']}",
+            )
+            self.assertLessEqual(sim.sim_calls, h.max_sim_calls)
+
+        # 3) Verify all 5 seed-301 viewer traces have active control ports and valid MUTE windows
+        expected_multi_in = {
+            "trace_s1_noga03_seed301_R1_2.json",
+            "trace_s1_noga03_seed301_R4_2.json",
+            "trace_s1_noga03_seed301_R4_4.json",
+            "trace_s1_noga03_seed301_FAIL_R3_1.json",
+        }
+        expected_mute_traces = {
+            "trace_s1_noga03_seed301_R4_2.json",
+            "trace_s1_noga03_seed301_R4_4.json",
+            "trace_s1_noga03_seed301_FAIL_R3_1.json",
+        }
+        trace_paths = sorted((REPO_ROOT / "artifacts").glob("trace_s1_noga03_seed301_*.json"))
+        self.assertEqual(len(trace_paths), 5, f"Expected 5 seed-301 traces, got {len(trace_paths)}")
+        for tp in trace_paths:
+            self.assertLess(tp.stat().st_size, 25_000, f"Trace {tp.name} exceeds 25 KB")
+            td = json.loads(tp.read_text(encoding="utf-8"))
+            inputs_map = td.get("inputs", {})
+            active_in_ports = sum(1 for seq in inputs_map.values() if sum(seq) > 0)
+            if tp.name in expected_multi_in:
+                self.assertGreaterEqual(
+                    active_in_ports,
+                    2,
+                    f"Multi-input trace {tp.name} must have >=2 active input ports, got {active_in_ports}",
+                )
+            else:
+                self.assertGreaterEqual(active_in_ports, 1)
+            if tp.name in expected_mute_traces:
+                windows = td.get("readout_windows", [])
+                self.assertEqual(len(windows), 3, f"Expected 3 MUTE windows in {tp.name}")
+                self.assertIn("MUTE", windows[1]["label"])
+                self.assertEqual(windows[1]["start"], 42)
+
+        elapsed = time.perf_counter() - t0
+        self.assertLess(elapsed, 18.0, f"TW-15 live regression test too slow: {elapsed:.2f}s")
 
 
 if __name__ == "__main__":

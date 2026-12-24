@@ -619,6 +619,8 @@ def export_viewer_traces_03(
         matched_delta: dict[str, int] | None,
         steps: int,
         is_fail: bool,
+        *,
+        has_active_mute_window: bool = False,
     ) -> list[dict[str, Any]]:
         if "mem6" in tid:
             win_len = 6
@@ -630,6 +632,23 @@ def export_viewer_traces_03(
             start_delta = min(int(v) for v in matched_delta.values())
         else:
             start_delta = 12
+
+        if "mute" in tid.lower() and has_active_mute_window:
+            start_rec = start_delta
+            while start_rec < 72:
+                start_rec += win_len
+            mute_windows: list[dict[str, Any]] = []
+            for label, st_t in (
+                ("Okno 1 (przed MUTE)", start_delta),
+                ("Okno 2 (cisza MUTE)", 42),
+                ("Okno 3 (powrót po MUTE)", start_rec),
+            ):
+                end_t = st_t + win_len - 1
+                if 0 <= st_t <= end_t < steps:
+                    mute_windows.append({"label": label, "start": st_t, "end": end_t})
+            if mute_windows:
+                return mute_windows
+
         windows: list[dict[str, Any]] = []
         for lap in range(3):
             start = start_delta + lap * win_len
@@ -641,12 +660,25 @@ def export_viewer_traces_03(
 
     def _build_payload(tid: str, circuit: Circuit, rec: dict[str, Any], is_fail: bool) -> dict[str, Any]:
         handle = judge.get_task_handle(tid)
-        case_idx = 0
-        for idx_c, c_inp in enumerate(handle.public_inputs):
-            if sum(sum(v) for v in c_inp.values()) > 0:
-                case_idx = idx_c
-                break
+        first_port = sorted(handle.inputs.keys())[0]
+        nonzero_p0 = [
+            idx_c for idx_c, c_inp in enumerate(handle.public_inputs) if sum(c_inp[first_port]) > 0
+        ]
+        if nonzero_p0:
+            case_idx = max(
+                nonzero_p0,
+                key=lambda idx_c: (
+                    sum(1 for seq in handle.public_inputs[idx_c].values() if sum(seq) > 0),
+                    1 if len(set(handle.public_inputs[idx_c][first_port][:12])) > 1 else 0,
+                    -idx_c,
+                ),
+            )
+        else:
+            case_idx = 0
         inp = {k: list(v) for k, v in handle.public_inputs[case_idx].items()}
+        has_active_mute_window = any(
+            sum(seq[32:56]) > 0 for p_name, seq in inp.items() if p_name != first_port
+        )
         edges_nodes = sorted({p for e in circuit.edges for p in e})
         zones: list[dict[str, Any]] = []
         if edges_nodes:
@@ -716,7 +748,11 @@ def export_viewer_traces_03(
             "inputs": inp,
             "zones": zones,
             "readout_windows": _build_readout_windows(
-                tid, rec.get("matched_delta"), handle.steps, is_fail
+                tid,
+                rec.get("matched_delta"),
+                handle.steps,
+                is_fail,
+                has_active_mute_window=has_active_mute_window,
             ),
             "discovered_bricks": bricks,
             "attempt_info": {

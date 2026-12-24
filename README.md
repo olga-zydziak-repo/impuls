@@ -91,7 +91,7 @@ Każdy etap pracy inżynierskiej kończy się stałą sekwencją trzech kroków 
 - `docs/legs/PRE_03_CSD.md` — ratyfikowany kontrakt badawczy nogi `NOGA_03_CSD` (`v1.0`).
 - `docs/legs/RAPORT_S0_NOGA03.md` — raport kalibracji S0 i zamrożenia 24-zadaniowego Sędziego `judges/noga03_csd_judge.py` (`TW-14: PASS`).
 - `docs/legs/DZIENNIK_03_CSD.md` — dziennik przebiegów konfirmacyjnych nogi `NOGA_03_CSD`.
-- `docs/legs/RAPORT_03_CSD.md` — raport wyników jednorazowego biegu konfirmacyjnego S1 nogi `NOGA_03_CSD` (`TW-15` — propozycja, oczekuje na audyt niezależny S1).
+- `docs/legs/RAPORT_03_CSD.md` — raport wyników jednorazowego biegu konfirmacyjnego S1 nogi `NOGA_03_CSD` (zatwierdzony po audycie niezależnym — TW-15: PASS).
 
 ## Twarde niezmienniki projektu
 

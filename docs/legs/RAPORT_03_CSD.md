@@ -5,7 +5,7 @@
 - **Kontrakt**: `docs/legs/PRE_03_CSD.md` (`v1.0 — RATYFIKOWANY 2026-12-24`, commit S0: `9273f67e`)
 - **Artefakt główny**: `artifacts/s1_noga03_results.json`
 - **Dziennik przebiegów konfirmacyjnych**: `docs/legs/DZIENNIK_03_CSD.md` (1 jednorazowy bieg na zamrożonych ziarnach `[301, 302, 303, 304, 305]`; całe strojenie, diagnostyka i testy jednostkowe odbyły się przed konfirmacją wyłącznie na ziarnach deweloperskich `29` i `31`)
-- **Status w Księdze Twierdzeń**: `PROPOZYCJA TW-15: PASS (oczekuje na audyt niezależny S1)`
+- **Status w Księdze Twierdzeń**: `ZATWIERDZONY PO AUDYCIE NIEZALEŻNYM — TW-15: PASS (commit biegu S1: 7e10835b)`
 
 ---
 
@@ -148,9 +148,21 @@ Każda z 29 kompresji została zweryfikowana przez bitowo równoważną odpowied
 - **Rozliczenie predykcji (`KSIEGA_PREDYKCJI.md`)**:
   - Predykcja zamrożona przed kodem `inventor/csd/`: `P(PASS) = 0.68` → wynik binarny $y = 1$ (`PASS`), **wynik Briera = `0.1024`** ($(1 - 0.68)^2$).
   - Trafność przedziałów oczekiwanych wartości: **`6 / 6` metod dokładnie wewnątrz prognozowanych przedziałów** (`B0: 3.75% ∈ [3, 14]`, `B1: 36.25% ∈ [34, 52]`, `B2: 40.00% ∈ [40, 58]`, `Abl_NoCoalitionArchive: 48.75% ∈ [46, 68]`, `Abl_NoBranchFusion: 58.75% ∈ [52, 76]`, `Inventor_CSD: 73.75% ∈ [62, 88]`, `C4 = 11/20 >= 7/20`, `3-in = 7/10 >= 2/10`).
-- **Kompaktowe ślady z ziarna `301` (`Inventor_CSD`, wszystkie `< 14 KB`, z polami `readout_windows`, `zones` i `discovered_bricks`)**:
+- **Kompaktowe ślady z ziarna `301` (`Inventor_CSD`, wszystkie `< 14 KB`, z polami `readout_windows`, `zones`, `discovered_bricks` oraz aktywnymi portami sterującymi `MASK`/`MUTE`)**:
   - `artifacts/trace_s1_noga03_seed301_R1_2.json` (`12 574` B, `R1_2_mux_2to1`, `passed=1`, `51` krawędzi, rozwiązane przez `fuse_mode_a_elites`),
-  - `artifacts/trace_s1_noga03_seed301_R4_2.json` (`11 715` B, `R4_2_masked_mute_mem6`, `passed=1`, `43` krawędzie),
-  - `artifacts/trace_s1_noga03_seed301_R4_4.json` (`13 344` B, `R4_4_dual_muted_mem6_2out`, `passed=1`, `57` krawędzi, rozwiązane przez `fuse_mode_c_tap`),
+  - `artifacts/trace_s1_noga03_seed301_R4_2.json` (`11 759` B, `R4_2_masked_mute_mem6`, `passed=1`, `43` krawędzie, aktywne `P0`/`P1`/`P2` + 3 okna `MUTE`),
+  - `artifacts/trace_s1_noga03_seed301_R4_4.json` (`13 388` B, `R4_4_dual_muted_mem6_2out`, `passed=1`, `57` krawędzi, rozwiązane przez `fuse_mode_c_tap`, aktywne `P0`/`P1`/`P2` + 3 okna `MUTE`),
   - `artifacts/trace_s1_noga03_seed301_R4_3.json` (`8 619` B, `R4_3_burst_011_detector`, `passed=1`, `37` krawędzi),
-  - **`artifacts/trace_s1_noga03_seed301_FAIL_R3_1.json`** (`10 860` B, **`R3_1_dual_loop_6_8_mute [FAIL]`**, `passed=0`, `45` krawędzi — uczciwy ślad porażki z ziarna `301` po wyczerpaniu budżetu `8 000` wywołań).
+  - **`artifacts/trace_s1_noga03_seed301_FAIL_R3_1.json`** (`10 904` B, **`R3_1_dual_loop_6_8_mute [FAIL]`**, `passed=0`, `45` krawędzi, aktywne `P0`/`P1` + 3 okna `MUTE` — uczciwy ślad porażki z ziarna `301` po wyczerpaniu budżetu `8 000` wywołań).
+
+---
+
+## 7. Wnioski z audytu niezależnego (granice zakresu TW-15)
+
+Niezależny audyt migawki `AUDIT_SNAPSHOT.txt` dla commita `7e10835b` zatwierdził mechaniczny werdykt `PASS` wobec kontraktu `docs/legs/PRE_03_CSD.md` (`v1.0`), wskazując cztery ścisłe granice zakresu twierdzenia `TW-15` (uzupełnione podczas zamykania nogi o 5. ustalenie dotyczące pamięci podręcznej `_D4_CACHE`):
+
+1. **Filtr acykliczności w `Mode A` (`if not e.has_cycle` w `inventor/csd/fusion.py`)**: wyklucza bezpośrednią równoległą fuzję `XOR` dwóch elit cyklicznych (np. `cykl 6 XOR cykl 8` na `R3_1_dual_loop_6_8_mute`, gdzie wynik wyniósł `1/5`, mimo skompilowania w Fazie I obu pętli `6` i `8` oraz motywu `superopt_hub`).
+2. **Brak minimalizacji przyczynowej po zaliczeniu Fazy II oraz zewnętrzny charakter `Mode B`**: `minimize_circuit_causally` działa wyłącznie w Fazie I, a `pack_external_gating_fusion` podpina motyw bramkujący wyłącznie poza cyklami (brak fuzji bramkującej narożnik *wewnątrz* pętli), co tłumaczy niższy wynik na `R2_1` (`2/5`) i `R2_2` (`3/5`) oraz `2` przypadki przeuczenia `public -> hidden` (`R2_1` seed `302`, `R2_2` seed `303`).
+3. **Strukturalny ansatz `3×3` w płatnej superoptymalizacji 2-pinowej (`inventor/csd/compiler.py`)**: całkowite usunięcie `_contract_symmetric_fork_neck` zastąpiono płatnym przeglądem dwóch rodzin acyklicznych podgrafów `3×3` o 2 wejściach i 1 wyjściu (`enumerate_3x3_2pin_hub_candidates` dla `4..6` krawędzi oraz `_enumerate_3x3_bypass_extensions` dla 8-krawędziowych rozszerzeń z obejściem `bypass` w `ROUND_IB`), co nie obejmuje superoptymalizacji podgrafów cyklicznych, `>=3`-pinowych ani większych od `3×3`, oraz uzależnia zaliczenia `R4_1_majority3_carry` (`2/5`: ziarna `302`, `305`) od skompilowania obu motywów `superopt_2pin` w `ROUND_IB`; jednocześnie na `R4_3_burst_011_detector` (seed `301`) kompozycja `superopt_2pin` + `superopt_hub` dała układ `37`-krawędziowy wobec `66` krawędzi w ręcznym świadku `OracleWitness03`.
+4. **Stałe operatory pakowania i archiwum**: `CaseCoalitionArchive` oraz kombinatory `FuseSubgoalElitesOp` (`Mode A/B/C`, w tym 3-składnikowy przesiew zerokosztowy `A3`) pozostają zaprojektowanymi przez człowieka, choć ślepymi domenowo, mechanizmami grafowymi.
+5. **Sprzężenie kolejności orientacji w globalnej pamięci podręcznej `_D4_CACHE` (`inventor/csd/compiler.py:get_d4_orientations`)**: `_D4_CACHE` przechowuje 8 orientacji D4 pod niezmienniczym kluczem `motif.canonical_key` bez ich kanonicznego sortowania, wskutek czego pierwsza metoda/ziarno w procesie zasila kolejność listy przekazywanej do `rng.shuffle`. Pełny bieg wielometodowy (`run_experiment_03`) jest w 100% odtwarzalny bit po bicie (bez wycieku danych — orientacje są symetriami D4), natomiast izolowane uruchomienie pojedynczego ziarna z wyczyszczonym `_D4_CACHE` realizuje inną trajektorię losową (na czystych ziarnach `[301..305]` para `{R1_2, R4_1}` nadal zalicza `5/10` — `R1_2: 4/5`, `R4_1: 1/5` na ziarnie `304` — wobec progu `>= 2/10`). W przyszłych nogach listy z pamięci podręcznych D4 powinny być sortowane kanonicznie.
