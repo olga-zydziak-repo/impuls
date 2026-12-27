@@ -1,0 +1,579 @@
+{
+  "name": "Inventor_ARC_Gen2 (seed 401) — [PASS] E2_038 (scale_up)",
+  "provenance": "ARTEFAKT_EKSPERYMENTU",
+  "provenance_note": "ARC-AGI-1 PHASE2_EXAM_100 (E2_038, seed 401): exact_match@1=1, pass@2=1, vm_calls=246/6000.",
+  "story": "Zadanie egzaminacyjne E2_038 z korpusu ARC-AGI-1 (reżim scale_up, pary demonstracyjne: 2). Agent Inventor_ARC_Gen2 zużył 246/6000 wywołań ArcBudgetedVM -> ZALICZONE (exact_match@1 = 1). Program: resample_axis(1, 'REPEAT_CELL', 2, resample_axis(0, 'REPEAT_CELL', 2, X))",
+  "steps": 32,
+  "circuit": {
+    "width": 5,
+    "height": 5,
+    "physics": {
+      "activation_rule": "exactly_one",
+      "neighborhood": "orthogonal"
+    },
+    "edges": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      [
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      [
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      [
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      [
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    ],
+    "inputs": {
+      "P0": [
+        0,
+        0
+      ]
+    },
+    "outputs": {
+      "Q0": [
+        4,
+        4
+      ]
+    },
+    "disabled": []
+  },
+  "inputs": {
+    "P0": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "zones": [
+    {
+      "id": "zone_in_E2_038",
+      "label": "Projekcja siatki ARC (5×5 -> 10×10)",
+      "x1": 0,
+      "y1": 0,
+      "x2": 4,
+      "y2": 4,
+      "color": "cyan"
+    }
+  ],
+  "readout_windows": [
+    {
+      "label": " Predykcja attempt_1 na siatce testowej",
+      "start": 0,
+      "end": 15
+    }
+  ],
+  "discovered_bricks": [
+    {
+      "id": "M1_00",
+      "title": "Makro ARC Gen1 (arność 1 -> GRID)",
+      "origin": "Kompilacja ontologii Fazy I (Runda IA, wsparcie=46)",
+      "rule_human": "Formuła symboliczna: axis_reorient('FLIP_COL', axis_reorient('FLIP_ROW', a0))"
+    },
+    {
+      "id": "M1_01",
+      "title": "Makro ARC Gen1 (arność 1 -> GRID)",
+      "origin": "Kompilacja ontologii Fazy I (Runda IA, wsparcie=45)",
+      "rule_human": "Formuła symboliczna: axis_reorient('TRANSPOSE', axis_reorient('FLIP_ROW', a0))"
+    },
+    {
+      "id": "M1_02",
+      "title": "Makro ARC Gen1 (arność 1 -> GRID)",
+      "origin": "Kompilacja ontologii Fazy I (Runda IA, wsparcie=37)",
+      "rule_human": "Formuła symboliczna: axis_reorient('TRANSPOSE', axis_reorient('FLIP_COL', a0))"
+    },
+    {
+      "id": "M1_03",
+      "title": "Makro ARC Gen1 (arność 1 -> GRID)",
+      "origin": "Kompilacja ontologii Fazy I (Runda IA, wsparcie=55)",
+      "rule_human": "Formuła symboliczna: where(fixpoint(mask_logic('OR', S, shift1('RIGHT', 0, shift1('DOWN', 0, S))), mask_logic('AND', mask_logic('ANDNOT', mask_logic('NOT', eq(a0"
+    },
+    {
+      "id": "M1_04",
+      "title": "Makro ARC Gen1 (arność 2 -> GRID)",
+      "origin": "Kompilacja ontologii Fazy I (Runda IA, wsparcie=55)",
+      "rule_human": "Formuła symboliczna: where(fixpoint(mask_logic('OR', S, shift1('RIGHT', 0, shift1('DOWN', 0, S))), mask_logic('AND', mask_logic('ANDNOT', mask_logic('NOT', eq(a0"
+    },
+    {
+      "id": "M1_05",
+      "title": "Makro ARC Gen1 (arność 2 -> GRID)",
+      "origin": "Kompilacja ontologii Fazy I (Runda IA, wsparcie=55)",
+      "rule_human": "Formuła symboliczna: where(fixpoint(mask_logic('OR', S, shift1('RIGHT', 0, shift1('DOWN', 0, S))), mask_logic('AND', mask_logic('ANDNOT', mask_logic('NOT', eq(a0"
+    },
+    {
+      "id": "M1_06",
+      "title": "Makro ARC Gen1 (arność 2 -> GRID)",
+      "origin": "Kompilacja ontologii Fazy I (Runda IA, wsparcie=59)",
+      "rule_human": "Formuła symboliczna: where(fixpoint(mask_logic('OR', S, shift1('RIGHT', 0, shift1('DOWN', 0, S))), mask_logic('AND', mask_logic('ANDNOT', a0, mask_logic('OR', ma"
+    },
+    {
+      "id": "M1_07",
+      "title": "Makro ARC Gen1 (arność 2 -> GRID)",
+      "origin": "Kompilacja ontologii Fazy I (Runda IA, wsparcie=55)",
+      "rule_human": "Formuła symboliczna: where(fixpoint(mask_logic('OR', S, shift1('RIGHT', 0, shift1('DOWN', 0, S))), mask_logic('AND', a0, shift1('RIGHT', 0, shift1('DOWN', 0, mas"
+    },
+    {
+      "id": "M1_08",
+      "title": "Makro ARC Gen1 (arność 2 -> GRID)",
+      "origin": "Kompilacja ontologii Fazy I (Runda IA, wsparcie=4)",
+      "rule_human": "Formuła symboliczna: where(fixpoint(mask_logic('OR', S, shift1('RIGHT', 0, shift1('DOWN', 0, S))), mask_logic('AND', mask_logic('ANDNOT', mask_logic('NOT', eq(a0"
+    },
+    {
+      "id": "M1_09",
+      "title": "Makro ARC Gen1 (arność 1 -> FIELD)",
+      "origin": "Kompilacja ontologii Fazy I (Runda IA, wsparcie=50)",
+      "rule_human": "Formuła symboliczna: fixpoint(where(mask_logic('NOT', eq(a0, 0)), elem_minmax('MAX', S, elem_minmax('MAX', elem_minmax('MAX', shift1('UP', 0, S), shift1('DOWN', "
+    }
+  ],
+  "attempt_info": {
+    "attempt": 246,
+    "total": 6000
+  },
+  "arc_trace": {
+    "slot_id": "E2_038",
+    "regime": "scale_up",
+    "exact_match_at_1": 1,
+    "pass_at_2": 1,
+    "accepted_train_solution": true,
+    "used_macros": {},
+    "program_formula": "resample_axis(1, 'REPEAT_CELL', 2, resample_axis(0, 'REPEAT_CELL', 2, X))",
+    "train_pairs": [
+      {
+        "input": [
+          [
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            7,
+            7
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "output": [
+          [
+            0,
+            0,
+            3,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            7,
+            7,
+            7
+          ],
+          [
+            0,
+            0,
+            7,
+            7,
+            7,
+            7
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "input": [
+          [
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            8,
+            5,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "output": [
+          [
+            0,
+            0,
+            0,
+            0,
+            8,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            8,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            8,
+            5,
+            5,
+            5,
+            5
+          ],
+          [
+            0,
+            0,
+            8,
+            8,
+            5,
+            5,
+            5,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "test_input_0": [
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        6,
+        6,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "attempt_1_grid_0": [
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        6,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        6,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  }
+}

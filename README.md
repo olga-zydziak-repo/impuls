@@ -96,6 +96,8 @@ Każdy etap pracy inżynierskiej kończy się stałą sekwencją trzech kroków 
 - `docs/legs/RECON_04_ARC.md` — rozpoznanie techniczne `ARC-AGI-1` (rozkład 800 zadań i warstwowego pakietu 220 zadań, dowód kompozycyjności 12 prymitywów `Gen0` i budżet CPU z `ProcessPoolExecutor`).
 - `docs/legs/PRE_04_ARC.md` — ratyfikowany kontrakt badawczy nogi `NOGA_04_ARC_CSD` (`v1.0 — RATYFIKOWANY 2026-12-27`).
 - `docs/legs/RAPORT_S0_NOGA04.md` — raport kalibracji S0 i zamrożenia 220-zadaniowego Sędziego `judges/noga04_arc_judge.py` (`TW-16: PASS`).
+- `docs/legs/DZIENNIK_04_ARC.md` — dziennik przebiegów konfirmacyjnych nogi `NOGA_04_ARC_CSD` na ziarnach `[401..405]`.
+- `docs/legs/RAPORT_04_ARC.md` — raport wyników jednorazowego biegu konfirmacyjnego S1 nogi `NOGA_04_ARC_CSD` na `ARC-AGI-1` (`TW-17: ŚMIERĆ`, STOP do audytu niezależnego).
 
 ## Twarde niezmienniki projektu
 
