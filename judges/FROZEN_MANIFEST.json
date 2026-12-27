@@ -3,7 +3,7 @@
   "contract": "docs/legs/PRE_01_HRA.md",
   "contract_version": "v1.0",
   "line_ending_normalization": "CRLF->LF",
-  "frozen_utc": "2026-12-24T00:25:06.820851Z",
+  "frozen_utc": "2026-12-27T19:38:57.662463Z",
   "files": {
     "judges/__init__.py": {
       "sha256_lf": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -21,6 +21,10 @@
       "sha256_lf": "f91a0820779c499363d2038b3d5859f35a6e59afd738e910b6f973f8d19a977c",
       "size_lf_bytes": 5929
     },
+    "judges/_oracle_witnesses_04.py": {
+      "sha256_lf": "b186c81839e39e3dde65614812881ae83f5807a3528989847da84a4d43db1ba5",
+      "size_lf_bytes": 11657
+    },
     "judges/integrity.py": {
       "sha256_lf": "177b3c2c95daf27599edffae6f41db5e16ace22b3288ac991278fa4da4112200",
       "size_lf_bytes": 3935
@@ -37,6 +41,10 @@
       "sha256_lf": "bdb40b5b69b607195efd0c03d54b0a0c50674bd94f1a689082aa6c9a955284bc",
       "size_lf_bytes": 38920
     },
+    "judges/noga04_arc_judge.py": {
+      "sha256_lf": "36243bf2b927cb3d3ce042cce32ee6b35a709988258c49b7ccf7944cd9aafc5a",
+      "size_lf_bytes": 60621
+    },
     "judges/s0_calibration.py": {
       "sha256_lf": "95908a4d72edd8dc67eabe803cba81e47e8eda33f43c46019a13ea5ab9373671",
       "size_lf_bytes": 18788
@@ -48,6 +56,10 @@
     "judges/s0_calibration_03.py": {
       "sha256_lf": "21f5ad3923c8df0c4fa87cfbf560481e1f7e3f452638cffd57eccb075e48ac2f",
       "size_lf_bytes": 32962
+    },
+    "judges/s0_calibration_04.py": {
+      "sha256_lf": "7bbbb69f51b575dd288ae17f7eefaceeae5862b2cf50b00d9564970f54c4b21b",
+      "size_lf_bytes": 24386
     }
   }
 }

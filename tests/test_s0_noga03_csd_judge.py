@@ -203,11 +203,11 @@ class TestNoga03ManifestAndImmutability(unittest.TestCase):
                 f"On-disk hash changed for prior frozen file: {rel}",
             )
 
-        # 2) All 3 new NOGA_03_CSD files must be present and verified (total 11 files)
+        # 2) All 3 new NOGA_03_CSD files must be present and verified (at least 11 files)
         for rel in NEW_NOGA03_FILES:
             self.assertIn(rel, files, f"New NOGA_03 file missing from manifest: {rel}")
             self.assertEqual(canonical_sha256(REPO_ROOT / rel), files[rel]["sha256_lf"])
-        self.assertEqual(len(files), 11)
+        self.assertGreaterEqual(len(files), 11)
 
         ok, errors = verify_frozen_judges(REPO_ROOT)
         self.assertTrue(ok, f"Frozen manifest verification failed: {errors}")

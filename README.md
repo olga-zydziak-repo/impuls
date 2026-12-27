@@ -92,6 +92,10 @@ Każdy etap pracy inżynierskiej kończy się stałą sekwencją trzech kroków 
 - `docs/legs/RAPORT_S0_NOGA03.md` — raport kalibracji S0 i zamrożenia 24-zadaniowego Sędziego `judges/noga03_csd_judge.py` (`TW-14: PASS`).
 - `docs/legs/DZIENNIK_03_CSD.md` — dziennik przebiegów konfirmacyjnych nogi `NOGA_03_CSD`.
 - `docs/legs/RAPORT_03_CSD.md` — raport wyników jednorazowego biegu konfirmacyjnego S1 nogi `NOGA_03_CSD` (zatwierdzony po audycie niezależnym — TW-15: PASS).
+- `docs/legs/ZWIAD_04_ARC.md` — zwiad strategiczny przed otwarciem nogi `NOGA_04_ARC_CSD` na zewnętrznym benchmarku `ARC-AGI-1` (`F1`–`F7`, Karty 1 i 2, cmentarz ślepych uliczek).
+- `docs/legs/RECON_04_ARC.md` — rozpoznanie techniczne `ARC-AGI-1` (rozkład 800 zadań i warstwowego pakietu 220 zadań, dowód kompozycyjności 12 prymitywów `Gen0` i budżet CPU z `ProcessPoolExecutor`).
+- `docs/legs/PRE_04_ARC.md` — ratyfikowany kontrakt badawczy nogi `NOGA_04_ARC_CSD` (`v1.0 — RATYFIKOWANY 2026-12-27`).
+- `docs/legs/RAPORT_S0_NOGA04.md` — raport kalibracji S0 i zamrożenia 220-zadaniowego Sędziego `judges/noga04_arc_judge.py` (`TW-16: PASS`).
 
 ## Twarde niezmienniki projektu
 
