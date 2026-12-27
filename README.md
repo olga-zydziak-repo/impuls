@@ -69,6 +69,18 @@ Każdy etap pracy inżynierskiej kończy się stałą sekwencją trzech kroków 
    - POSIX: `.venv/bin/python scripts/export_audit.py`
    - Windows PowerShell: `.\.venv\Scripts\python.exe scripts/export_audit.py`
 
+## Status nóg projektu
+
+Liczba aktualnie otwartych nóg: **`0`** (szczegóły zakresów w `KSIEGA_TWIERDZEN.md` i `KATALOG_NOG.md`).
+
+| Noga | Status | Główne twierdzenie / wynik |
+|---|---|---|
+| `SETUP_00`, `NOGA_R0_SIM_VIEWER`, `NOGA_R0B_FRIENDLY_VIEWER` | `ZAMKNIĘTE — PASS` | `TW-00`, `TW-05..TW-10`: symulator `sim/` (`15 029,84 sym./s`) i wizualizator „Stół Odkryć”. |
+| `NOGA_01_HRA` | `ZAMKNIĘTA — PASS` | `TW-11` (S0), `TW-03` (S1): `100,00%` vs `6,67%` baseline (`b656a9b4`, audyt zatwierdzony). |
+| `NOGA_02_RSI` | `ZAMKNIĘTA — PASS` | `TW-12` (S0), `TW-13` (S1): `51,66%` vs `6,67%` `B0` / `3,33%` `B1` (`043c63c5`, audyt zatwierdzony). |
+| `NOGA_03_CSD` | `ZAMKNIĘTA — PASS` | `TW-14` (S0), `TW-15` (S1): `73,75%` vs `3,75%` `B0` / `36,25%` `B1` / `40,00%` `B2` (`7e10835b`, audyt zatwierdzony). |
+| `NOGA_04_ARC_CSD` | `ZAMKNIĘTA — ŚMIERĆ` | `TW-16` (S0: `PASS`), **`TW-17: ŚMIERĆ`** (`1,20%` vs `1,00%` `B0`/`B1` na `ARC-AGI-1 evaluation`, commit `9f1be30`, audyt zatwierdzony). Przyczyny z audytu: zatrucie 16-slotowej półki `Gen1`/`Gen2` ręcznymi `structural_seeds` i 5 przepisami pod `DEV_CALIB_20`, zużycie `12,8%` budżetu VM (`769,5 / 6 000`) oraz luka reprezentacyjna `training -> evaluation`. Znalezisko eksploracyjne: `TW-18` (`CausalMDLGuard`, `overfit_gap_pp = 0,00 pp` vs `4,00 pp`). |
+
 ## Księgi projektu
 
 - `KSIEGA_TWIERDZEN.md` — rejestr twierdzeń, artefaktów, zakresów pomiaru i statusów.
@@ -97,7 +109,7 @@ Każdy etap pracy inżynierskiej kończy się stałą sekwencją trzech kroków 
 - `docs/legs/PRE_04_ARC.md` — ratyfikowany kontrakt badawczy nogi `NOGA_04_ARC_CSD` (`v1.0 — RATYFIKOWANY 2026-12-27`).
 - `docs/legs/RAPORT_S0_NOGA04.md` — raport kalibracji S0 i zamrożenia 220-zadaniowego Sędziego `judges/noga04_arc_judge.py` (`TW-16: PASS`).
 - `docs/legs/DZIENNIK_04_ARC.md` — dziennik przebiegów konfirmacyjnych nogi `NOGA_04_ARC_CSD` na ziarnach `[401..405]`.
-- `docs/legs/RAPORT_04_ARC.md` — raport wyników jednorazowego biegu konfirmacyjnego S1 nogi `NOGA_04_ARC_CSD` na `ARC-AGI-1` (`TW-17: ŚMIERĆ`, STOP do audytu niezależnego).
+- `docs/legs/RAPORT_04_ARC.md` — raport wyników jednorazowego biegu konfirmacyjnego S1 nogi `NOGA_04_ARC_CSD` na `ARC-AGI-1` (zatwierdzony po audycie niezależnym — TW-17: ŚMIERĆ, commit `9f1be30`).
 
 ## Twarde niezmienniki projektu
 

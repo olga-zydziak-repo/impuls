@@ -5,7 +5,7 @@
 - **Kontrakt**: `docs/legs/PRE_04_ARC.md` (`v1.0 — RATYFIKOWANY 2026-12-27`, commit bazowy S0: `b87d95e`)
 - **Artefakt główny**: `artifacts/s1_noga04_results.json`
 - **Dziennik przebiegów konfirmacyjnych**: `docs/legs/DZIENNIK_04_ARC.md` (dokładnie `1` bieg na zamrożonych ziarnach `[401, 402, 403, 404, 405]`; całe strojenie, profilowanie i testy jednostkowe `inventor/arc/` przeprowadzono przed konfirmacją wyłącznie na `DEV_CALIB_20` oraz ziarnach deweloperskich `41` i `43`)
-- **Status w Księdze Twierdzeń**: `TW-17: ŚMIERĆ (STOP DO AUDYTU NIEZALEŻNEGO)`
+- **Status w Księdze Twierdzeń**: `TW-17: ŚMIERĆ` (zatwierdzony po audycie niezależnym, migawka `9f1be30`)
 
 ---
 
@@ -144,3 +144,20 @@ Na każdym z 5 ziaren (`401..405`) dokładnie cztery zadania `shrink_crop` o ma�
 ## 7. Punkt STOP po etapie S1
 
 Zgodnie z sekcją 8 kontraktu `docs/legs/PRE_04_ARC.md` (`v1.0`) po jednorazowym biegu konfirmacyjnym, rozliczeniu ksiąg i eksporcie paczki audytowej następuje **obowiązkowy `STOP` do audytu niezależnego**. Dalsze prace nad zewnętrznym transferem `ARC-AGI` (np. pełne wykorzystanie budżetu `6 000` wywołań w wielokrokowej syntezie relacyjnej, higiena półki makr oparta wyłącznie na przyroście kompresji rozwiązanych zadań oraz operatory transportu włókien obiekt–kotwica) wymagają osobnej, nowej nogi z nowym zestawem świeżych ziaren i nowym kontraktem.
+
+---
+
+## Potwierdzenie z niezależnego audytu kodu i artefaktów (migawka 9f1be30)
+
+- **Weryfikacja przyrządu pomiarowego i przebiegu konfirmacyjnego**:
+  - Sumy SHA-256 w `judges/FROZEN_MANIFEST.json` (`14/14` plików) oraz suma `_FROZEN_BUNDLE_SHA256` pakietu `judges/_arc_agi_1_frozen_220.bin` pozostały nienaruszone.
+  - Strażniki AST wykazały `0` naruszeń w pakiecie `inventor/arc/`.
+  - Pojedynczy bieg konfirmacyjny na zamrożonych ziarnach `[401..405]` dał wynik `1,20%` (`6/500`) dla `Inventor_ARC_Gen2` wobec `1,00%` (`5/500`) dla `B0_ElementarySearch` oraz `1,00%` (`5/500`) dla `B1_CSD_NoOntology` (`+0,20 pp` przy wymaganym minimum `+2,00 pp` do przeżycia i `+5,00 pp` do `PASS`).
+  - Werdykt `TW-17: ŚMIERĆ` został utrzymany.
+- **Trzy przyczyny konstrukcyjne ujawnione w kodzie `inventor/arc/`**:
+  - **(a) Zatrucie półki makr przez ręczne nasiona i sztywne przepisy pod `DEV_CALIB_20`**: w `inventor/arc/search.py` Fala 2 zbierała ręcznie napisane generatory kształtów (`_build_spur_se_expr`, `_build_stack_2x_expr` i pokrewne) do `structural_seeds` również z zadań nierozwiązanych, a w `inventor/arc/ontology.py` funkcja `_synthesize_gen2_compositions_from_round_ib` składała makra `Gen2` według 5 sztywnych przepisów odpowiadających zadaniom z `DEV_CALIB_20`. W Fazie I (`PHASE1_POOL_100`) nasiona te uzyskały wsparcie `55–64` zadań i w śladzie ziarna `401` zajęły `6` z `16` slotów półki `Gen1` (`M1_03..M1_08`) wariantami ukośnego promienia `spur_se`, wypychając odkryte abstrakcje. Na zadaniu `E2_051` ziarno `402` zachowało `M2_09` i rozwiązało zadanie fuzją `Mode S: M2_09 + M2_12`, natomiast ziarno `401` po wypchnięciu `M2_09` zatrzymało się na `97,44%` zgodności komórek ocenionej binarnie na `0`.
+  - **(b) Niewykorzystanie opłaconego budżetu przeszukiwania (`12,8%`)**: w Fazie II funkcja `solve_arc_task` zużywała średnio `769,5` z `6 000` dostępnych `vm_calls`, ponieważ Fala 4 ograniczała pętlę wiązki (`max_beam_iters = 144`) i wykluczała z mutacji makra zawierające `fixpoint` lub `fiber_map` (`active_fast_unary_macros`).
+  - **(c) Luka reprezentacyjna między `ARC-AGI-1 training` (`11,80%` w Rundzie IA) a `evaluation` (`1,20%`)**: brak kombinatorów wyższego rzędu wyrażających relacyjny transport między wyłonionymi nośnikami a kotwicami.
+- **Dwa zweryfikowane znaleziska eksploracyjne (`+ znalezisko`, bez wpływu na werdykt `ŚMIERĆ`)**:
+  1. `CausalMDLGuard` odrzucił `20/20` warunkowych przeuczeń `Mode G` (`overfit_gap_pp = 0,00 pp` wobec `4,00 pp` w `Abl_NoCausalMDLGuard`).
+  2. Konstruktywny dowód fuzji przestrzennej `Mode S` dwóch makr 2. rzędu (`M2_09` i `M2_12`) na zadaniu `E2_051` (ziarno `402`).
