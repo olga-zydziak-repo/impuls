@@ -431,7 +431,7 @@ def export_preconfirm_audit_snapshot(out_path: Path | None = None) -> Path:
     from tests.test_hoops_06_guards import scan_all_hoops06_guards
     from tests.test_oie_guards import scan_all_oie_guards
 
-    dest = out_path if out_path is not None else (REPO_ROOT / "AUDIT_SNAPSHOT_06_PRECONFIRM.txt")
+    dest = out_path if out_path is not None else (REPO_ROOT / "artifacts" / "AUDIT_SNAPSHOT_06_PRECONFIRM.txt")
     d61 = json.loads((REPO_ROOT / "artifacts" / "dev06_hoops_seed61.json").read_text(encoding="utf-8"))
     d62 = json.loads((REPO_ROOT / "artifacts" / "dev06_hoops_seed62.json").read_text(encoding="utf-8"))
     h61 = json.loads((REPO_ROOT / "artifacts" / "dev06_hoops_h3_tactics_seed61.json").read_text(encoding="utf-8"))
