@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Callable
+
 from inventor.oie.contract import BudgetCounter, BudgetExceeded, GoalContract
 from inventor.oie.ir import HigherOrderCombinator, SkillNode, X_NODE, execute_skill, slot_app
 from inventor.oie.mdl_guard import CausalMDLGuard
@@ -12,15 +14,21 @@ def minimize_skill_causally(
     contract: GoalContract,
     *,
     budget_limit: int = 2_000,
+    shared_budget: BudgetCounter | None = None,
 ) -> SkillNode:
     """Paid delta-debugging minimization of a solved SkillNode under BudgetCounter.
 
     Eliminates redundant binary/unary wrappers while preserving exact_all on contract.
+    When shared_budget is supplied, charges strictly to that shared BudgetCounter (capped
+    at budget_limit ops spent in minimization).
     """
-    budget = BudgetCounter(budget_limit)
+    budget = shared_budget if shared_budget is not None else BudgetCounter(budget_limit)
+    start_ops = budget.ops
     x_batch = contract.initial_batch()
 
     def _works(cand: SkillNode) -> bool:
+        if (budget.ops - start_ops) >= budget_limit or budget.remaining < 4:
+            return False
         try:
             st = execute_skill(cand, x_batch, budget)
             ev = contract.evaluate_goal(st, budget)
@@ -28,20 +36,24 @@ def minimize_skill_causally(
         except (BudgetExceeded, ValueError):
             return False
 
-    def _shrink(node: SkillNode, rebuild) -> SkillNode:
-        # First try replacing this node by each of its direct arguments
+    def _shrink(node: SkillNode, rebuild: Callable[[SkillNode], SkillNode]) -> SkillNode:
+        if (budget.ops - start_ops) >= budget_limit or budget.remaining < 4:
+            return node
         if node.args:
             for arg in node.args:
                 cand_full = rebuild(arg)
                 if _works(cand_full):
                     return _shrink(arg, rebuild)
-            # Otherwise recursively shrink each child in place
             cur_args = list(node.args)
             changed = True
-            while changed:
+            while changed and (budget.ops - start_ops) < budget_limit:
                 changed = False
                 for i in range(len(cur_args)):
-                    def _sub_rebuild(new_child: SkillNode, _i: int = i, _args: list[SkillNode] = cur_args) -> SkillNode:
+                    def _sub_rebuild(
+                        new_child: SkillNode,
+                        _i: int = i,
+                        _args: list[SkillNode] = cur_args,
+                    ) -> SkillNode:
                         nxt_args = list(_args)
                         nxt_args[_i] = new_child
                         return rebuild(
@@ -53,7 +65,6 @@ def minimize_skill_causally(
                         cur_args[i] = shrunk_child
                         changed = True
             rebuilt = SkillNode(kind=node.kind, op=node.op, params=node.params, args=tuple(cur_args))
-            # Re-check whether a newly simplified child alone satisfies the contract
             for arg in cur_args:
                 if _works(rebuild(arg)):
                     return arg
@@ -62,6 +73,8 @@ def minimize_skill_causally(
 
     cur = expr
     for _ in range(4):
+        if (budget.ops - start_ops) >= budget_limit:
+            break
         nxt = _shrink(cur, lambda n: n)
         if nxt == cur:
             break
@@ -75,13 +88,14 @@ def _extract_unary_fn_from_diff(sub: SkillNode, common_arg: SkillNode) -> SkillN
         return X_NODE
     if sub.kind == "PRIM" and len(sub.args) == 1 and sub.args[0] == common_arg:
         return SkillNode(kind="PRIM", op=sub.op, params=sub.params, args=(X_NODE,))
-    # Depth-2 unary wrapper around common_arg
     if sub.kind == "PRIM" and len(sub.args) == 1:
         inner = _extract_unary_fn_from_diff(sub.args[0], common_arg)
         if inner is not None:
             return SkillNode(kind="PRIM", op=sub.op, params=sub.params, args=(inner,))
     if sub.kind == "FIXPOINT" and len(sub.args) == 2 and sub.args[1] == common_arg:
         return SkillNode(kind="FIXPOINT", op=sub.op, params=sub.params, args=(sub.args[0], X_NODE))
+    if sub.kind == "CARRIER_MAP" and len(sub.args) == 2 and sub.args[1] == common_arg:
+        return SkillNode(kind="CARRIER_MAP", op=sub.op, params=sub.params, args=(sub.args[0], X_NODE))
     return None
 
 
@@ -105,11 +119,49 @@ def _find_common_leaf_arg(a: SkillNode, b: SkillNode) -> SkillNode | None:
     return None
 
 
+def _has_unbound_state(node: SkillNode, in_fixpoint_body: bool = False) -> bool:
+    """Return True if STATE_NODE appears outside the step-body of a FIXPOINT node."""
+    if node.kind == "STATE":
+        return not in_fixpoint_body
+    if node.kind == "FIXPOINT" and len(node.args) == 2:
+        return _has_unbound_state(node.args[0], True) or _has_unbound_state(node.args[1], in_fixpoint_body)
+    return any(_has_unbound_state(c, in_fixpoint_body) for c in node.args)
+
+
+def _concrete_op_count(n: SkillNode) -> int:
+    if n.kind == "INPUT":
+        return 0
+    if n.kind == "SLOT":
+        return sum(_concrete_op_count(c) for c in n.args)
+    return 1 + sum(_concrete_op_count(c) for c in n.args)
+
+
+def _has_rich_combinator_skeleton(tmpl: SkillNode) -> bool:
+    """Allow templates with >= 2 concrete skeleton ops OR a structural closure/binary skeleton."""
+    if _concrete_op_count(tmpl) >= 2:
+        return True
+    if tmpl.kind in ("FIXPOINT", "CARRIER_MAP", "PEEL_MAP"):
+        return True
+    if tmpl.kind == "PRIM" and tmpl.op in (
+        "mask_overlay",
+        "mask_diff",
+        "mask_intersect",
+        "axis_slice_mask",
+        "axis_repeat_to_ref",
+        "axis_tile_to_ref",
+        "grow_step_masked",
+    ):
+        # Require at least one concrete non-slot/non-trivial branch or nested op
+        return any(a.kind == "PRIM" or a.kind == "INPUT" for a in tmpl.args)
+    return False
+
+
 def anti_unify_pair(
     a: SkillNode,
     b: SkillNode,
     *,
     max_slots: int = 2,
+    allow_rich_binary_skeleton: bool = False,
 ) -> tuple[SkillNode, tuple[SkillNode, ...], tuple[SkillNode, ...]] | None:
     """Plotkin-style higher-order anti-unification of two SkillNode trees.
 
@@ -139,8 +191,6 @@ def anti_unify_pair(
                 rec_args.append(merged)
             return SkillNode(kind=n1.kind, op=n1.op, params=n1.params, args=tuple(rec_args))
 
-        # Differing nodes: try abstracting as a functional slot F_i(arg)
-        # Or if both are length-2 unary chains over a non-trivial common suffix S, abstract as F_0(F_1(S))
         common_base = _find_common_leaf_arg(n1, n2)
         if common_base is None:
             return None
@@ -174,7 +224,6 @@ def anti_unify_pair(
         fn2 = _extract_unary_fn_from_diff(n2, common_base)
         if fn1 is None or fn2 is None:
             return None
-        # Do not collapse an entire tree into a single trivial slot F0(X)
         if fn1 == X_NODE and fn2 == X_NODE:
             return common_base
         pair_key = (fn1.canonical_key, fn2.canonical_key)
@@ -191,17 +240,16 @@ def anti_unify_pair(
     tmpl = _lgg(a, b)
     if tmpl is None or not a_fns:
         return None
-    # Reject degenerate templates with fewer than 2 concrete skeleton ops
-    def _concrete_op_count(n: SkillNode) -> int:
-        if n.kind == "INPUT":
-            return 0
-        if n.kind == "SLOT":
-            return sum(_concrete_op_count(c) for c in n.args)
-        return 1 + sum(_concrete_op_count(c) for c in n.args)
-
-    if _concrete_op_count(tmpl) < 2:
+    if _has_unbound_state(tmpl):
         return None
-    # Verify exact round-trip reconstruction
+    if any(_has_unbound_state(fn) for fn in a_fns) or any(_has_unbound_state(fn) for fn in b_fns):
+        return None
+    if allow_rich_binary_skeleton:
+        if not _has_rich_combinator_skeleton(tmpl):
+            return None
+    else:
+        if _concrete_op_count(tmpl) < 2:
+            return None
     if tmpl.instantiate_slots(tuple(a_fns)) != a or tmpl.instantiate_slots(tuple(b_fns)) != b:
         return None
     return tmpl, tuple(a_fns), tuple(b_fns)
@@ -215,7 +263,6 @@ def _match_template(template: SkillNode, target: SkillNode) -> tuple[SkillNode, 
         if tmpl.kind == "SLOT":
             idx = int(tmpl.params[0])
             expected_arg = tmpl.args[0]
-            # Nested higher-order composition: SLOT(outer)(SLOT(inner)(base))
             if expected_arg.kind == "SLOT":
                 if tgt.kind != "PRIM" or len(tgt.args) != 1:
                     return False
@@ -250,20 +297,66 @@ def _match_template(template: SkillNode, target: SkillNode) -> tuple[SkillNode, 
     return tuple(bindings[i] for i in range(arity))
 
 
+def _collect_subtrees(programs: list[SkillNode]) -> list[SkillNode]:
+    """Collect programs and their non-trivial structural subtrees (node_count >= 3) for anti-unification."""
+    bag: dict[str, SkillNode] = {}
+
+    def _walk(node: SkillNode) -> None:
+        if node.uses_slot() or node.kind in ("INPUT", "STATE"):
+            return
+        if 3 <= node.node_count <= 24 and not _has_unbound_state(node):
+            bag[node.canonical_key] = node
+        for c in node.args:
+            _walk(c)
+
+    for p in programs:
+        _walk(p)
+    return list(bag.values())
+
+
+def _skeleton_signature(node: SkillNode) -> str:
+    """Coarse structural skeleton key (ignoring concrete color/axis numeric params) for diversity."""
+    if node.kind == "INPUT":
+        return "X"
+    if node.kind == "SLOT":
+        args_s = ",".join(_skeleton_signature(a) for a in node.args)
+        return f"F({args_s})" if args_s else "F"
+    args_s = ",".join(_skeleton_signature(a) for a in node.args)
+    return f"{node.kind}:{node.op}({args_s})"
+
+
 def discover_higher_order_combinators(
     programs: list[SkillNode],
     *,
     guard: CausalMDLGuard | None = None,
-    max_combinators: int = 8,
+    max_combinators: int = 12,
+    include_subtrees: bool = False,
+    enforce_guard: bool = True,
+    priority_programs: list[SkillNode] | None = None,
 ) -> list[HigherOrderCombinator]:
-    """Extract higher-order combinators C(f, g) across solved programs via anti-unification."""
+    """Extract diverse higher-order combinators C(f) and C(f, g) via anti-unification."""
     mdl_guard = guard if guard is not None else CausalMDLGuard()
-    unique_progs = list({p.canonical_key: p for p in programs if p.node_count >= 3}.values())
-    candidate_templates: dict[str, tuple[SkillNode, int]] = {}
+    prio_keys = {p.canonical_key for p in (priority_programs or ())}
+    if include_subtrees:
+        unique_progs = _collect_subtrees(programs)
+    else:
+        unique_progs = list({p.canonical_key: p for p in programs if p.node_count >= 3}.values())
+    # Prioritize full solved programs before partial subtrees
+    unique_progs.sort(
+        key=lambda p: (0 if p.canonical_key in prio_keys else 1, p.node_count, p.canonical_key)
+    )
+    if len(unique_progs) > 80:
+        unique_progs = unique_progs[:80]
 
+    candidate_templates: dict[str, tuple[SkillNode, int]] = {}
     for i in range(len(unique_progs)):
         for j in range(i + 1, len(unique_progs)):
-            res = anti_unify_pair(unique_progs[i], unique_progs[j], max_slots=2)
+            res = anti_unify_pair(
+                unique_progs[i],
+                unique_progs[j],
+                max_slots=2,
+                allow_rich_binary_skeleton=include_subtrees,
+            )
             if res is None:
                 continue
             tmpl, a_fns, _ = res
@@ -274,47 +367,60 @@ def discover_higher_order_combinators(
     discovered: list[HigherOrderCombinator] = []
     for t_key, (tmpl, arity) in sorted(candidate_templates.items()):
         support = 0
+        prio_support = 0
         raw_bits = 0.0
         compressed_bits = 0.0
         for prog in unique_progs:
             matched = _match_template(tmpl, prog)
             if matched is not None:
                 support += 1
+                if prog.canonical_key in prio_keys:
+                    prio_support += 1
                 raw_bits += prog.mdl_bits
                 call_node = SkillNode(kind="COMBINATOR_APP", op="C", params=(), args=matched)
                 compressed_bits += call_node.mdl_bits
         if support < 2:
             continue
-        # Net MDL gain = saved bits across instances minus one-time template definition cost
         mdl_gain = (raw_bits - compressed_bits) - (tmpl.mdl_bits * 0.5)
-        if not mdl_guard.check_library_admission(
+        if enforce_guard and not mdl_guard.check_library_admission(
             tmpl,
             support_count=support,
             mdl_gain_bits=mdl_gain,
             delta_phi_is_novel=False,
         ):
             continue
+        if mdl_gain <= 0.0:
+            continue
         discovered.append(
             HigherOrderCombinator(
                 name=f"C_HO_{len(discovered):02d}",
                 arity=arity,
                 template=tmpl,
-                support_count=support,
+                support_count=support + prio_support,
                 mdl_gain_bits=round(mdl_gain, 4),
             )
         )
 
     discovered.sort(
-        key=lambda c: (-c.mdl_gain_bits, -c.template.node_count, -c.support_count, c.template.canonical_key)
+        key=lambda c: (-c.support_count, -c.mdl_gain_bits, -c.template.node_count, c.template.canonical_key)
     )
-    # Re-index canonically
-    return [
-        HigherOrderCombinator(
-            name=f"C_HO_{idx:02d}",
-            arity=c.arity,
-            template=c.template,
-            support_count=c.support_count,
-            mdl_gain_bits=c.mdl_gain_bits,
+    # Diversity filter: allow at most 2 combinators per coarse structural skeleton
+    selected: list[HigherOrderCombinator] = []
+    skel_counts: dict[str, int] = {}
+    for comb in discovered:
+        sk = _skeleton_signature(comb.template)
+        if skel_counts.get(sk, 0) >= 2:
+            continue
+        skel_counts[sk] = skel_counts.get(sk, 0) + 1
+        selected.append(
+            HigherOrderCombinator(
+                name=f"C_HO_{len(selected):02d}",
+                arity=comb.arity,
+                template=comb.template,
+                support_count=comb.support_count,
+                mdl_gain_bits=comb.mdl_gain_bits,
+            )
         )
-        for idx, c in enumerate(discovered[:max_combinators])
-    ]
+        if len(selected) >= max_combinators:
+            break
+    return selected

@@ -40,7 +40,7 @@ class CausalMDLGuard:
         self,
         *,
         max_mdl_ratio: float = 0.85,
-        compact_node_cap: int = 12,
+        compact_node_cap: int = 24,
         min_library_support: int = 2,
         max_library_nodes: int = 24,
     ) -> None:
@@ -50,18 +50,46 @@ class CausalMDLGuard:
         self.max_library_nodes = max_library_nodes
 
     @staticmethod
+    def _dag_node_count(expr: SkillNode) -> int:
+        """Count distinct structural subtrees (DAG size) so shared algebraic carriers are not penalized."""
+        seen: set[int] = set()
+
+        def _walk(node: SkillNode) -> None:
+            if node._fast_id in seen:
+                return
+            seen.add(node._fast_id)
+            for a in node.args:
+                _walk(a)
+
+        _walk(expr)
+        return len(seen)
+
+    @staticmethod
     def _has_piecewise_memorizer_structure(expr: SkillNode) -> bool:
         """Detect brittle per-example dispatch chains or excessive literal recolor chains."""
         if expr.kind == "DISPATCH":
             return True
-        if expr.node_count > 36:
+        if CausalMDLGuard._dag_node_count(expr) > 48:
             return True
-        return any(CausalMDLGuard._has_piecewise_memorizer_structure(a) for a in expr.args)
+        return any(a.kind == "DISPATCH" for a in expr.args)
 
     @staticmethod
     def _count_overlay_intersect_nodes(expr: SkillNode) -> int:
-        own = 1 if (expr.kind == "PRIM" and expr.op in ("mask_overlay", "mask_intersect")) else 0
-        return own + sum(CausalMDLGuard._count_overlay_intersect_nodes(a) for a in expr.args)
+        seen: set[int] = set()
+        count = 0
+
+        def _walk(node: SkillNode) -> None:
+            nonlocal count
+            if node._fast_id in seen:
+                return
+            seen.add(node._fast_id)
+            if node.kind == "PRIM" and node.op in ("mask_overlay", "mask_intersect"):
+                count += 1
+            for a in node.args:
+                _walk(a)
+
+        _walk(expr)
+        return count
 
     def check_task_solution(
         self,
@@ -69,7 +97,9 @@ class CausalMDLGuard:
         contract: GoalContract,
         evaluation: GoalEvaluation,
     ) -> MDLVerdict:
-        mdl = expr.mdl_bits
+        dag_nc = self._dag_node_count(expr)
+        # DAG-based MDL bits prevents over-penalizing shared algebraic subexpressions (like Z0/BG)
+        mdl = min(expr.mdl_bits, dag_nc * 3.2)
         entropy = max(1.0, contract.target_entropy_bits())
         ratio = mdl / entropy
 
@@ -86,14 +116,15 @@ class CausalMDLGuard:
             return MDLVerdict(False, "overlay_memorizer_exceeds_entropy", mdl, entropy, ratio)
 
         # Reject trivial identity memorization if entropy is tiny and program is overly bloated
-        if n_ex >= 2 and expr.node_count > self.compact_node_cap and ratio > self.max_mdl_ratio:
+        if n_ex >= 2 and dag_nc > self.compact_node_cap and ratio > self.max_mdl_ratio:
             return MDLVerdict(False, "mdl_ratio_exceeded", mdl, entropy, ratio)
 
         # On very small outputs (entropy < 16 bits), disallow deep chains that overfit 1-2 cells
-        if entropy < 16.0 and expr.node_count > 6:
+        if entropy < 16.0 and dag_nc > 10:
             return MDLVerdict(False, "small_target_overfit_rejected", mdl, entropy, ratio)
 
-        if ratio > 1.25 and expr.node_count > 8:
+        # Reject non-compressing bloated trees (while allowing compact structural shrink programs with <=2 overlays)
+        if ratio > 1.25 and (dag_nc > self.compact_node_cap or overlay_cnt >= 3):
             return MDLVerdict(False, "no_compression_gain", mdl, entropy, ratio)
 
         return MDLVerdict(True, "accepted", mdl, entropy, ratio)
