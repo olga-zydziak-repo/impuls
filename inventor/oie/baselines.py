@@ -19,7 +19,6 @@ from inventor.oie.ir import (
     HigherOrderCombinator,
     SkillNode,
     X_NODE,
-    carrier_map_node,
     execute_skill,
     fixpoint_node,
     prim,
@@ -29,11 +28,16 @@ from inventor.oie.substrate import (
     UNIT_STEP_DELTAS,
     op_axis_compact,
     op_axis_repeat,
+    op_axis_repeat_to_ref,
+    op_axis_slice_mask,
     op_axis_tile,
+    op_axis_tile_to_ref,
     op_dilate_step,
+    op_first_nonzero_seed,
     op_frame_mirror_col,
     op_frame_mirror_row,
     op_frame_transpose,
+    op_grow_step_masked,
     op_keep_color,
     op_mask_diff,
     op_mask_intersect,
@@ -43,6 +47,8 @@ from inventor.oie.substrate import (
     op_stat_recolor_nz,
     op_swap_colors,
 )
+
+FRAME_OPS: frozenset[str] = frozenset({"frame_mirror_row", "frame_mirror_col", "frame_transpose"})
 
 
 @dataclass(frozen=True)
@@ -101,6 +107,7 @@ def _build_unary_op_descriptors(
         ops.append(("frame_mirror_row", ()))
         ops.append(("frame_mirror_col", ()))
         ops.append(("frame_transpose", ()))
+        ops.append(("first_nonzero_seed", ()))
         if any_shrink or not all_same:
             for bg in (0, *in_nz[:2]):
                 ops.append(("axis_compact", (0, bg)))
@@ -112,9 +119,15 @@ def _build_unary_op_descriptors(
             ops.append(("axis_repeat", (1, f)))
             ops.append(("axis_tile", (1, f)))
 
-    # Strict S_0 unit step shifts and dilations (deltas in {-1, 0, 1})
-    for dr, dc in UNIT_STEP_DELTAS:
-        ops.append(("shift_step", (dr, dc, 0)))
+    # Strict S_0 unit step shifts (pad_color from {0} plus observed input background color if non-zero)
+    pad_colors: list[int] = [0]
+    if 0 not in in_pal and in_nz:
+        pad_colors.append(in_nz[0])
+    elif include_frame_and_axis and len(in_nz) == 1:
+        pad_colors.append(in_nz[0])
+    for pad_c in pad_colors:
+        for dr, dc in UNIT_STEP_DELTAS:
+            ops.append(("shift_step", (dr, dc, pad_c)))
     for dr, dc in UNIT_STEP_DELTAS:
         ops.append(("dilate_step", (dr, dc)))
 
@@ -123,11 +136,9 @@ def _build_unary_op_descriptors(
         for dst in out_nz[:6]:
             if src != dst:
                 ops.append(("recolor_one", (src, dst)))
-    # Also allow clearing an observed input color to background 0 if 0 is in output
     if 0 in out_pal:
         for src in in_nz[:5]:
             ops.append(("recolor_one", (src, 0)))
-    # Also allow filling 0 -> novel color when novel colors appear
     novel_out = [c for c in out_nz if c not in in_nz]
     for dst in novel_out[:3]:
         ops.append(("recolor_one", (0, dst)))
@@ -168,6 +179,8 @@ def _apply_unary_fast(
         return op_frame_mirror_col(state, budget)
     if op_name == "frame_transpose":
         return op_frame_transpose(state, budget)
+    if op_name == "first_nonzero_seed":
+        return op_first_nonzero_seed(state, budget)
     if op_name == "axis_compact":
         return op_axis_compact(state, int(params[0]), int(params[1]), budget)
     if op_name == "axis_repeat":
@@ -186,20 +199,16 @@ def _build_combinator_slot_candidates(contract: GoalContract) -> list[SkillNode]
     out_nz = [c for c in out_pal if c != 0]
     novel_out = [c for c in out_nz if c not in in_nz]
     cands: list[SkillNode] = []
-    # Unit spatial steps first
     for dr, dc in UNIT_STEP_DELTAS:
         cands.append(prim("shift_step", (dr, dc, 0), X_NODE))
     for dr, dc in UNIT_STEP_DELTAS:
         cands.append(prim("dilate_step", (dr, dc), X_NODE))
-    # Novel output recolorings (high information signal)
     for src in in_nz[:4]:
         for dst in novel_out[:3]:
             cands.append(prim("recolor_one", (src, dst), X_NODE))
-    # Within-palette swaps
     for i in range(len(in_nz[:4])):
         for j in range(i + 1, len(in_nz[:4])):
             cands.append(prim("swap_colors", (in_nz[i], in_nz[j]), X_NODE))
-    # Elementary frame morphisms first, then unit spatial steps and color transforms
     cands.append(prim("frame_mirror_row", (), X_NODE))
     cands.append(prim("frame_mirror_col", (), X_NODE))
     cands.append(prim("frame_transpose", (), X_NODE))
@@ -219,13 +228,14 @@ def run_quotient_forward_search(
 
     - Exact bitboard quotient table merges observationally equivalent states.
     - Deterministic seed-controlled tie-breaking orders equal-cost frontier nodes.
-    - Works up to budget_limit (~95-100% utilization on unsolved tasks) without premature cutoff.
+    - Proper heap pruning via heapq.nsmallest when frontier exceeds 2 * MAX_FRONTIER.
+    - Frame morphisms and 1-axis S_0 ops remain reachable above depth 1 with controlled branching.
     """
     mdl_guard = guard if guard is not None else CausalMDLGuard()
     budget = BudgetCounter(budget_limit)
     x_batch = contract.initial_batch()
+    all_same_shape, any_shrink, _, _ = _infer_shape_factors(contract)
 
-    # Quotient map: BatchState.signature -> (node_count, expr)
     seen: dict[tuple[tuple[int, int, tuple[int, ...]], ...], tuple[int, SkillNode]] = {}
     quotient_dedups = 0
     mdl_rejected_exact = 0
@@ -250,21 +260,19 @@ def run_quotient_forward_search(
             )
         mdl_rejected_exact += 1
 
-    # Priority frontier: (depth, -acc_bucket, -shape_ok, tie_hash, expr, batch, eval_res)
-    # Using a counter secondary key avoids comparing SkillNode / BatchState objects
     frontier: list[tuple[int, int, int, int, int, SkillNode, BatchState, GoalEvaluation]] = []
-    # Keep top distinct high-value states for binary mask_overlay / mask_intersect / mask_diff
     top_pool: list[tuple[float, int, SkillNode, BatchState]] = [(best_eval.cell_accuracy, 0, X_NODE, x_batch)]
     seq_id = 1
-    MAX_FRONTIER = 2500
-    MAX_TOP_POOL = 48
+    MAX_FRONTIER = 2048
+    MAX_TOP_POOL = 24
+    top_pool_min_score = -1.0
 
     def _register_candidate(
         expr: SkillNode,
         state: BatchState,
         depth: int,
     ) -> SearchOutcome | None:
-        nonlocal quotient_dedups, mdl_rejected_exact, best_expr, best_eval, seq_id
+        nonlocal quotient_dedups, mdl_rejected_exact, best_expr, best_eval, seq_id, frontier, top_pool_min_score
         sig = state.signature
         nc = expr.node_count
         prev = seen.get(sig)
@@ -303,44 +311,59 @@ def run_quotient_forward_search(
             best_expr = expr
             best_eval = ev
 
-        # Insert into bounded frontier with seed-controlled tie breaking
         acc_bucket = int(round(ev.cell_accuracy * 20.0))
         th = _tie_hash_int(seed, expr._fast_id)
         item = (depth, -acc_bucket, 0 if ev.shape_match_all else 1, th, seq_id, expr, state, ev)
         seq_id += 1
-        if len(frontier) < MAX_FRONTIER:
-            heapq.heappush(frontier, item)
-        elif item[:4] < frontier[-1][:4]:
-            heapq.heappush(frontier, item)
+        heapq.heappush(frontier, item)
+        if len(frontier) > 2 * MAX_FRONTIER:
+            frontier = heapq.nsmallest(MAX_FRONTIER, frontier)
+            heapq.heapify(frontier)
 
-        # Update top pool for binary mask fusion
         score = ev.cell_accuracy + (0.25 if ev.shape_match_all else 0.0) + 0.15 * ev.changed_precision
         if len(top_pool) < MAX_TOP_POOL:
             top_pool.append((score, th, expr, state))
-        else:
+            if len(top_pool) == MAX_TOP_POOL:
+                top_pool_min_score = min(t[0] for t in top_pool)
+        elif score > top_pool_min_score:
             min_idx = min(range(len(top_pool)), key=lambda idx: (top_pool[idx][0], -top_pool[idx][1]))
             if score > top_pool[min_idx][0]:
                 top_pool[min_idx] = (score, th, expr, state)
+                top_pool_min_score = min(t[0] for t in top_pool)
         return None
 
     heapq.heappush(
         frontier,
-        (0, -int(round(best_eval.cell_accuracy * 20.0)), 0 if best_eval.shape_match_all else 1, _tie_hash_int(seed, X_NODE._fast_id), 0, X_NODE, x_batch, best_eval),
+        (
+            0,
+            -int(round(best_eval.cell_accuracy * 20.0)),
+            0 if best_eval.shape_match_all else 1,
+            _tie_hash_int(seed, X_NODE._fast_id),
+            0,
+            X_NODE,
+            x_batch,
+            best_eval,
+        ),
     )
 
-    shallow_unary_ops = _build_unary_op_descriptors(contract, include_frame_and_axis=True)
+    full_unary_ops = _build_unary_op_descriptors(contract, include_frame_and_axis=True)
     fast_unary_ops = _build_unary_op_descriptors(contract, include_frame_and_axis=False)
+    pure_frame_ops: list[tuple[str, tuple[int | str, ...]]] = [
+        ("frame_mirror_row", ()),
+        ("frame_mirror_col", ()),
+        ("frame_transpose", ()),
+    ]
 
-    # Seed-ordered operator lists so tie-breaking is deterministic per seed
     def _op_hash(op_d: tuple[str, tuple[int | str, ...]]) -> int:
         digest = hashlib.blake2b(f"{seed}:{op_d[0]}:{op_d[1]}".encode("utf-8"), digest_size=8).digest()
         return int.from_bytes(digest, "little")
 
-    shallow_unary_ops.sort(key=_op_hash)
+    full_unary_ops.sort(key=_op_hash)
     fast_unary_ops.sort(key=_op_hash)
+    pure_frame_ops.sort(key=_op_hash)
 
     try:
-        # 1. If higher-order combinators are provided (e.g. S0.2 Positive Control / OIE), probe them first!
+        # 1. Higher-order combinators (when supplied)
         if combinators:
             slot_cands = _build_combinator_slot_candidates(contract)
             slot_cands.sort(key=lambda c: _tie_hash_int(seed, c._fast_id))
@@ -362,7 +385,7 @@ def run_quotient_forward_search(
                             if hit is not None:
                                 return hit
 
-        # 2. If B1 flat 0-arg macros are supplied, evaluate them on INPUT first
+        # 2. B1 flat 0-arg macros on INPUT
         if flat_macros:
             for macro in flat_macros:
                 st = execute_skill(macro, x_batch, budget, combinators)
@@ -370,72 +393,124 @@ def run_quotient_forward_search(
                 if hit is not None:
                     return hit
 
-        # 3. Closure probes from INPUT: fixpoints of unit dilations
+        # 3. Closure probes from INPUT: fixpoints of unit dilations + seed growth
         for dr, dc in UNIT_STEP_DELTAS:
-            fp_expr = fixpoint_node(prim("dilate_step", (dr, dc), X_NODE), X_NODE, max_steps=10)
+            fp_expr = fixpoint_node(prim("dilate_step", (dr, dc), X_NODE), X_NODE, max_steps=16)
             st = execute_skill(fp_expr, x_batch, budget, combinators)
             hit = _register_candidate(fp_expr, st, depth=1)
             if hit is not None:
                 return hit
 
-        # 4. Main full-budget Quotient-Forward expansion loop
+        # 4. Full-budget Quotient-Forward expansion loop
         expansions = 0
         binary_cursor = 0
         while budget.remaining >= 4:
             if frontier:
-                depth, _, _, _, _, cur_expr, cur_state, _ = heapq.heappop(frontier)
+                depth, _, _, _, _, cur_expr, cur_state, cur_ev = heapq.heappop(frontier)
                 expansions += 1
-                ops_to_try = shallow_unary_ops if depth <= 1 else fast_unary_ops
+                # Frame/1-axis morphisms enabled at depth <= 2, whenever shape does not match,
+                # and periodically at depth >= 3 (controlled branching for <= 3.0 s/task wall fuse)
+                use_full = (
+                    depth <= 1
+                    or (depth == 2 and expansions % 8 == 0)
+                    or (depth >= 3 and (not cur_ev.shape_match_all) and expansions % 16 == 0)
+                )
+                ops_to_try = full_unary_ops if use_full else fast_unary_ops
                 for op_name, params in ops_to_try:
+                    # Avoid immediate involution frame_op(frame_op(x))
+                    if op_name in FRAME_OPS and cur_expr.kind == "PRIM" and cur_expr.op == op_name:
+                        continue
                     nxt_state = _apply_unary_fast(op_name, params, cur_state, budget)
                     nxt_expr = prim(op_name, params, cur_expr)
                     hit = _register_candidate(nxt_expr, nxt_state, depth=depth + 1)
                     if hit is not None:
                         return hit
 
-                # Apply top flat macros on shallow frontier states (B1 only)
-                if flat_macros and depth == 1 and expansions <= 16:
-                    for macro in flat_macros[:12]:
+                # Also allow composing frame morphisms on top of deeper non-frame states
+                if not use_full and expansions % 16 == 0 and cur_expr.op not in FRAME_OPS:
+                    for op_name, params in pure_frame_ops:
+                        nxt_state = _apply_unary_fast(op_name, params, cur_state, budget)
+                        nxt_expr = prim(op_name, params, cur_expr)
+                        hit = _register_candidate(nxt_expr, nxt_state, depth=depth + 1)
+                        if hit is not None:
+                            return hit
+
+                # B1 flat 0-arg macros expanded also above depth == 1 (depths 1..3)
+                if flat_macros and 1 <= depth <= 3 and expansions <= 48:
+                    macro_slice = flat_macros[:12] if depth == 1 else flat_macros[:6]
+                    for macro in macro_slice:
                         composed = macro.substitute_input(cur_expr)
-                        if composed.node_count <= 24:
+                        if composed.node_count <= 28:
                             st = execute_skill(macro, cur_state, budget, combinators)
                             hit = _register_candidate(composed, st, depth=depth + 1)
                             if hit is not None:
                                 return hit
 
-                # Periodically perform binary quotient combinations on top_pool states
+                # Periodic binary quotient combinations & 1-axis mask/ref morphisms on top_pool
                 if expansions % 6 == 0 and len(top_pool) >= 2:
                     pool_sorted = sorted(top_pool, key=lambda t: (-t[0], t[1]))
-                    n_p = min(len(pool_sorted), 14)
+                    n_p = min(len(pool_sorted), 12)
+                    do_axis_ref = (any_shrink or not all_same_shape) and (expansions % 24 == 0)
                     for i in range(n_p):
                         _, _, e_a, s_a = pool_sorted[i]
+                        # 1-axis mask slicing and reference resizing when shapes vary
+                        if do_axis_ref and i < 3 and e_a.node_count <= 16:
+                            for axis in (0, 1):
+                                st_sl = op_axis_slice_mask(x_batch, s_a, axis, True, budget)
+                                h_sl = _register_candidate(
+                                    prim("axis_slice_mask", (axis, 1), X_NODE, e_a),
+                                    st_sl,
+                                    depth=depth + 1,
+                                )
+                                if h_sl is not None:
+                                    return h_sl
+                                st_rp = op_axis_repeat_to_ref(s_a, x_batch, axis, budget)
+                                h_rp = _register_candidate(
+                                    prim("axis_repeat_to_ref", (axis,), e_a, X_NODE),
+                                    st_rp,
+                                    depth=depth + 1,
+                                )
+                                if h_rp is not None:
+                                    return h_rp
+                                st_tl = op_axis_tile_to_ref(s_a, x_batch, axis, budget)
+                                h_tl = _register_candidate(
+                                    prim("axis_tile_to_ref", (axis,), e_a, X_NODE),
+                                    st_tl,
+                                    depth=depth + 1,
+                                )
+                                if h_tl is not None:
+                                    return h_tl
                         for j in range(i + 1, n_p):
                             _, _, e_b, s_b = pool_sorted[j]
                             if e_a.node_count + e_b.node_count + 1 > 28:
                                 continue
-                            for bin_op in ("mask_overlay", "mask_intersect", "mask_diff"):
-                                if bin_op == "mask_overlay":
-                                    st1 = op_mask_overlay(s_a, s_b, 0, budget)
-                                    h1 = _register_candidate(prim("mask_overlay", (0,), e_a, e_b), st1, depth=depth + 1)
-                                    if h1 is not None:
-                                        return h1
-                                    st2 = op_mask_overlay(s_b, s_a, 0, budget)
-                                    h2 = _register_candidate(prim("mask_overlay", (0,), e_b, e_a), st2, depth=depth + 1)
-                                    if h2 is not None:
-                                        return h2
-                                elif bin_op == "mask_intersect":
-                                    st = op_mask_intersect(s_a, s_b, budget)
-                                    h = _register_candidate(prim("mask_intersect", (), e_a, e_b), st, depth=depth + 1)
-                                    if h is not None:
-                                        return h
-                                else:
-                                    st = op_mask_diff(s_a, s_b, budget)
-                                    h = _register_candidate(prim("mask_diff", (), e_a, e_b), st, depth=depth + 1)
-                                    if h is not None:
-                                        return h
+                            st1 = op_mask_overlay(s_a, s_b, 0, budget)
+                            h1 = _register_candidate(prim("mask_overlay", (0,), e_a, e_b), st1, depth=depth + 1)
+                            if h1 is not None:
+                                return h1
+                            st2 = op_mask_overlay(s_b, s_a, 0, budget)
+                            h2 = _register_candidate(prim("mask_overlay", (0,), e_b, e_a), st2, depth=depth + 1)
+                            if h2 is not None:
+                                return h2
+                            st_i = op_mask_intersect(s_a, s_b, budget)
+                            hi = _register_candidate(prim("mask_intersect", (), e_a, e_b), st_i, depth=depth + 1)
+                            if hi is not None:
+                                return hi
+                            st_d = op_mask_diff(s_a, s_b, budget)
+                            hd = _register_candidate(prim("mask_diff", (), e_a, e_b), st_d, depth=depth + 1)
+                            if hd is not None:
+                                return hd
+                            if i == 0 and j <= 2:
+                                for dr, dc in UNIT_STEP_DELTAS[:2]:
+                                    st_g = op_grow_step_masked(s_a, s_b, dr, dc, budget)
+                                    hg = _register_candidate(
+                                        prim("grow_step_masked", (dr, dc), e_a, e_b),
+                                        st_g,
+                                        depth=depth + 1,
+                                    )
+                                    if hg is not None:
+                                        return hg
             else:
-                # Frontier temporarily drained on small state space: expand binary combinations
-                # among top_pool to utilize remaining search budget honestly
                 pool_sorted = sorted(top_pool, key=lambda t: (-t[0], t[1]))
                 if len(pool_sorted) < 2:
                     break
@@ -452,7 +527,6 @@ def run_quotient_forward_search(
                 if hit is not None:
                     return hit
                 if binary_cursor > n_p * n_p * 2:
-                    # Exhausted finite quotient space; probe remaining fast shifts on top_pool
                     for _, _, e_a, s_a in pool_sorted:
                         for op_name, params in fast_unary_ops:
                             st = _apply_unary_fast(op_name, params, s_a, budget)

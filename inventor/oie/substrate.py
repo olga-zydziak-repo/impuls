@@ -311,17 +311,27 @@ def op_mask_diff(a_batch: BatchState, b_batch: BatchState, budget: BudgetCounter
 
 
 def op_frame_mirror_row(batch: BatchState, budget: BudgetCounter) -> BatchState:
-    """Elementary frame morphism: reverse row order."""
-    budget.charge(1)
+    """Elementary frame morphism: reverse row order using O(H) bitboard row slices."""
+    budget.tick(1)
     out: list[BitGrid] = []
     for g in batch.grids:
-        key = (g.height, g.width)
-        idx_map = _MIRROR_ROW_INDEX.get(key)
-        if idx_map is None:
-            h, w = g.height, g.width
-            idx_map = tuple((h - 1 - r) * w + c for r in range(h) for c in range(w))
-            _MIRROR_ROW_INDEX[key] = idx_map
-        out.append(_permute_grid_bits(g, g.height, g.width, idx_map))
+        h, w = g.height, g.width
+        row_mask = (1 << w) - 1
+        planes = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        act = g.active_colors
+        gp = g.planes
+        while act:
+            lsb = act & -act
+            c = lsb.bit_length() - 1
+            m = gp[c]
+            rev = 0
+            for r in range(h):
+                seg = (m >> (r * w)) & row_mask
+                if seg:
+                    rev |= seg << ((h - 1 - r) * w)
+            planes[c] = rev
+            act ^= lsb
+        out.append(BitGrid(h, w, tuple(planes), active_colors=g.active_colors, full_mask=g.full_mask))
     return BatchState(tuple(out))
 
 
@@ -448,17 +458,216 @@ def op_stat_recolor_nz(batch: BatchState, mode: str, budget: BudgetCounter) -> B
     return BatchState(tuple(out))
 
 
+def op_axis_slice_mask(
+    grid_batch: BatchState,
+    mask_batch: BatchState,
+    axis: int,
+    keep_nonzero: bool,
+    budget: BudgetCounter,
+) -> BatchState:
+    """Elementary 1-axis morphism: slice rows (axis=0) or columns (axis=1) selected by mask_batch."""
+    if axis not in (0, 1):
+        raise ValueError("axis must be 0 or 1")
+    budget.tick(1)
+    out: list[BitGrid] = []
+    for g, m in zip(grid_batch.grids, mask_batch.grids):
+        if axis == 0:
+            if g.height != m.height:
+                out.append(g)
+                continue
+            m_nz = m.nonzero_mask
+            mw = m.width
+            row_mask_base = (1 << mw) - 1
+            kept_indices: list[int] = []
+            for r in range(g.height):
+                has_nz = bool((m_nz >> (r * mw)) & row_mask_base)
+                if has_nz == keep_nonzero:
+                    kept_indices.append(r)
+            if not kept_indices or len(kept_indices) == g.height:
+                out.append(g)
+            else:
+                rows = g.to_rows()
+                out.append(BitGrid.from_rows([rows[r] for r in kept_indices]))
+        else:
+            if g.width != m.width:
+                out.append(g)
+                continue
+            m_rows = m.to_rows()
+            kept_cols: list[int] = []
+            for c in range(g.width):
+                has_nz = any(m_rows[r][c] != 0 for r in range(m.height))
+                if has_nz == keep_nonzero:
+                    kept_cols.append(c)
+            if not kept_cols or len(kept_cols) == g.width:
+                out.append(g)
+            else:
+                rows = g.to_rows()
+                out.append(BitGrid.from_rows([[row[c] for c in kept_cols] for row in rows]))
+    return BatchState(tuple(out))
+
+
+def op_axis_repeat_to_ref(
+    grid_batch: BatchState,
+    ref_batch: BatchState,
+    axis: int,
+    budget: BudgetCounter,
+) -> BatchState:
+    """Elementary 1-axis morphism: proportionally resize grid_batch along ONE axis to match ref_batch."""
+    if axis not in (0, 1):
+        raise ValueError("axis must be 0 or 1")
+    budget.tick(1)
+    out: list[BitGrid] = []
+    for g, ref in zip(grid_batch.grids, ref_batch.grids):
+        if axis == 0:
+            tgt = min(MAX_GRID_DIM, ref.height)
+            cur = g.height
+            if tgt <= 0 or tgt == cur:
+                out.append(g)
+                continue
+            rows = g.to_rows()
+            scaled = [rows[(i * cur) // tgt] for i in range(tgt)]
+            out.append(BitGrid.from_rows(scaled))
+        else:
+            tgt = min(MAX_GRID_DIM, ref.width)
+            cur = g.width
+            if tgt <= 0 or tgt == cur:
+                out.append(g)
+                continue
+            rows = g.to_rows()
+            col_map = [(i * cur) // tgt for i in range(tgt)]
+            scaled = [[row[c] for c in col_map] for row in rows]
+            out.append(BitGrid.from_rows(scaled))
+    return BatchState(tuple(out))
+
+
+def op_axis_tile_to_ref(
+    grid_batch: BatchState,
+    ref_batch: BatchState,
+    axis: int,
+    budget: BudgetCounter,
+) -> BatchState:
+    """Elementary 1-axis morphism: cyclically tile grid_batch along ONE axis to match ref_batch."""
+    if axis not in (0, 1):
+        raise ValueError("axis must be 0 or 1")
+    budget.tick(1)
+    out: list[BitGrid] = []
+    for g, ref in zip(grid_batch.grids, ref_batch.grids):
+        if axis == 0:
+            tgt = min(MAX_GRID_DIM, ref.height)
+            cur = g.height
+            if tgt <= 0 or tgt == cur:
+                out.append(g)
+                continue
+            rows = g.to_rows()
+            tiled = [rows[i % cur] for i in range(tgt)]
+            out.append(BitGrid.from_rows(tiled))
+        else:
+            tgt = min(MAX_GRID_DIM, ref.width)
+            cur = g.width
+            if tgt <= 0 or tgt == cur:
+                out.append(g)
+                continue
+            rows = g.to_rows()
+            col_map = [i % cur for i in range(tgt)]
+            tiled = [[row[c] for c in col_map] for row in rows]
+            out.append(BitGrid.from_rows(tiled))
+    return BatchState(tuple(out))
+
+
+def op_first_nonzero_seed(batch: BatchState, budget: BudgetCounter) -> BatchState:
+    """Select the single lowest-bit non-zero cell (nz & -nz) in each grid in its original color."""
+    budget.tick(1)
+    out: list[BitGrid] = []
+    for g in batch.grids:
+        nz = g.nonzero_mask
+        if not nz:
+            out.append(
+                BitGrid(
+                    g.height,
+                    g.width,
+                    (g.full_mask, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+                    active_colors=1,
+                    full_mask=g.full_mask,
+                )
+            )
+            continue
+        lsb = nz & -nz
+        planes = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        act = g.active_colors & ~1
+        gp = g.planes
+        found_c = 1
+        while act:
+            c_bit = act & -act
+            c = c_bit.bit_length() - 1
+            if gp[c] & lsb:
+                found_c = c
+                break
+            act ^= c_bit
+        planes[found_c] = lsb
+        rem = g.full_mask & ~lsb
+        planes[0] = rem
+        new_act = (1 << found_c) | (1 if rem else 0)
+        out.append(BitGrid(g.height, g.width, tuple(planes), active_colors=new_act, full_mask=g.full_mask))
+    return BatchState(tuple(out))
+
+
+def op_grow_step_masked(
+    seed_batch: BatchState,
+    mask_batch: BatchState,
+    dr: int,
+    dc: int,
+    budget: BudgetCounter,
+) -> BatchState:
+    """Grow seed_batch by 1 orthogonal unit step (|dr|+|dc|==1) intersected with non-zero mask_batch."""
+    _validate_unit_delta(dr, dc)
+    budget.tick(1)
+    out: list[BitGrid] = []
+    for gs, gm in zip(seed_batch.grids, mask_batch.grids):
+        if gs.height != gm.height or gs.width != gm.width:
+            out.append(gs)
+            continue
+        seed_nz = gs.nonzero_mask
+        if not seed_nz:
+            out.append(gs)
+            continue
+        shifted = _shift_mask_unit(seed_nz, gs.height, gs.width, dr, dc)
+        newly = shifted & gm.nonzero_mask & ~seed_nz
+        if not newly:
+            out.append(gs)
+            continue
+        planes = list(gs.planes)
+        new_act = gs.active_colors
+        act_m = gm.active_colors & ~1
+        mp = gm.planes
+        while act_m:
+            c_bit = act_m & -act_m
+            c = c_bit.bit_length() - 1
+            add_bits = mp[c] & newly
+            if add_bits:
+                planes[c] |= add_bits
+                new_act |= c_bit
+            act_m ^= c_bit
+        rem_zero = planes[0] & ~newly
+        planes[0] = rem_zero
+        if rem_zero:
+            new_act |= 1
+        else:
+            new_act &= ~1
+        out.append(BitGrid(gs.height, gs.width, tuple(planes), active_colors=new_act, full_mask=gs.full_mask))
+    return BatchState(tuple(out))
+
+
 def op_iter_fixpoint(
     step_fn: Callable[[BatchState, BudgetCounter], BatchState],
     init_batch: BatchState,
     max_steps: int,
     budget: BudgetCounter,
 ) -> BatchState:
-    """Iterate step_fn until fixed point or max_steps, charging each step to budget."""
+    """Iterate step_fn until fixed point or max_steps (capped at 32 for 30x30 grids)."""
     cur = init_batch
-    capped = min(max_steps, 16)
+    capped = min(max_steps, 32)
     for _ in range(capped):
-        budget.charge(1)
+        budget.tick(1)
         nxt = step_fn(cur, budget)
         if nxt.signature == cur.signature:
             return cur

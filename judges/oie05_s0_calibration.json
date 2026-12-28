@@ -1,8 +1,9 @@
 {
-  "schema": "OIE05_S0_CALIBRATION_V1",
+  "schema": "OIE05_S0_CALIBRATION_V2_ANEKS1",
   "contract": "docs/legs/PRE_05_OIE_CORE.md",
-  "contract_version": "v1.0",
-  "timestamp_utc": "2026-12-28T00:12:18.460412Z",
+  "annex": "docs/legs/ANEKS_05_OIE-1.md",
+  "contract_version": "v1.0+ANEKS_05_OIE-1",
+  "timestamp_utc": "2026-12-28T01:09:40.618087Z",
   "exam05_runs_executed": 0,
   "bundle_sha256": "90fad4b44823f0478842b82a74e323b53ec9c72fef0eebbee82d4db117434fcb",
   "disjointness": {
@@ -25,11 +26,11 @@
   "s0_verdict": "PASS",
   "positive_control_s0_2": {
     "passed": true,
-    "discovery_solved": 5,
+    "discovery_solved": 6,
     "discovery_total": 6,
     "combinators_discovered": 1,
     "top_combinator": "F1(F0(frame_transpose(frame_mirror_col(X))))",
-    "top_combinator_mdl_gain": 0.7,
+    "top_combinator_mdl_gain": 4.9,
     "shallow_b0_test_passed": 0,
     "with_combinator_test_passed": 12,
     "test_total": 12,
@@ -41,7 +42,13 @@
     "train_solved": 0,
     "test_solved": 0,
     "overfit_gap_pp": 0.0,
-    "mdl_rejected_exact": 0
+    "mdl_rejected_exact": 1,
+    "constructive_memorizer_train_exact": true,
+    "constructive_memorizer_rejected": true,
+    "constructive_memorizer_reason": "piecewise_memorizer_rejected",
+    "constructive_memorizer_mdl_bits": 571.6,
+    "constructive_memorizer_entropy_bits": 89.69,
+    "constructive_memorizer_test_solved": false
   },
   "calibration_pool05_train_100": {
     "B0_QuotientForward_NoInvention": {
@@ -53,16 +60,16 @@
           "train_solved_pct": 2.0,
           "overfit_gap_pp": 0.0,
           "budget_utilization_unsolved_pct": 99.9999,
-          "mean_sec_per_task": 2.9831
+          "mean_sec_per_task": 2.0286
         },
         "502": {
-          "exact_match_at_1_passed": 3,
-          "exact_match_at_1_pct": 3.0,
-          "train_solved_passed": 3,
-          "train_solved_pct": 3.0,
+          "exact_match_at_1_passed": 2,
+          "exact_match_at_1_pct": 2.0,
+          "train_solved_passed": 2,
+          "train_solved_pct": 2.0,
           "overfit_gap_pp": 0.0,
           "budget_utilization_unsolved_pct": 100.0,
-          "mean_sec_per_task": 2.4693
+          "mean_sec_per_task": 2.3558
         },
         "503": {
           "exact_match_at_1_passed": 3,
@@ -71,7 +78,7 @@
           "train_solved_pct": 3.0,
           "overfit_gap_pp": 0.0,
           "budget_utilization_unsolved_pct": 100.0,
-          "mean_sec_per_task": 3.0351
+          "mean_sec_per_task": 2.2473
         },
         "504": {
           "exact_match_at_1_passed": 4,
@@ -79,8 +86,8 @@
           "train_solved_passed": 4,
           "train_solved_pct": 4.0,
           "overfit_gap_pp": 0.0,
-          "budget_utilization_unsolved_pct": 100.0,
-          "mean_sec_per_task": 2.4402
+          "budget_utilization_unsolved_pct": 99.9999,
+          "mean_sec_per_task": 2.7303
         },
         "505": {
           "exact_match_at_1_passed": 4,
@@ -89,13 +96,13 @@
           "train_solved_pct": 4.0,
           "overfit_gap_pp": 0.0,
           "budget_utilization_unsolved_pct": 99.9999,
-          "mean_sec_per_task": 2.4341
+          "mean_sec_per_task": 2.534
         }
       },
-      "mean_exact_match_at_1_pct": 3.2,
-      "sigma_B0": 0.8367,
-      "mean_budget_utilization_unsolved_pct": 100.0,
-      "mean_sec_per_task": 2.6724
+      "mean_exact_match_at_1_pct": 3.0,
+      "sigma_B0": 1.0,
+      "mean_budget_utilization_unsolved_pct": 99.9999,
+      "mean_sec_per_task": 2.3792
     },
     "B1_FlatMacroBag_TopFreq": {
       "per_seed": {
@@ -106,18 +113,18 @@
           "train_solved_pct": 2.0,
           "overfit_gap_pp": 0.0,
           "budget_utilization_unsolved_pct": 100.0,
-          "mean_sec_per_task": 2.994,
+          "mean_sec_per_task": 2.2138,
           "fold_a_macros_count": 32,
           "fold_b_macros_count": 32
         },
         "502": {
-          "exact_match_at_1_passed": 3,
-          "exact_match_at_1_pct": 3.0,
-          "train_solved_passed": 3,
-          "train_solved_pct": 3.0,
+          "exact_match_at_1_passed": 2,
+          "exact_match_at_1_pct": 2.0,
+          "train_solved_passed": 2,
+          "train_solved_pct": 2.0,
           "overfit_gap_pp": 0.0,
           "budget_utilization_unsolved_pct": 100.0,
-          "mean_sec_per_task": 2.5574,
+          "mean_sec_per_task": 2.6069,
           "fold_a_macros_count": 32,
           "fold_b_macros_count": 32
         },
@@ -127,45 +134,47 @@
           "train_solved_passed": 3,
           "train_solved_pct": 3.0,
           "overfit_gap_pp": 0.0,
-          "budget_utilization_unsolved_pct": 100.0,
-          "mean_sec_per_task": 2.9043,
+          "budget_utilization_unsolved_pct": 99.9999,
+          "mean_sec_per_task": 2.6077,
           "fold_a_macros_count": 32,
           "fold_b_macros_count": 32
         },
         "504": {
-          "exact_match_at_1_passed": 4,
-          "exact_match_at_1_pct": 4.0,
-          "train_solved_passed": 4,
-          "train_solved_pct": 4.0,
+          "exact_match_at_1_passed": 2,
+          "exact_match_at_1_pct": 2.0,
+          "train_solved_passed": 2,
+          "train_solved_pct": 2.0,
           "overfit_gap_pp": 0.0,
           "budget_utilization_unsolved_pct": 99.9999,
-          "mean_sec_per_task": 2.4354,
+          "mean_sec_per_task": 2.1058,
           "fold_a_macros_count": 32,
           "fold_b_macros_count": 32
         },
         "505": {
-          "exact_match_at_1_passed": 4,
-          "exact_match_at_1_pct": 4.0,
-          "train_solved_passed": 4,
-          "train_solved_pct": 4.0,
+          "exact_match_at_1_passed": 3,
+          "exact_match_at_1_pct": 3.0,
+          "train_solved_passed": 3,
+          "train_solved_pct": 3.0,
           "overfit_gap_pp": 0.0,
-          "budget_utilization_unsolved_pct": 100.0,
-          "mean_sec_per_task": 2.4345,
+          "budget_utilization_unsolved_pct": 99.9999,
+          "mean_sec_per_task": 2.5555,
           "fold_a_macros_count": 32,
           "fold_b_macros_count": 32
         }
       },
-      "mean_exact_match_at_1_pct": 3.2,
-      "sigma_B1": 0.8367,
-      "mean_budget_utilization_unsolved_pct": 100.0,
-      "mean_sec_per_task": 2.6651
+      "mean_exact_match_at_1_pct": 2.4,
+      "sigma_B1": 0.5477,
+      "mean_budget_utilization_unsolved_pct": 99.9999,
+      "mean_sec_per_task": 2.4179
     }
   },
   "frozen_thresholds": {
-    "sigma_B0": 0.8367,
-    "sigma_B1": 0.8367,
-    "DELTA_B0_PASS_PP": 4.0,
-    "DELTA_B1_PASS_PP": 2.5
+    "sigma_B0": 1.0,
+    "sigma_B1": 0.5477,
+    "DELTA_B0_PASS_PP": 6.0,
+    "DELTA_B1_PASS_PP": 4.0,
+    "formula_B0": "max(6.0, ceil_01(3 * sigma_B0))",
+    "formula_B1": "max(4.0, ceil_01(3 * sigma_B1))"
   },
-  "total_wall_sec": 344.324
+  "total_wall_sec": 298.599
 }

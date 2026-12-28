@@ -30,6 +30,9 @@ class BudgetCounter:
             raise BudgetExceeded(f"Budget exceeded: {nxt} > {self.limit}")
         self.ops = nxt
 
+    def tick(self, amount: int = 1) -> None:
+        self.charge(amount)
+
     @property
     def remaining(self) -> int:
         return self.limit - self.ops

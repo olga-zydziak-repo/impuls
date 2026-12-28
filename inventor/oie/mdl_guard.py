@@ -58,6 +58,11 @@ class CausalMDLGuard:
             return True
         return any(CausalMDLGuard._has_piecewise_memorizer_structure(a) for a in expr.args)
 
+    @staticmethod
+    def _count_overlay_intersect_nodes(expr: SkillNode) -> int:
+        own = 1 if (expr.kind == "PRIM" and expr.op in ("mask_overlay", "mask_intersect")) else 0
+        return own + sum(CausalMDLGuard._count_overlay_intersect_nodes(a) for a in expr.args)
+
     def check_task_solution(
         self,
         expr: SkillNode,
@@ -75,6 +80,11 @@ class CausalMDLGuard:
             return MDLVerdict(False, "piecewise_memorizer_rejected", mdl, entropy, ratio)
 
         n_ex = contract.example_count()
+        overlay_cnt = self._count_overlay_intersect_nodes(expr)
+        # Reject deep conditional overlay/intersect cascades exceeding raw target entropy bits
+        if n_ex >= 2 and overlay_cnt >= 2 and mdl >= entropy:
+            return MDLVerdict(False, "overlay_memorizer_exceeds_entropy", mdl, entropy, ratio)
+
         # Reject trivial identity memorization if entropy is tiny and program is overly bloated
         if n_ex >= 2 and expr.node_count > self.compact_node_cap and ratio > self.max_mdl_ratio:
             return MDLVerdict(False, "mdl_ratio_exceeded", mdl, entropy, ratio)

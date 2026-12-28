@@ -2,8 +2,71 @@
 
 from __future__ import annotations
 
-from inventor.oie.ir import HigherOrderCombinator, SkillNode, X_NODE, slot_app
+from inventor.oie.contract import BudgetCounter, BudgetExceeded, GoalContract
+from inventor.oie.ir import HigherOrderCombinator, SkillNode, X_NODE, execute_skill, slot_app
 from inventor.oie.mdl_guard import CausalMDLGuard
+
+
+def minimize_skill_causally(
+    expr: SkillNode,
+    contract: GoalContract,
+    *,
+    budget_limit: int = 2_000,
+) -> SkillNode:
+    """Paid delta-debugging minimization of a solved SkillNode under BudgetCounter.
+
+    Eliminates redundant binary/unary wrappers while preserving exact_all on contract.
+    """
+    budget = BudgetCounter(budget_limit)
+    x_batch = contract.initial_batch()
+
+    def _works(cand: SkillNode) -> bool:
+        try:
+            st = execute_skill(cand, x_batch, budget)
+            ev = contract.evaluate_goal(st, budget)
+            return ev.exact_all
+        except (BudgetExceeded, ValueError):
+            return False
+
+    def _shrink(node: SkillNode, rebuild) -> SkillNode:
+        # First try replacing this node by each of its direct arguments
+        if node.args:
+            for arg in node.args:
+                cand_full = rebuild(arg)
+                if _works(cand_full):
+                    return _shrink(arg, rebuild)
+            # Otherwise recursively shrink each child in place
+            cur_args = list(node.args)
+            changed = True
+            while changed:
+                changed = False
+                for i in range(len(cur_args)):
+                    def _sub_rebuild(new_child: SkillNode, _i: int = i, _args: list[SkillNode] = cur_args) -> SkillNode:
+                        nxt_args = list(_args)
+                        nxt_args[_i] = new_child
+                        return rebuild(
+                            SkillNode(kind=node.kind, op=node.op, params=node.params, args=tuple(nxt_args))
+                        )
+
+                    shrunk_child = _shrink(cur_args[i], _sub_rebuild)
+                    if shrunk_child != cur_args[i]:
+                        cur_args[i] = shrunk_child
+                        changed = True
+            rebuilt = SkillNode(kind=node.kind, op=node.op, params=node.params, args=tuple(cur_args))
+            # Re-check whether a newly simplified child alone satisfies the contract
+            for arg in cur_args:
+                if _works(rebuild(arg)):
+                    return arg
+            return rebuilt
+        return node
+
+    cur = expr
+    for _ in range(4):
+        nxt = _shrink(cur, lambda n: n)
+        if nxt == cur:
+            break
+        cur = nxt
+    return cur
 
 
 def _extract_unary_fn_from_diff(sub: SkillNode, common_arg: SkillNode) -> SkillNode | None:

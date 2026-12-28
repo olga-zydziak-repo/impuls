@@ -1,4 +1,4 @@
-"""Four AST/architecture guards and S0 substrate unit tests for NOGA_05_OIE_CORE."""
+"""AST/architecture guards, S_0 substrate unit tests, and manifest checks for NOGA_05_OIE_CORE."""
 
 from __future__ import annotations
 
@@ -19,15 +19,34 @@ from inventor.oie.contract import (
     BudgetExceeded,
     SupervisedBatchContract,
 )
-from inventor.oie.ir import SkillNode, X_NODE, execute_skill, prim
+from inventor.oie.ir import (
+    SkillNode,
+    X_NODE,
+    execute_skill,
+    fixpoint_node,
+    peel_map_node,
+    prim,
+)
 from inventor.oie.mdl_guard import CausalMDLGuard
-from inventor.oie.substrate import UNIT_STEP_DELTAS, op_shift_step
+from inventor.oie.substrate import (
+    UNIT_STEP_DELTAS,
+    op_axis_repeat_to_ref,
+    op_axis_slice_mask,
+    op_axis_tile_to_ref,
+    op_first_nonzero_seed,
+    op_grow_step_masked,
+    op_shift_step,
+)
 from judges.integrity import canonical_sha256, verify_frozen_judges
+from judges.judge_05_oie import (
+    FROZEN_ARTIFACT_REL_PATHS,
+    run_confirmatory_exam,
+    verify_full_oie05_manifest,
+)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OIE_PKG_DIR = REPO_ROOT / "inventor" / "oie"
 
-# All 14 prior frozen .py files (NOGA_01..04) whose SHA-256 hashes must NEVER change
 PRIOR_14_FROZEN_SHA256: dict[str, str] = {
     "judges/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "judges/_oracle_witnesses.py": "1fb73dde2052dad4f1dfe5f1b2520674cf42a2990a66959fc4c47bd78f283048",
@@ -45,9 +64,6 @@ PRIOR_14_FROZEN_SHA256: dict[str, str] = {
     "judges/s0_calibration_04.py": "7bbbb69f51b575dd288ae17f7eefaceeae5862b2cf50b00d9564970f54c4b21b",
 }
 
-# ---------------------------------------------------------------------------
-# Guard 1: Stdlib & Air-Gap Guard
-# ---------------------------------------------------------------------------
 ALLOWED_STDLIB_ROOTS: frozenset[str] = frozenset(
     {
         "__future__",
@@ -64,6 +80,7 @@ ALLOWED_STDLIB_ROOTS: frozenset[str] = frozenset(
         "operator",
         "random",
         "statistics",
+        "time",
         "typing",
     }
 )
@@ -86,9 +103,6 @@ FORBIDDEN_AIRGAP_BUILTINS: frozenset[str] = frozenset(
     }
 )
 
-# ---------------------------------------------------------------------------
-# Guard 2: No-Seed & No-Recipe Guard
-# ---------------------------------------------------------------------------
 FORBIDDEN_SEED_RECIPE_SUBSTRINGS: tuple[str, ...] = (
     "_build_spur",
     "_build_stack",
@@ -133,9 +147,6 @@ FORBIDDEN_ARC_DSL_NAMES: frozenset[str] = frozenset(
     }
 )
 
-# ---------------------------------------------------------------------------
-# Guard 3: Goal-Contract Isolation Guard
-# ---------------------------------------------------------------------------
 FORBIDDEN_RAW_ARC_ACCESS_TOKENS: frozenset[str] = frozenset(
     {
         "train_pairs",
@@ -147,9 +158,6 @@ FORBIDDEN_RAW_ARC_ACCESS_TOKENS: frozenset[str] = frozenset(
     }
 )
 
-# ---------------------------------------------------------------------------
-# Guard 4: Exam Blindness Guard
-# ---------------------------------------------------------------------------
 FORBIDDEN_EXAM_BLINDNESS_SUBSTRINGS: tuple[str, ...] = (
     "_arc_agi_1_oie05_frozen_200",
     "_arc_agi_1_frozen_220",
@@ -164,6 +172,13 @@ FORBIDDEN_EXAM_BLINDNESS_SUBSTRINGS: tuple[str, ...] = (
     "oie05_s0_calibration",
     "_oracle_witnesses",
     "s0_calibration",
+)
+
+BITPLANE_ALLOWED_REL_PATHS: frozenset[str] = frozenset(
+    {
+        "inventor/oie/substrate.py",
+        "inventor/oie/contract.py",
+    }
 )
 
 
@@ -187,7 +202,7 @@ def scan_guard1_stdlib_airgap(source: str, rel_path: str = "<memory>") -> list[s
             mod = node.module or ""
             if node.level == 0 and not _is_allowed_module(mod):
                 violations.append(f"[G1-AirGap] {rel_path}:{node.lineno}: forbidden import-from {mod!r}")
-            elif node.level > 0 and mod and not mod.startswith(("oie", "contract", "substrate", "ir", "mdl_guard", "archive", "combinators", "baselines")):
+            elif node.level > 0 and mod and not mod.startswith(("oie", "contract", "substrate", "ir", "mdl_guard", "archive", "combinators", "baselines", "solver")):
                 violations.append(f"[G1-AirGap] {rel_path}:{node.lineno}: suspicious relative import {mod!r}")
         elif isinstance(node, ast.Name) and node.id in FORBIDDEN_AIRGAP_BUILTINS:
             violations.append(f"[G1-AirGap] {rel_path}:{node.lineno}: forbidden identifier {node.id!r}")
@@ -272,8 +287,26 @@ def scan_guard4_exam_blindness(source: str, rel_path: str = "<memory>") -> list[
     return violations
 
 
+def scan_guard5_bitplane_encapsulation(source: str, rel_path: str = "<memory>") -> list[str]:
+    """Guard 5: No module in inventor/oie/ outside substrate.py & contract.py may touch .planes / GridBitplanes."""
+    if rel_path in BITPLANE_ALLOWED_REL_PATHS:
+        return []
+    tree = ast.parse(source, filename=rel_path)
+    violations: list[str] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Attribute) and node.attr == "planes":
+            violations.append(
+                f"[G5-BitplaneEncap] {rel_path}:{node.lineno}: direct .planes access outside substrate.py/contract.py"
+            )
+        elif isinstance(node, ast.Name) and node.id == "GridBitplanes":
+            violations.append(
+                f"[G5-BitplaneEncap] {rel_path}:{node.lineno}: direct GridBitplanes reference outside substrate.py/contract.py"
+            )
+    return violations
+
+
 def scan_all_oie_guards(pkg_dir: Path = OIE_PKG_DIR) -> list[str]:
-    """Run all 4 guards across every .py file in inventor/oie/."""
+    """Run all AST guards across every .py file in inventor/oie/."""
     violations: list[str] = []
     for path in sorted(p for p in pkg_dir.rglob("*.py") if p.is_file() and "__pycache__" not in p.parts):
         rel = path.relative_to(REPO_ROOT).as_posix()
@@ -282,26 +315,25 @@ def scan_all_oie_guards(pkg_dir: Path = OIE_PKG_DIR) -> list[str]:
         violations.extend(scan_guard2_no_seed_no_recipe(src, rel))
         violations.extend(scan_guard3_goal_contract_isolation(src, rel))
         violations.extend(scan_guard4_exam_blindness(src, rel))
+        violations.extend(scan_guard5_bitplane_encapsulation(src, rel))
     return violations
 
 
 class TestOie05FourAstGuards(unittest.TestCase):
-    def test_all_four_guards_zero_violations_on_inventor_oie(self) -> None:
+    def test_all_guards_zero_violations_on_inventor_oie(self) -> None:
         self.assertTrue(OIE_PKG_DIR.is_dir(), "Missing inventor/oie package")
         py_files = sorted(p for p in OIE_PKG_DIR.rglob("*.py") if "__pycache__" not in p.parts)
-        self.assertGreaterEqual(len(py_files), 6)
+        self.assertGreaterEqual(len(py_files), 8)
         violations = scan_all_oie_guards(OIE_PKG_DIR)
         self.assertEqual(violations, [], f"OIE AST guard violations: {violations}")
 
-    def test_synthetic_violations_caught_by_each_of_the_four_guards(self) -> None:
-        # Guard 1 catches network/filesystem/foreign imports and forbidden builtins
+    def test_synthetic_violations_caught_by_each_guard(self) -> None:
         self.assertTrue(scan_guard1_stdlib_airgap("import os\n"))
         self.assertTrue(scan_guard1_stdlib_airgap("from pathlib import Path\n"))
         self.assertTrue(scan_guard1_stdlib_airgap("import urllib.request\n"))
         self.assertTrue(scan_guard1_stdlib_airgap("from inventor.arc import search\n"))
         self.assertTrue(scan_guard1_stdlib_airgap("def f(): return open('x')\n"))
 
-        # Guard 2 catches manual shape generators, DEV recipes, and arc-dsl names
         self.assertTrue(scan_guard2_no_seed_no_recipe("def _build_spur_se_expr(x): return x\n"))
         self.assertTrue(scan_guard2_no_seed_no_recipe("structural_seeds = []\n"))
         self.assertTrue(scan_guard2_no_seed_no_recipe("def _synthesize_gen2_recipes(): pass\n"))
@@ -309,16 +341,18 @@ class TestOie05FourAstGuards(unittest.TestCase):
         self.assertTrue(scan_guard2_no_seed_no_recipe("def crop_bbox(g): return g\n"))
         self.assertTrue(scan_guard2_no_seed_no_recipe("def flood_fill(g): return g\n"))
 
-        # Guard 3 catches raw ARC handle / JSON accesses outside GoalContract
         self.assertTrue(scan_guard3_goal_contract_isolation("def f(h): return h.train_pairs\n"))
         self.assertTrue(scan_guard3_goal_contract_isolation("def f(d): return d['test_inputs']\n"))
         self.assertTrue(scan_guard3_goal_contract_isolation("def f(h): return h.slot_id\n"))
 
-        # Guard 4 catches references to exam bundles, hidden answers, and judge internals
         self.assertTrue(scan_guard4_exam_blindness("x = 'EXAM05_DISJOINT_100'\n"))
         self.assertTrue(scan_guard4_exam_blindness("p = '_arc_agi_1_oie05_frozen_200.bin'\n"))
         self.assertTrue(scan_guard4_exam_blindness("from judges import judge_05_oie\n"))
         self.assertTrue(scan_guard4_exam_blindness("y = obj.test_outputs\n"))
+
+        self.assertTrue(scan_guard5_bitplane_encapsulation("def f(g): return g.planes[1]\n", "inventor/oie/solver.py"))
+        self.assertTrue(scan_guard5_bitplane_encapsulation("x = GridBitplanes()\n", "inventor/oie/ir.py"))
+        self.assertEqual(scan_guard5_bitplane_encapsulation("def f(g): return g.planes[1]\n", "inventor/oie/substrate.py"), [])
 
 
 class TestOie05SubstrateAndComponents(unittest.TestCase):
@@ -329,11 +363,80 @@ class TestOie05SubstrateAndComponents(unittest.TestCase):
             self.assertEqual(abs(dr) + abs(dc), 1)
         g = BitGrid.from_rows([[0, 1, 0], [0, 0, 0], [0, 0, 0]])
         batch = BatchState((g,))
-        budget = BudgetCounter(10)
+        budget = BudgetCounter(20)
         with self.assertRaises(ValueError):
             op_shift_step(batch, 2, 0, 0, budget)
         with self.assertRaises(ValueError):
             op_shift_step(batch, 1, 1, 0, budget)
+        with self.assertRaises(ValueError):
+            op_grow_step_masked(batch, batch, 1, 1, budget)
+        with self.assertRaises(ValueError):
+            op_grow_step_masked(batch, batch, 0, 0, budget)
+        with self.assertRaises(ValueError):
+            op_grow_step_masked(batch, batch, 2, 0, budget)
+
+    def test_new_s0_elementary_ops_and_peel_map(self) -> None:
+        budget = BudgetCounter(200)
+        # 1) op_axis_slice_mask operates strictly on ONE axis at a time
+        g5 = BitGrid.from_rows(
+            [
+                [0, 0, 0, 0, 0],
+                [0, 2, 2, 0, 0],
+                [0, 2, 0, 0, 0],
+                [0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0],
+            ]
+        )
+        b5 = BatchState((g5,))
+        sliced_r = op_axis_slice_mask(b5, b5, 0, True, budget)
+        self.assertEqual((sliced_r.grids[0].height, sliced_r.grids[0].width), (2, 5))
+        sliced_c = op_axis_slice_mask(b5, b5, 1, True, budget)
+        self.assertEqual((sliced_c.grids[0].height, sliced_c.grids[0].width), (5, 2))
+        sliced_2d = op_axis_slice_mask(sliced_r, sliced_r, 1, True, budget)
+        self.assertEqual(sliced_2d.grids[0].to_rows(), [[2, 2], [2, 0]])
+
+        # 2) op_axis_repeat_to_ref & op_axis_tile_to_ref (1-axis)
+        g2 = BitGrid.from_rows([[1, 2]])
+        ref4 = BitGrid.from_rows([[0, 0, 0, 0], [0, 0, 0, 0]])
+        rep_c = op_axis_repeat_to_ref(BatchState((g2,)), BatchState((ref4,)), 1, budget)
+        self.assertEqual(rep_c.grids[0].to_rows(), [[1, 1, 2, 2]])
+        tile_c = op_axis_tile_to_ref(BatchState((g2,)), BatchState((ref4,)), 1, budget)
+        self.assertEqual(tile_c.grids[0].to_rows(), [[1, 2, 1, 2]])
+        rep_r = op_axis_repeat_to_ref(BatchState((g2,)), BatchState((ref4,)), 0, budget)
+        self.assertEqual(rep_r.grids[0].to_rows(), [[1, 2], [1, 2]])
+
+        # 3) op_first_nonzero_seed + op_grow_step_masked + fixpoint up to 32 steps
+        mask_g = BitGrid.from_rows(
+            [
+                [0, 3, 3, 0],
+                [0, 0, 3, 0],
+                [0, 0, 0, 4],
+            ]
+        )
+        mask_b = BatchState((mask_g,))
+        seed_b = op_first_nonzero_seed(mask_b, budget)
+        self.assertEqual(seed_b.grids[0].to_rows(), [[0, 3, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]])
+        g1 = op_grow_step_masked(seed_b, mask_b, 0, 1, budget)
+        self.assertEqual(g1.grids[0].to_rows(), [[0, 3, 3, 0], [0, 0, 0, 0], [0, 0, 0, 0]])
+        g2_grown = op_grow_step_masked(g1, mask_b, 1, 0, budget)
+        self.assertEqual(g2_grown.grids[0].to_rows(), [[0, 3, 3, 0], [0, 0, 3, 0], [0, 0, 0, 0]])
+
+        # 4) fixpoint reaches >16 steps (up to 32) on a 1x25 line
+        line_g = BitGrid.from_rows([[1] + [0] * 24])
+        fp_25 = fixpoint_node(prim("dilate_step", (0, 1), X_NODE), X_NODE, max_steps=32)
+        fp_out = execute_skill(fp_25, BatchState((line_g,)), budget)
+        self.assertEqual(fp_out.grids[0].to_rows(), [[1] * 25])
+
+        # 5) PEEL_MAP peels two disjoint pixels via first_nonzero_seed and recolors each
+        two_px = BitGrid.from_rows([[1, 0, 2]])
+        peel_expr = peel_map_node(
+            prim("first_nonzero_seed", (), X_NODE),
+            prim("recolor_one", (1, 5), prim("recolor_one", (2, 6), X_NODE)),
+            X_NODE,
+            max_carriers=8,
+        )
+        peel_out = execute_skill(peel_expr, BatchState((two_px,)), budget)
+        self.assertEqual(peel_out.grids[0].to_rows(), [[5, 0, 6]])
 
     def test_budget_counter_enforces_hard_limit(self) -> None:
         g = BitGrid.from_rows([[1, 0], [0, 2]])
@@ -354,7 +457,6 @@ class TestOie05SubstrateAndComponents(unittest.TestCase):
         good_expr = prim("recolor_one", (1, 2), X_NODE)
         self.assertTrue(arch.try_admit((1, 2), good_expr, support_count=1, mdl_gain_bits=0.0))
         self.assertEqual(arch.niche_count, 1)
-        # Same niche with zero gain and no shorter MDL is rejected
         longer_expr = prim("recolor_one", (2, 3), prim("recolor_one", (1, 2), X_NODE))
         self.assertFalse(arch.try_admit((1, 2), longer_expr, support_count=1, mdl_gain_bits=0.0))
 
@@ -406,6 +508,12 @@ class TestOie05SubstrateAndComponents(unittest.TestCase):
 
 
 class TestOie05BundleDisjointnessAndManifest(unittest.TestCase):
+    def test_confirm_refuses_without_acknowledgement_flag(self) -> None:
+        with self.assertRaises(RuntimeError) as ctx:
+            run_confirmatory_exam(acknowledge_single_shot=False, workers=1)
+        self.assertIn("--i-acknowledge-single-shot-exam05", str(ctx.exception))
+        self.assertIn("0 reads of EXAM05_DISJOINT_100", str(ctx.exception))
+
     def test_oie05_bundle_is_strictly_disjoint_from_frozen_220(self) -> None:
         raw_220 = (REPO_ROOT / "judges" / "_arc_agi_1_frozen_220.bin").read_bytes()
         raw_200 = (REPO_ROOT / "judges" / "_arc_agi_1_oie05_frozen_200.bin").read_bytes()
@@ -430,7 +538,7 @@ class TestOie05BundleDisjointnessAndManifest(unittest.TestCase):
         self.assertEqual(len(ids_pool05 & ids_220), 0)
         self.assertEqual(len(ids_exam05 & ids_220), 0)
 
-    def test_frozen_manifest_preserves_prior_14_and_verifies_oie05(self) -> None:
+    def test_frozen_manifest_preserves_prior_14_and_verifies_all_frozen_artifacts(self) -> None:
         manifest_path = REPO_ROOT / "judges" / "FROZEN_MANIFEST.json"
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         files = manifest["files"]
@@ -443,22 +551,17 @@ class TestOie05BundleDisjointnessAndManifest(unittest.TestCase):
         ok, errors = verify_frozen_judges(REPO_ROOT)
         self.assertTrue(ok, f"verify_frozen_judges failed: {errors}")
 
-        # Verify NOGA_05 judge file and frozen artifacts if frozen
-        if "judges/judge_05_oie.py" in files:
-            self.assertEqual(
-                canonical_sha256(REPO_ROOT / "judges" / "judge_05_oie.py"),
-                files["judges/judge_05_oie.py"]["sha256_lf"],
-            )
-            artifacts = manifest.get("frozen_artifacts", {})
-            self.assertIn("judges/_arc_agi_1_oie05_frozen_200.bin", artifacts)
-            self.assertIn("judges/oie05_s0_calibration.json", artifacts)
-            for rel, meta in artifacts.items():
-                raw = (REPO_ROOT / rel).read_bytes()
-                if rel.endswith(".json"):
-                    actual_sha = hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
-                else:
-                    actual_sha = hashlib.sha256(raw).hexdigest()
-                self.assertEqual(actual_sha, meta["sha256"], f"Artifact SHA-256 mismatch for {rel}")
+        ok_full, full_errors = verify_full_oie05_manifest(REPO_ROOT)
+        self.assertTrue(ok_full, f"verify_full_oie05_manifest failed: {full_errors}")
+        artifacts = manifest.get("frozen_artifacts", {})
+        for rel in FROZEN_ARTIFACT_REL_PATHS:
+            self.assertIn(rel, artifacts)
+            raw = (REPO_ROOT / rel).read_bytes()
+            if rel.endswith((".py", ".json", ".md", ".txt")):
+                actual_sha = hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+            else:
+                actual_sha = hashlib.sha256(raw).hexdigest()
+            self.assertEqual(actual_sha, artifacts[rel]["sha256"], f"Artifact SHA-256 mismatch for {rel}")
 
 
 if __name__ == "__main__":

@@ -9,11 +9,16 @@ from inventor.oie.contract import BatchState, BudgetCounter
 from inventor.oie.substrate import (
     op_axis_compact,
     op_axis_repeat,
+    op_axis_repeat_to_ref,
+    op_axis_slice_mask,
     op_axis_tile,
+    op_axis_tile_to_ref,
     op_dilate_step,
+    op_first_nonzero_seed,
     op_frame_mirror_col,
     op_frame_mirror_row,
     op_frame_transpose,
+    op_grow_step_masked,
     op_iter_fixpoint,
     op_keep_color,
     op_map_color_carriers,
@@ -156,6 +161,21 @@ def carrier_map_node(body: SkillNode, base: SkillNode) -> SkillNode:
     return SkillNode(kind="CARRIER_MAP", op="cmap", params=(), args=(body, base))
 
 
+def peel_map_node(
+    extract_node: SkillNode,
+    transform_node: SkillNode,
+    base_node: SkillNode,
+    max_carriers: int = 16,
+) -> SkillNode:
+    """Higher-order carrier peeling loop: extract -> transform -> overlay -> subtract until empty."""
+    return SkillNode(
+        kind="PEEL_MAP",
+        op="peel",
+        params=(max_carriers,),
+        args=(extract_node, transform_node, base_node),
+    )
+
+
 def execute_skill(
     node: SkillNode,
     batch: BatchState,
@@ -193,6 +213,27 @@ def execute_skill(
             lambda cur, b: execute_skill(body_node, cur, b, combinators),
             budget,
         )
+
+    if kind == "PEEL_MAP":
+        extract_node, transform_node, base_node = node.args
+        max_carriers = min(int(node.params[0]) if node.params else 16, 16)
+        rem = execute_skill(base_node, batch, budget, combinators)
+        acc: BatchState | None = None
+        for _ in range(max_carriers):
+            budget.tick(1)
+            carrier = execute_skill(extract_node, rem, budget, combinators)
+            if all(g.nonzero_mask == 0 for g in carrier.grids):
+                break
+            mapped = execute_skill(transform_node, carrier, budget, combinators)
+            if acc is None:
+                acc = mapped
+            else:
+                acc = op_mask_overlay(acc, mapped, 0, budget)
+            next_rem = op_mask_diff(rem, carrier, budget)
+            if next_rem.signature == rem.signature:
+                break
+            rem = next_rem
+        return acc if acc is not None else rem
 
     if kind != "PRIM":
         raise ValueError(f"Cannot execute unresolved SkillNode kind: {kind}")
@@ -244,6 +285,25 @@ def execute_skill(
     if op == "axis_tile":
         a0 = execute_skill(node.args[0], batch, budget, combinators)
         return op_axis_tile(a0, int(p[0]), int(p[1]), budget)
+    if op == "axis_slice_mask":
+        a0 = execute_skill(node.args[0], batch, budget, combinators)
+        a1 = execute_skill(node.args[1], batch, budget, combinators)
+        return op_axis_slice_mask(a0, a1, int(p[0]), bool(p[1]), budget)
+    if op == "axis_repeat_to_ref":
+        a0 = execute_skill(node.args[0], batch, budget, combinators)
+        a1 = execute_skill(node.args[1], batch, budget, combinators)
+        return op_axis_repeat_to_ref(a0, a1, int(p[0]), budget)
+    if op == "axis_tile_to_ref":
+        a0 = execute_skill(node.args[0], batch, budget, combinators)
+        a1 = execute_skill(node.args[1], batch, budget, combinators)
+        return op_axis_tile_to_ref(a0, a1, int(p[0]), budget)
+    if op == "first_nonzero_seed":
+        a0 = execute_skill(node.args[0], batch, budget, combinators)
+        return op_first_nonzero_seed(a0, budget)
+    if op == "grow_step_masked":
+        a0 = execute_skill(node.args[0], batch, budget, combinators)
+        a1 = execute_skill(node.args[1], batch, budget, combinators)
+        return op_grow_step_masked(a0, a1, int(p[0]), int(p[1]), budget)
     if op == "stat_recolor_nz":
         a0 = execute_skill(node.args[0], batch, budget, combinators)
         return op_stat_recolor_nz(a0, str(p[0]), budget)

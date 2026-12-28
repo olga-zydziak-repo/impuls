@@ -62,3 +62,29 @@
   - `DELTA_B1_PASS_PP = 2,5000 pp` (`max(2,50, 2 * 0,8367)`)
 - **Zamrożenie manifestu (`judges/FROZEN_MANIFEST.json`)**: `verified = True`, `15` plików `.py` (`14` wcześniejszych sum SHA-256 nienaruszonych + `judges/judge_05_oie.py`) oraz `2` zamrożone artefakty w sekcji `frozen_artifacts` (`judges/_arc_agi_1_oie05_frozen_200.bin`, `judges/oie05_s0_calibration.json`).
 - **Punkt STOP**: obowiązkowy `STOP` po etapie `S0`. Nie rozpoczęto `S1..Sn` i nie dotknięto `EXAM05_DISJOINT_100`.
+
+---
+
+## Wpis Nr 4 — Korekta przyrządu `S0-FIX` pod ratyfikowanym `docs/legs/ANEKS_05_OIE-1.md` (`2026-12-28`)
+
+- **Commit bazowy przed aneksem**: `ea2ad9b` (`exam05_runs_executed = 0`, `0` iteracji `S1`).
+- **Wprowadzone zmiany zgodne z `ANEKS_05_OIE-1`**:
+  - Rozszerzono bezobiektowy substrat `S_0` (`op_iter_fixpoint` do `32` kroków, `op_axis_slice_mask`, `op_axis_repeat_to_ref`, `op_axis_tile_to_ref`, `op_first_nonzero_seed`, `op_grow_step_masked` dla `|dr|+|dc|==1`, `PEEL_MAP` w `ir.py`).
+  - Naprawiono przycinanie kopca `heapq.nsmallest` w `baselines.py`, odblokowano składanie morfizmów ramki/1-osiowych powyżej `depth == 1`, rozszerzono `pad_color` w `shift_step` i rozwinięcia `B1` powyżej `depth == 1`.
+  - Wzmocniono `CausalMDLGuard` oraz dodano podtest konstruktywnego memorizera tablicowego w S0.3 (`constructive_memorizer_rejected == True`, `mdl_rejected_exact >= 1`).
+  - Domknięto nieprzezroczysty `judges/judge_05_oie.py` (`--calibrate-s0`, `--eval-dev`, jednorazowy `--confirm --i-acknowledge-single-shot-exam05`), szkielet `inventor/oie/solver.py` (`placeholder_s0: True`) oraz 5. strażnik AST (`Bitplane Encapsulation`) w `tests/test_oie_guards.py`.
+- **Próba pośrednia S0-FIX (odrzucona przed zamrożeniem)**:
+  - Komenda: `.\.venv\Scripts\python.exe -m judges.judge_05_oie --calibrate-s0 --freeze-s0 --workers 10` (`288,631 s`, `exam05_runs_executed = 0`).
+  - Kalibracja i S0.3 przeszły (`B0 = 3,00%`, `B1 = 2,40%`, `mean_sec = 2,36 s / 2,19 s`, `constructive_memorizer_rejected = True`), lecz S0.2 nie wyłoniła kombinatora z powodu nadmiarowych gałęzi `mask_overlay`/`mask_intersect` w 3 z 6 rozwiązań odkrywczych (`6/6` rozwiązanych, `combinators_discovered = 0`).
+  - Naprawa: dodano płatną minimalizację przyczynową `minimize_skill_causally` w `inventor/oie/combinators.py` przed anty-unifikacją.
+- **Zatwierdzony bieg `S0-FIX` (`s0_verdict = PASS`, zamrożony)**:
+  - Komenda: `.\.venv\Scripts\python.exe -m judges.judge_05_oie --calibrate-s0 --freeze-s0 --workers 10` (`298,599 s`).
+  - `exam05_runs_executed = 0`; rozłączność `0` wspólnych ID (`POOL05_TRAIN_100`, `EXAM05_DISJOINT_100`, `frozen_220`).
+  - S0.2: **`PASS`** (`6/6` odkrytych, `top_combinator = F1(F0(frame_transpose(frame_mirror_col(X))))`, `mdl_gain = 4,9`, płytki `B0 = 0/12` vs kombinator **`12/12`** w `2 200` operacji).
+  - S0.3: **`PASS`** (`0/20` permuted test, `overfit_gap_pp = 0,00 pp`, `constructive_memorizer_train_exact = True`, `constructive_memorizer_rejected = True`, `mdl_rejected_exact = 1`, `constructive_memorizer_test_solved = False`).
+  - Kalibracja `POOL05_TRAIN_100` (`[501..505]`):
+    * `B0_QuotientForward_NoInvention`: `[2,0%, 2,0%, 3,0%, 4,0%, 4,0%]` $\to$ śr. **`3,00%`**, `sigma_B0 = 1,0000 pp`, `util = 99,9999%`, śr. czas `2,3792 s/zad.`
+    * `B1_FlatMacroBag_TopFreq`: `[2,0%, 2,0%, 3,0%, 2,0%, 3,0%]` $\to$ śr. **`2,40%`**, `sigma_B1 = 0,5477 pp`, `util = 99,9999%`, śr. czas `2,4179 s/zad.`
+  - Zamrożone progi: `DELTA_B0_PASS_PP = 6,0 pp`, `DELTA_B1_PASS_PP = 4,0 pp`.
+  - Zamrożony manifest `judges/FROZEN_MANIFEST.json`: `verified = True`, `15` plików `.py` (`14` wcześniejszych bez zmian + `judges/judge_05_oie.py`) + `7` plików w `frozen_artifacts` (`_arc_agi_1_frozen_220.bin`, `_arc_agi_1_oie05_frozen_200.bin`, `oie05_s0_calibration.json`, `tests/test_oie_guards.py`, `inventor/oie/{contract,substrate,baselines}.py`).
+- **Punkt STOP**: bezwzględny `STOP` przed `S1..Sn`; `0` uruchomień na `EXAM05_DISJOINT_100`.

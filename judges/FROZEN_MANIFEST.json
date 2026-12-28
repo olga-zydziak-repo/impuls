@@ -62,18 +62,45 @@
       "size_lf_bytes": 24386
     },
     "judges/judge_05_oie.py": {
-      "sha256_lf": "154f06b6144e52ceba1bd6653118b83424767fef38c731c2317726c8860d0137",
-      "size_lf_bytes": 27745
+      "sha256_lf": "3b819697817a6c4a841364bbc5320152e54234a7708be15cab1bd21cb3bd9e9a",
+      "size_lf_bytes": 42202
     }
   },
   "frozen_artifacts": {
+    "judges/_arc_agi_1_frozen_220.bin": {
+      "sha256": "e82301454eb408e0eb51df6b318638a69679789d54f9760509704b33ceaef2f3",
+      "size_bytes": 73077,
+      "hash_mode": "raw"
+    },
     "judges/_arc_agi_1_oie05_frozen_200.bin": {
       "sha256": "90fad4b44823f0478842b82a74e323b53ec9c72fef0eebbee82d4db117434fcb",
-      "size_bytes": 67238
+      "size_bytes": 67238,
+      "hash_mode": "raw"
     },
     "judges/oie05_s0_calibration.json": {
-      "sha256": "d9401875ef83e7da24861e6d51dd3351f65f4d270134de3d4137e96aae8224a5",
-      "size_lf_bytes": 5212
+      "sha256": "2434db83b1942d716f2d3917be4cbcb2dc0168975044d41f7f1b6ed228d4bc62",
+      "size_bytes": 5693,
+      "hash_mode": "lf"
+    },
+    "tests/test_oie_guards.py": {
+      "sha256": "dbc609055de268d72a17d79356c96e1e394b728be3bd942efbf71c08babeeaf0",
+      "size_bytes": 25474,
+      "hash_mode": "lf"
+    },
+    "inventor/oie/contract.py": {
+      "sha256": "8820bfeb1d46d65e95c3c7cb19262f4dbc8ff2ec0b7a3c069e84a5346fe2043e",
+      "size_bytes": 12250,
+      "hash_mode": "lf"
+    },
+    "inventor/oie/substrate.py": {
+      "sha256": "f3b6ddd52ec828d72a3f4523c1f0c66df547096454dc8640d6959997fcffed78",
+      "size_bytes": 24721,
+      "hash_mode": "lf"
+    },
+    "inventor/oie/baselines.py": {
+      "sha256": "657e1d7238884d18119ebdceecf103db3376e7db27a51b2452c66e4e48fcb07c",
+      "size_bytes": 24480,
+      "hash_mode": "lf"
     }
   }
 }

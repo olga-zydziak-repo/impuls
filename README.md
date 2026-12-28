@@ -71,7 +71,7 @@ Każdy etap pracy inżynierskiej kończy się stałą sekwencją trzech kroków 
 
 ## Status nóg projektu
 
-Liczba aktualnie otwartych nóg: **`0`** (szczegóły zakresów w `KSIEGA_TWIERDZEN.md` i `KATALOG_NOG.md`).
+Liczba aktualnie otwartych nóg: **`1`** (`NOGA_05_OIE_CORE`; szczegóły zakresów w `KSIEGA_TWIERDZEN.md` i `KATALOG_NOG.md`).
 
 | Noga | Status | Główne twierdzenie / wynik |
 |---|---|---|
@@ -80,6 +80,7 @@ Liczba aktualnie otwartych nóg: **`0`** (szczegóły zakresów w `KSIEGA_TWIERD
 | `NOGA_02_RSI` | `ZAMKNIĘTA — PASS` | `TW-12` (S0), `TW-13` (S1): `51,66%` vs `6,67%` `B0` / `3,33%` `B1` (`043c63c5`, audyt zatwierdzony). |
 | `NOGA_03_CSD` | `ZAMKNIĘTA — PASS` | `TW-14` (S0), `TW-15` (S1): `73,75%` vs `3,75%` `B0` / `36,25%` `B1` / `40,00%` `B2` (`7e10835b`, audyt zatwierdzony). |
 | `NOGA_04_ARC_CSD` | `ZAMKNIĘTA — ŚMIERĆ` | `TW-16` (S0: `PASS`), **`TW-17: ŚMIERĆ`** (`1,20%` vs `1,00%` `B0`/`B1` na `ARC-AGI-1 evaluation`, commit `9f1be30`, audyt zatwierdzony). Przyczyny z audytu: zatrucie 16-slotowej półki `Gen1`/`Gen2` ręcznymi `structural_seeds` i 5 przepisami pod `DEV_CALIB_20`, zużycie `12,8%` budżetu VM (`769,5 / 6 000`) oraz luka reprezentacyjna `training -> evaluation`. Znalezisko eksploracyjne: `TW-18` (`CausalMDLGuard`, `overfit_gap_pp = 0,00 pp` vs `4,00 pp`). |
+| `NOGA_05_OIE_CORE` | `OTWARTA — S0 PASS (STOP przed S1)` | **`TW-19: PASS`** (przyrząd S0 pod `PRE_05_OIE_CORE v1.0 + ANEKS_05_OIE-1`, `0` uruchomień na `EXAM05_DISJOINT_100`): S0.2 `0/12` vs `12/12`, S0.3 `0/20` + odrzucenie konstruktywnego memorizera tablicowego, kalibracja `POOL05_TRAIN_100` (`[501..505]`): `B0 = 3,00%` (`sigma_B0 = 1,0000 pp`), `B1 = 2,40%` (`sigma_B1 = 0,5477 pp`), zamrożone progi `DELTA_B0_PASS_PP = 6,0 pp` i `DELTA_B1_PASS_PP = 4,0 pp`, `15` plików `.py` + `7` `frozen_artifacts` w `judges/FROZEN_MANIFEST.json`. |
 
 ## Księgi projektu
 
@@ -110,6 +111,11 @@ Liczba aktualnie otwartych nóg: **`0`** (szczegóły zakresów w `KSIEGA_TWIERD
 - `docs/legs/RAPORT_S0_NOGA04.md` — raport kalibracji S0 i zamrożenia 220-zadaniowego Sędziego `judges/noga04_arc_judge.py` (`TW-16: PASS`).
 - `docs/legs/DZIENNIK_04_ARC.md` — dziennik przebiegów konfirmacyjnych nogi `NOGA_04_ARC_CSD` na ziarnach `[401..405]`.
 - `docs/legs/RAPORT_04_ARC.md` — raport wyników jednorazowego biegu konfirmacyjnego S1 nogi `NOGA_04_ARC_CSD` na `ARC-AGI-1` (zatwierdzony po audycie niezależnym — TW-17: ŚMIERĆ, commit `9f1be30`).
+- `docs/legs/ZWIAD_05_OIE.md` — zwiad strategiczny nogi `NOGA_05_OIE_CORE` (*Ontogenetic Invention Engine*).
+- `docs/legs/PRE_05_OIE_CORE.md` — ratyfikowany kontrakt badawczy nogi `NOGA_05_OIE_CORE` (`v1.0 — RATYFIKOWANY 2026-12-28`).
+- `docs/legs/ANEKS_05_OIE-1.md` — ratyfikowany aneks korygujący przyrząd S0 (`S0-FIX`) i domykający granicę strefy zamrożonej przed `S1..Sn`.
+- `docs/legs/RAPORT_S0_NOGA05.md` — raport kalibracji S0 i zamrożenia nieprzezroczystego Sędziego `judges/judge_05_oie.py` (`TW-19: PASS`, STOP przed `S1`).
+- `docs/legs/DZIENNIK_05_OIE.md` — dziennik przebiegów nogi `NOGA_05_OIE_CORE`.
 
 ## Twarde niezmienniki projektu
 
