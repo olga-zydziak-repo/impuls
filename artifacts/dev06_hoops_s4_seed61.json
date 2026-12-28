@@ -1,0 +1,866 @@
+{
+  "stage": "S3_HOOPS_LADDER",
+  "seed": 61,
+  "exam05_runs_executed": 0,
+  "b_oe_exact_match_pct": 6.6667,
+  "b_oe_control_families_observed": [
+    "carrier_map_node",
+    "fixpoint_node",
+    "grow_step_masked",
+    "peel_map_node"
+  ],
+  "full_hoops_exact_match_pct": 6.6667,
+  "h3_promoted_control_tactics_count": 0,
+  "h3_schema_errors": [],
+  "judge_godel_gate_checks": [],
+  "variants": {
+    "B_OE": {
+      "variant": "B_OE",
+      "seed": 61,
+      "phase1_wall_sec": 39.756,
+      "phase1_ops_used": 3650312,
+      "pool05_extract80_solved": 5,
+      "pool05_val20_solved": 3,
+      "pool05_total_solved": 8,
+      "promoted_tactics_count": 0,
+      "promoted_control_tactics_count": 0,
+      "combinators_count": 0,
+      "archive_size": 51,
+      "control_families_observed": [
+        "carrier_map_node",
+        "fixpoint_node",
+        "grow_step_masked",
+        "overlay_cover",
+        "peel_map_node"
+      ],
+      "dev06_train_solved": 2,
+      "dev06_exact_match": 2,
+      "dev06_exact_match_pct": 6.6667,
+      "dev06_overfit_gap_pp": 0.0,
+      "dev06_max_sec_per_task": 2.4862,
+      "dev06_mean_sec_per_task": 2.1908,
+      "dev06_mean_unsolved_util_pct": 78.4102,
+      "dev06_mdl_rejected": 0,
+      "dev06_tactic_solved": 0,
+      "dev06_comb_solved": 0,
+      "dev06_wall_sec": 66.745,
+      "solved_details": [
+        {
+          "slot_index": 1,
+          "train_ok": true,
+          "test_ok": true,
+          "ops_used": 36248,
+          "wall_sec": 0.9264,
+          "used_tactic_id": null,
+          "used_combinator": false,
+          "expr": "axis_compact[0,0](frame_mirror_col(axis_compact[1,0](X)))"
+        },
+        {
+          "slot_index": 18,
+          "train_ok": true,
+          "test_ok": true,
+          "ops_used": 27832,
+          "wall_sec": 0.052,
+          "used_tactic_id": null,
+          "used_combinator": false,
+          "expr": "mask_overlay[0](mask_intersect(FIXPOINT:fix[32](dilate_step[0,-1](X),X),FIXPOINT:fix[32](dilate_step[0,1](X),X)),CARRIER_MAP:cmap[](mask_intersect(FIXPOINT:fix[32](dilate_step[-1,0](X),X),FIXPOINT:fix[32](dilate_step[1,0](X),X)),X))"
+        }
+      ],
+      "round_logs": [
+        {
+          "round": 1,
+          "extract80_solved": 5,
+          "val20_solved": 3,
+          "pool05_solved": 8,
+          "trace_bank_size": 1583,
+          "promoted_tactics_this_round": [],
+          "total_promoted_tactics": 0,
+          "rollbacks_count": 0,
+          "rollbacks_sample": [],
+          "combinators_count": 0,
+          "archive_size": 51,
+          "round_wall_sec": 39.729
+        }
+      ]
+    },
+    "A1_Model_RSI": {
+      "variant": "A1_Model_RSI",
+      "seed": 61,
+      "phase1_wall_sec": 118.437,
+      "phase1_ops_used": 11405752,
+      "pool05_extract80_solved": 5,
+      "pool05_val20_solved": 3,
+      "pool05_total_solved": 8,
+      "promoted_tactics_count": 0,
+      "promoted_control_tactics_count": 0,
+      "combinators_count": 10,
+      "archive_size": 114,
+      "control_families_observed": [
+        "carrier_map_node",
+        "fixpoint_node",
+        "grow_step_masked",
+        "overlay_cover",
+        "peel_map_node"
+      ],
+      "dev06_train_solved": 2,
+      "dev06_exact_match": 2,
+      "dev06_exact_match_pct": 6.6667,
+      "dev06_overfit_gap_pp": 0.0,
+      "dev06_max_sec_per_task": 2.4996,
+      "dev06_mean_sec_per_task": 2.2318,
+      "dev06_mean_unsolved_util_pct": 78.1818,
+      "dev06_mdl_rejected": 0,
+      "dev06_tactic_solved": 0,
+      "dev06_comb_solved": 1,
+      "dev06_wall_sec": 67.854,
+      "solved_details": [
+        {
+          "slot_index": 1,
+          "train_ok": true,
+          "test_ok": true,
+          "ops_used": 57309,
+          "wall_sec": 1.7259,
+          "used_tactic_id": null,
+          "used_combinator": false,
+          "expr": "axis_compact[0,0](frame_mirror_col(axis_compact[1,0](X)))"
+        },
+        {
+          "slot_index": 18,
+          "train_ok": true,
+          "test_ok": true,
+          "ops_used": 34878,
+          "wall_sec": 0.1273,
+          "used_tactic_id": null,
+          "used_combinator": true,
+          "expr": "mask_overlay[0](COMBINATOR_APP:C_HO_05[](dilate_step[0,1](X)),CARRIER_MAP:cmap[](mask_intersect(FIXPOINT:fix[32](dilate_step[-1,0](X),X),FIXPOINT:fix[32](dilate_step[1,0](X),X)),X))"
+        }
+      ],
+      "round_logs": [
+        {
+          "round": 1,
+          "extract80_solved": 5,
+          "val20_solved": 3,
+          "pool05_solved": 8,
+          "trace_bank_size": 1582,
+          "promoted_tactics_this_round": [],
+          "total_promoted_tactics": 0,
+          "rollbacks_count": 0,
+          "rollbacks_sample": [],
+          "combinators_count": 10,
+          "archive_size": 60,
+          "round_wall_sec": 40.383
+        },
+        {
+          "round": 2,
+          "extract80_solved": 5,
+          "val20_solved": 3,
+          "pool05_solved": 8,
+          "trace_bank_size": 1986,
+          "promoted_tactics_this_round": [],
+          "total_promoted_tactics": 0,
+          "rollbacks_count": 0,
+          "rollbacks_sample": [],
+          "combinators_count": 10,
+          "archive_size": 107,
+          "round_wall_sec": 38.806
+        },
+        {
+          "round": 3,
+          "extract80_solved": 5,
+          "val20_solved": 3,
+          "pool05_solved": 8,
+          "trace_bank_size": 2138,
+          "promoted_tactics_this_round": [],
+          "total_promoted_tactics": 0,
+          "rollbacks_count": 0,
+          "rollbacks_sample": [],
+          "combinators_count": 10,
+          "archive_size": 114,
+          "round_wall_sec": 39.208
+        }
+      ]
+    },
+    "A2_Harness_RSI": {
+      "variant": "A2_Harness_RSI",
+      "seed": 61,
+      "phase1_wall_sec": 207.514,
+      "phase1_ops_used": 20745766,
+      "pool05_extract80_solved": 5,
+      "pool05_val20_solved": 3,
+      "pool05_total_solved": 8,
+      "promoted_tactics_count": 0,
+      "promoted_control_tactics_count": 0,
+      "combinators_count": 0,
+      "archive_size": 51,
+      "control_families_observed": [
+        "carrier_map_node",
+        "fixpoint_node",
+        "grow_step_masked",
+        "overlay_cover",
+        "peel_map_node"
+      ],
+      "dev06_train_solved": 2,
+      "dev06_exact_match": 2,
+      "dev06_exact_match_pct": 6.6667,
+      "dev06_overfit_gap_pp": 0.0,
+      "dev06_max_sec_per_task": 2.4928,
+      "dev06_mean_sec_per_task": 2.225,
+      "dev06_mean_unsolved_util_pct": 75.3084,
+      "dev06_mdl_rejected": 0,
+      "dev06_tactic_solved": 0,
+      "dev06_comb_solved": 0,
+      "dev06_wall_sec": 67.757,
+      "solved_details": [
+        {
+          "slot_index": 1,
+          "train_ok": true,
+          "test_ok": true,
+          "ops_used": 36248,
+          "wall_sec": 0.9242,
+          "used_tactic_id": null,
+          "used_combinator": false,
+          "expr": "axis_compact[0,0](frame_mirror_col(axis_compact[1,0](X)))"
+        },
+        {
+          "slot_index": 18,
+          "train_ok": true,
+          "test_ok": true,
+          "ops_used": 27832,
+          "wall_sec": 0.0624,
+          "used_tactic_id": null,
+          "used_combinator": false,
+          "expr": "mask_overlay[0](mask_intersect(FIXPOINT:fix[32](dilate_step[0,-1](X),X),FIXPOINT:fix[32](dilate_step[0,1](X),X)),CARRIER_MAP:cmap[](mask_intersect(FIXPOINT:fix[32](dilate_step[-1,0](X),X),FIXPOINT:fix[32](dilate_step[1,0](X),X)),X))"
+        }
+      ],
+      "round_logs": [
+        {
+          "round": 1,
+          "extract80_solved": 5,
+          "val20_solved": 3,
+          "pool05_solved": 8,
+          "trace_bank_size": 1577,
+          "promoted_tactics_this_round": [],
+          "total_promoted_tactics": 0,
+          "rollbacks_count": 10,
+          "rollbacks_sample": [
+            {
+              "tactic_id": "T_R1_carr_carrier__a41f6284",
+              "family": "carrier_map_node",
+              "witness_mode": "carrier_recolor",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -1.1473,
+              "tactic_mdl_bits": 14.5627,
+              "net_godel_mdl_bits": -15.71
+            },
+            {
+              "tactic_id": "T_R1_peel_componen_290aa8d4",
+              "family": "peel_map_node",
+              "witness_mode": "component_peel_compact",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -6.0619,
+              "tactic_mdl_bits": 14.5627,
+              "net_godel_mdl_bits": -20.6246
+            },
+            {
+              "tactic_id": "T_R1_grow_grow_fro_039b3092",
+              "family": "grow_step_masked",
+              "witness_mode": "grow_from_seed",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -4.3282,
+              "tactic_mdl_bits": 14.5627,
+              "net_godel_mdl_bits": -18.8909
+            },
+            {
+              "tactic_id": "T_R1_carr_carrier__bcc528c9",
+              "family": "carrier_map_node",
+              "witness_mode": "carrier_recolor",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -1.1473,
+              "tactic_mdl_bits": 14.5627,
+              "net_godel_mdl_bits": -15.71
+            },
+            {
+              "tactic_id": "T_R1_peel_componen_7ad5a5ba",
+              "family": "peel_map_node",
+              "witness_mode": "component_peel_compact",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -6.0619,
+              "tactic_mdl_bits": 14.5627,
+              "net_godel_mdl_bits": -20.6246
+            },
+            {
+              "tactic_id": "T_R1_carr_color_ca_bc86d768",
+              "family": "carrier_map_node",
+              "witness_mode": "color_carrier_span",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -7.9499,
+              "tactic_mdl_bits": 14.5627,
+              "net_godel_mdl_bits": -22.5126
+            },
+            {
+              "tactic_id": "T_R1_grow_grow_fro_25293657",
+              "family": "grow_step_masked",
+              "witness_mode": "grow_from_seed",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -4.3282,
+              "tactic_mdl_bits": 14.5627,
+              "net_godel_mdl_bits": -18.8909
+            },
+            {
+              "tactic_id": "T_R1_grow_grow_fro_01e70caf",
+              "family": "grow_step_masked",
+              "witness_mode": "grow_from_seed",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -4.4674,
+              "tactic_mdl_bits": 14.5627,
+              "net_godel_mdl_bits": -19.0301
+            }
+          ],
+          "combinators_count": 0,
+          "archive_size": 51,
+          "round_wall_sec": 68.877
+        },
+        {
+          "round": 2,
+          "extract80_solved": 5,
+          "val20_solved": 3,
+          "pool05_solved": 8,
+          "trace_bank_size": 1582,
+          "promoted_tactics_this_round": [],
+          "total_promoted_tactics": 0,
+          "rollbacks_count": 10,
+          "rollbacks_sample": [
+            {
+              "tactic_id": "T_R2_fixp_bbox_pro_3f90707b",
+              "family": "fixpoint_node",
+              "witness_mode": "bbox_projection",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -2.9018,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -19.0495
+            },
+            {
+              "tactic_id": "T_R2_fixp_color_ca_33783c54",
+              "family": "fixpoint_node",
+              "witness_mode": "color_carrier_ray",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -0.9864,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -17.1341
+            },
+            {
+              "tactic_id": "T_R2_fixp_ortho_ra_65bd8c2c",
+              "family": "fixpoint_node",
+              "witness_mode": "ortho_ray",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -0.493,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -16.6407
+            },
+            {
+              "tactic_id": "T_R2_carr_carrier__9f54cf2f",
+              "family": "carrier_map_node",
+              "witness_mode": "carrier_recolor",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -1.5149,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -17.6626
+            },
+            {
+              "tactic_id": "T_R2_carr_color_ca_372fd223",
+              "family": "carrier_map_node",
+              "witness_mode": "color_carrier_span",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -2.3645,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -18.5122
+            },
+            {
+              "tactic_id": "T_R2_grow_grow_fro_94fd48e0",
+              "family": "grow_step_masked",
+              "witness_mode": "grow_from_seed",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -1.9339,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -18.0816
+            },
+            {
+              "tactic_id": "T_R2_grow_grow_reg_9dd88283",
+              "family": "grow_step_masked",
+              "witness_mode": "grow_region_split",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -1.6504,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -17.7981
+            },
+            {
+              "tactic_id": "T_R2_peel_componen_a2bcc6d6",
+              "family": "peel_map_node",
+              "witness_mode": "component_peel",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -3.8372,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -19.9849
+            }
+          ],
+          "combinators_count": 0,
+          "archive_size": 51,
+          "round_wall_sec": 75.199
+        },
+        {
+          "round": 3,
+          "extract80_solved": 5,
+          "val20_solved": 3,
+          "pool05_solved": 8,
+          "trace_bank_size": 1582,
+          "promoted_tactics_this_round": [],
+          "total_promoted_tactics": 0,
+          "rollbacks_count": 10,
+          "rollbacks_sample": [
+            {
+              "tactic_id": "T_R3_fixp_bbox_pro_0685dde5",
+              "family": "fixpoint_node",
+              "witness_mode": "bbox_projection",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": 0.0,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -16.1477
+            },
+            {
+              "tactic_id": "T_R3_fixp_color_ca_aba7aab2",
+              "family": "fixpoint_node",
+              "witness_mode": "color_carrier_ray",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": 0.0,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -16.1477
+            },
+            {
+              "tactic_id": "T_R3_fixp_ortho_ra_ff4bd76a",
+              "family": "fixpoint_node",
+              "witness_mode": "ortho_ray",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": 0.0,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -16.1477
+            },
+            {
+              "tactic_id": "T_R3_carr_color_ca_4bbc8338",
+              "family": "carrier_map_node",
+              "witness_mode": "color_carrier_span",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": 0.0,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -16.1477
+            },
+            {
+              "tactic_id": "T_R3_grow_grow_reg_6efd7fab",
+              "family": "grow_step_masked",
+              "witness_mode": "grow_region_split",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 1,
+              "total_speedup_bits": 6.7316,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -9.4161
+            },
+            {
+              "tactic_id": "T_R3_peel_componen_a306f1b8",
+              "family": "peel_map_node",
+              "witness_mode": "component_peel",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": 0.0,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -16.1477
+            },
+            {
+              "tactic_id": "T_R3_carr_carrier__1ba55d08",
+              "family": "carrier_map_node",
+              "witness_mode": "carrier_recolor",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -0.1004,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -16.2481
+            },
+            {
+              "tactic_id": "T_R3_carr_color_ca_e5875912",
+              "family": "carrier_map_node",
+              "witness_mode": "color_carrier_span",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -0.8431,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -16.9908
+            }
+          ],
+          "combinators_count": 0,
+          "archive_size": 51,
+          "round_wall_sec": 63.402
+        }
+      ]
+    },
+    "Full_HOOPS": {
+      "variant": "Full_HOOPS",
+      "seed": 61,
+      "phase1_wall_sec": 206.255,
+      "phase1_ops_used": 22812168,
+      "pool05_extract80_solved": 5,
+      "pool05_val20_solved": 3,
+      "pool05_total_solved": 8,
+      "promoted_tactics_count": 0,
+      "promoted_control_tactics_count": 0,
+      "combinators_count": 10,
+      "archive_size": 113,
+      "control_families_observed": [
+        "carrier_map_node",
+        "fixpoint_node",
+        "grow_step_masked",
+        "overlay_cover",
+        "peel_map_node"
+      ],
+      "dev06_train_solved": 2,
+      "dev06_exact_match": 2,
+      "dev06_exact_match_pct": 6.6667,
+      "dev06_overfit_gap_pp": 0.0,
+      "dev06_max_sec_per_task": 2.476,
+      "dev06_mean_sec_per_task": 2.2712,
+      "dev06_mean_unsolved_util_pct": 75.0097,
+      "dev06_mdl_rejected": 0,
+      "dev06_tactic_solved": 0,
+      "dev06_comb_solved": 1,
+      "dev06_wall_sec": 69.044,
+      "solved_details": [
+        {
+          "slot_index": 1,
+          "train_ok": true,
+          "test_ok": true,
+          "ops_used": 57309,
+          "wall_sec": 1.6955,
+          "used_tactic_id": null,
+          "used_combinator": false,
+          "expr": "axis_compact[0,0](frame_mirror_col(axis_compact[1,0](X)))"
+        },
+        {
+          "slot_index": 18,
+          "train_ok": true,
+          "test_ok": true,
+          "ops_used": 34878,
+          "wall_sec": 0.0947,
+          "used_tactic_id": null,
+          "used_combinator": true,
+          "expr": "mask_overlay[0](COMBINATOR_APP:C_HO_05[](dilate_step[0,1](X)),CARRIER_MAP:cmap[](mask_intersect(FIXPOINT:fix[32](dilate_step[-1,0](X),X),FIXPOINT:fix[32](dilate_step[1,0](X),X)),X))"
+        }
+      ],
+      "round_logs": [
+        {
+          "round": 1,
+          "extract80_solved": 5,
+          "val20_solved": 3,
+          "pool05_solved": 8,
+          "trace_bank_size": 1582,
+          "promoted_tactics_this_round": [],
+          "total_promoted_tactics": 0,
+          "rollbacks_count": 10,
+          "rollbacks_sample": [
+            {
+              "tactic_id": "T_R1_carr_carrier__a41f6284",
+              "family": "carrier_map_node",
+              "witness_mode": "carrier_recolor",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -1.1473,
+              "tactic_mdl_bits": 14.5627,
+              "net_godel_mdl_bits": -15.71
+            },
+            {
+              "tactic_id": "T_R1_peel_componen_290aa8d4",
+              "family": "peel_map_node",
+              "witness_mode": "component_peel_compact",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -6.0619,
+              "tactic_mdl_bits": 14.5627,
+              "net_godel_mdl_bits": -20.6246
+            },
+            {
+              "tactic_id": "T_R1_grow_grow_fro_039b3092",
+              "family": "grow_step_masked",
+              "witness_mode": "grow_from_seed",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -4.3282,
+              "tactic_mdl_bits": 14.5627,
+              "net_godel_mdl_bits": -18.8909
+            },
+            {
+              "tactic_id": "T_R1_carr_carrier__bcc528c9",
+              "family": "carrier_map_node",
+              "witness_mode": "carrier_recolor",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -1.1473,
+              "tactic_mdl_bits": 14.5627,
+              "net_godel_mdl_bits": -15.71
+            },
+            {
+              "tactic_id": "T_R1_peel_componen_7ad5a5ba",
+              "family": "peel_map_node",
+              "witness_mode": "component_peel_compact",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -6.0619,
+              "tactic_mdl_bits": 14.5627,
+              "net_godel_mdl_bits": -20.6246
+            },
+            {
+              "tactic_id": "T_R1_carr_color_ca_bc86d768",
+              "family": "carrier_map_node",
+              "witness_mode": "color_carrier_span",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -7.9499,
+              "tactic_mdl_bits": 14.5627,
+              "net_godel_mdl_bits": -22.5126
+            },
+            {
+              "tactic_id": "T_R1_grow_grow_fro_25293657",
+              "family": "grow_step_masked",
+              "witness_mode": "grow_from_seed",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -4.3282,
+              "tactic_mdl_bits": 14.5627,
+              "net_godel_mdl_bits": -18.8909
+            },
+            {
+              "tactic_id": "T_R1_grow_grow_fro_01e70caf",
+              "family": "grow_step_masked",
+              "witness_mode": "grow_from_seed",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -4.4674,
+              "tactic_mdl_bits": 14.5627,
+              "net_godel_mdl_bits": -19.0301
+            }
+          ],
+          "combinators_count": 10,
+          "archive_size": 60,
+          "round_wall_sec": 69.53
+        },
+        {
+          "round": 2,
+          "extract80_solved": 5,
+          "val20_solved": 3,
+          "pool05_solved": 8,
+          "trace_bank_size": 1976,
+          "promoted_tactics_this_round": [],
+          "total_promoted_tactics": 0,
+          "rollbacks_count": 10,
+          "rollbacks_sample": [
+            {
+              "tactic_id": "T_R2_fixp_bbox_pro_3f90707b",
+              "family": "fixpoint_node",
+              "witness_mode": "bbox_projection",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 1,
+              "total_speedup_bits": 0.0642,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -16.0835
+            },
+            {
+              "tactic_id": "T_R2_fixp_color_ca_33783c54",
+              "family": "fixpoint_node",
+              "witness_mode": "color_carrier_ray",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -0.0999,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -16.2476
+            },
+            {
+              "tactic_id": "T_R2_fixp_ortho_ra_65bd8c2c",
+              "family": "fixpoint_node",
+              "witness_mode": "ortho_ray",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 1,
+              "total_speedup_bits": 0.0835,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -16.0642
+            },
+            {
+              "tactic_id": "T_R2_carr_carrier__9f54cf2f",
+              "family": "carrier_map_node",
+              "witness_mode": "carrier_recolor",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 1,
+              "total_speedup_bits": 0.3615,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -15.7862
+            },
+            {
+              "tactic_id": "T_R2_carr_color_ca_372fd223",
+              "family": "carrier_map_node",
+              "witness_mode": "color_carrier_span",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -0.0626,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -16.2103
+            },
+            {
+              "tactic_id": "T_R2_grow_grow_fro_94fd48e0",
+              "family": "grow_step_masked",
+              "witness_mode": "grow_from_seed",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 1,
+              "total_speedup_bits": 0.4652,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -15.6825
+            },
+            {
+              "tactic_id": "T_R2_grow_grow_reg_9dd88283",
+              "family": "grow_step_masked",
+              "witness_mode": "grow_region_split",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 1,
+              "total_speedup_bits": 0.2211,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -15.9266
+            },
+            {
+              "tactic_id": "T_R2_peel_componen_a2bcc6d6",
+              "family": "peel_map_node",
+              "witness_mode": "component_peel",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -0.0196,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -16.1673
+            }
+          ],
+          "combinators_count": 10,
+          "archive_size": 106,
+          "round_wall_sec": 73.471
+        },
+        {
+          "round": 3,
+          "extract80_solved": 5,
+          "val20_solved": 3,
+          "pool05_solved": 8,
+          "trace_bank_size": 2121,
+          "promoted_tactics_this_round": [],
+          "total_promoted_tactics": 0,
+          "rollbacks_count": 10,
+          "rollbacks_sample": [
+            {
+              "tactic_id": "T_R3_fixp_bbox_pro_0685dde5",
+              "family": "fixpoint_node",
+              "witness_mode": "bbox_projection",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": 0.0,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -16.1477
+            },
+            {
+              "tactic_id": "T_R3_fixp_color_ca_aba7aab2",
+              "family": "fixpoint_node",
+              "witness_mode": "color_carrier_ray",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": 0.0,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -16.1477
+            },
+            {
+              "tactic_id": "T_R3_fixp_ortho_ra_ff4bd76a",
+              "family": "fixpoint_node",
+              "witness_mode": "ortho_ray",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": 0.0,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -16.1477
+            },
+            {
+              "tactic_id": "T_R3_grow_grow_reg_6efd7fab",
+              "family": "grow_step_masked",
+              "witness_mode": "grow_region_split",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 1,
+              "total_speedup_bits": 4.6059,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -11.5418
+            },
+            {
+              "tactic_id": "T_R3_carr_color_ca_4bbc8338",
+              "family": "carrier_map_node",
+              "witness_mode": "color_carrier_span",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": 0.0,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -16.1477
+            },
+            {
+              "tactic_id": "T_R3_peel_componen_a306f1b8",
+              "family": "peel_map_node",
+              "witness_mode": "component_peel",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": 0.0,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -16.1477
+            },
+            {
+              "tactic_id": "T_R3_over_residual_2b8efae1",
+              "family": "overlay_cover",
+              "witness_mode": "residual_overlay",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": 0.0,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -16.1477
+            },
+            {
+              "tactic_id": "T_R3_carr_carrier__1ba55d08",
+              "family": "carrier_map_node",
+              "witness_mode": "carrier_recolor",
+              "reason": "rejected_insufficient_improved_tasks",
+              "improved_count": 0,
+              "total_speedup_bits": -0.1856,
+              "tactic_mdl_bits": 16.1477,
+              "net_godel_mdl_bits": -16.3333
+            }
+          ],
+          "combinators_count": 10,
+          "archive_size": 113,
+          "round_wall_sec": 63.223
+        }
+      ]
+    }
+  },
+  "h3_tactics": [],
+  "total_wall_sec": 843.382
+}

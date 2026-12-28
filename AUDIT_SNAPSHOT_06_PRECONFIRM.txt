@@ -1,0 +1,264 @@
+==============================================================================
+AUDIT_SNAPSHOT_06_PRECONFIRM — NOGA_06_HOOPS_RSI (OBOWIAZKOWY STOP PO S1..S5)
+==============================================================================
+Contract: docs/legs/PRE_06_HOOPS_RSI.md (v1.0, RATYFIKOWANY 2026-12-28)
+exam05_runs_executed: 0
+artifacts/s1_noga05_results.json exists: False
+artifacts/s1_noga06_results.json exists: False
+unittest suite: 108/108 OK (103 S0 tests + 5 new test_s1_noga06_hoops tests)
+
+--- 1. GIT STATUS & LAST 5 COMMITS ---
+## main...origin/main
+ M docs/legs/DZIENNIK_06_HOOPS.md
+?? artifacts/dev06_hoops_h3_tactics_seed61.json
+?? artifacts/dev06_hoops_h3_tactics_seed62.json
+?? artifacts/dev06_hoops_s3_h3_tactics_seed61.json
+?? artifacts/dev06_hoops_s3_h3_tactics_seed62.json
+?? artifacts/dev06_hoops_s3_seed61.json
+?? artifacts/dev06_hoops_s3_seed62.json
+?? artifacts/dev06_hoops_s4_h3_tactics_seed61.json
+?? artifacts/dev06_hoops_s4_h3_tactics_seed62.json
+?? artifacts/dev06_hoops_s4_seed61.json
+?? artifacts/dev06_hoops_s4_seed62.json
+?? artifacts/dev06_hoops_seed61.json
+?? artifacts/dev06_hoops_seed62.json
+?? inventor/oie/hoops.py
+?? inventor/oie/oe_kernel.py
+?? inventor/oie/tactic_ir.py
+?? scripts/run_hoops06_dev.py
+?? tests/test_s1_noga06_hoops.py
+
+a6a2f2a NOGA_06 S0: ratify PRE_06_HOOPS_RSI v1.0 and freeze S0 instruments
+4c4a18f docs(noga05): close NOGA_05_OIE_CORE as TW-20 NIEROZSTRZYGNIETE + finding (based on 72eee7c, exam05 untouched)
+72eee7c fix(noga05): S6-CLEAN under ANEKS_05_OIE-2 (purge manual recipes, wire C_HO, memoize rewrite, honest DAG-MDL)
+396a56e feat(noga05): complete S1..S6 OIE-Core development (45% DEV_CALIB_20, STOP before confirm)
+91d986d feat(noga05-s0): apply ANEKS_05_OIE-1 S0-FIX and freeze opaque judge manifest
+
+--- 2. INVENTOR/OIE FILES & SIZES ---
+  - inventor/oie/__init__.py (454 bytes)
+  - inventor/oie/archive.py (8845 bytes)
+  - inventor/oie/baselines.py (24480 bytes)
+  - inventor/oie/combinators.py (18685 bytes)
+  - inventor/oie/contract.py (12250 bytes)
+  - inventor/oie/hoops.py (28253 bytes)
+  - inventor/oie/ir.py (13494 bytes)
+  - inventor/oie/mdl_guard.py (6819 bytes)
+  - inventor/oie/oe_kernel.py (99871 bytes)
+  - inventor/oie/rewrite.py (17273 bytes)
+  - inventor/oie/search.py (31357 bytes)
+  - inventor/oie/solver.py (15911 bytes)
+  - inventor/oie/substrate.py (24721 bytes)
+  - inventor/oie/tactic_ir.py (22024 bytes)
+
+--- 3. AST GUARDS & FROZEN MANIFESTS ---
+test_oie_guards violations: 0 []
+test_hoops_06_guards violations: 0 []
+verify_full_hoops06_manifest: ok=True errors=[]
+verify_full_manifest (NOGA_05): ok=True errors=[]
+
+--- 4. S5 4-VARIANT LADDER ON POOL05_TRAIN_100 & DEV06_CALIB_30 (SEEDS 61, 62) ---
+Seed  Variant         POOL05   DEV06          Gap_pp  H_3  M_3  P1_s     MaxP2_s 
+---------------------------------------------------------------------------------
+61    B_OE             8/100    2/30 ( 6.67%)   0.00  0    0    40.11    2.4894  
+61    A1_Model_RSI     8/100    2/30 ( 6.67%)   0.00  0    10   120.30   2.4869  
+61    A2_Harness_RSI   8/100    2/30 ( 6.67%)   0.00  0    0    219.40   2.5003  
+61    Full_HOOPS       8/100    2/30 ( 6.67%)   0.00  0    10   220.93   2.5580  
+62    B_OE             9/100    2/30 ( 6.67%)   0.00  0    0    39.61    2.4553  
+62    A1_Model_RSI     8/100    2/30 ( 6.67%)   0.00  0    10   118.87   2.4599  
+62    A2_Harness_RSI   9/100    2/30 ( 6.67%)   0.00  0    0    218.69   2.5049  
+62    Full_HOOPS       8/100    2/30 ( 6.67%)   0.00  0    10   221.79   2.4912  
+
+--- 5. SECTION 5 FAIR-TRIAL GATE CHECK (check_confirm_preconditions, 0 EXAM05 READS) ---
+gate_ok: False
+  - Missing explicit flag --i-acknowledge-single-shot-exam05.
+  - Seed 61: Full_HOOPS 6.67% < 16.7% (§5).
+  - Seed 61: Full_HOOPS - B_OE = 0.00 pp < +6.7 pp (§5).
+  - Seed 61: H_3 promoted control tactics = 0 < 3 (§5).
+  - Seed 62: Full_HOOPS 6.67% < 16.7% (§5).
+  - Seed 62: Full_HOOPS - B_OE = 0.00 pp < +6.7 pp (§5).
+  - Seed 62: H_3 promoted control tactics = 0 < 3 (§5).
+  - Incomplete DEV06_CALIB_30 fair-trial gate: verified seeds=[], required=[61, 62].
+
+--- 6. LEARNED H_3 TACTICS JSON (SEED 61 & SEED 62) ---
+Seed 61 H_3:
+{
+  "seed": 61,
+  "variant": "Full_HOOPS",
+  "exam05_runs_executed": 0,
+  "tactics": []
+}
+Seed 62 H_3:
+{
+  "seed": 62,
+  "variant": "Full_HOOPS",
+  "exam05_runs_executed": 0,
+  "tactics": []
+}
+
+--- 7. GODEL-MDL ROLLBACK EVIDENCE (SEED 61 & SEED 62 Full_HOOPS ROUND 3) ---
+Seed 61 Round 3 rollbacks:
+[
+  {
+    "tactic_id": "T_R3_fixp_bbox_pro_0685dde5",
+    "family": "fixpoint_node",
+    "witness_mode": "bbox_projection",
+    "reason": "rejected_insufficient_improved_tasks",
+    "improved_count": 0,
+    "total_speedup_bits": 0.0,
+    "tactic_mdl_bits": 16.2732,
+    "net_godel_mdl_bits": -16.2732
+  },
+  {
+    "tactic_id": "T_R3_fixp_color_ca_aba7aab2",
+    "family": "fixpoint_node",
+    "witness_mode": "color_carrier_ray",
+    "reason": "rejected_insufficient_improved_tasks",
+    "improved_count": 0,
+    "total_speedup_bits": 0.0,
+    "tactic_mdl_bits": 16.2732,
+    "net_godel_mdl_bits": -16.2732
+  },
+  {
+    "tactic_id": "T_R3_fixp_ortho_ra_ff4bd76a",
+    "family": "fixpoint_node",
+    "witness_mode": "ortho_ray",
+    "reason": "rejected_insufficient_improved_tasks",
+    "improved_count": 0,
+    "total_speedup_bits": 0.0,
+    "tactic_mdl_bits": 16.2732,
+    "net_godel_mdl_bits": -16.2732
+  },
+  {
+    "tactic_id": "T_R3_grow_grow_reg_6efd7fab",
+    "family": "grow_step_masked",
+    "witness_mode": "grow_region_split",
+    "reason": "rejected_insufficient_improved_tasks",
+    "improved_count": 1,
+    "total_speedup_bits": 4.6059,
+    "tactic_mdl_bits": 16.2732,
+    "net_godel_mdl_bits": -11.6673
+  },
+  {
+    "tactic_id": "T_R3_carr_carrier__6bf6cd49",
+    "family": "carrier_map_node",
+    "witness_mode": "carrier_recolor",
+    "reason": "rejected_insufficient_improved_tasks",
+    "improved_count": 0,
+    "total_speedup_bits": 0.0,
+    "tactic_mdl_bits": 16.2732,
+    "net_godel_mdl_bits": -16.2732
+  },
+  {
+    "tactic_id": "T_R3_carr_color_ca_4bbc8338",
+    "family": "carrier_map_node",
+    "witness_mode": "color_carrier_span",
+    "reason": "rejected_insufficient_improved_tasks",
+    "improved_count": 0,
+    "total_speedup_bits": 0.0,
+    "tactic_mdl_bits": 16.2732,
+    "net_godel_mdl_bits": -16.2732
+  },
+  {
+    "tactic_id": "T_R3_carr_color_la_e8aceddb",
+    "family": "carrier_map_node",
+    "witness_mode": "color_layer_factor",
+    "reason": "rejected_insufficient_improved_tasks",
+    "improved_count": 0,
+    "total_speedup_bits": 0.0,
+    "tactic_mdl_bits": 16.2732,
+    "net_godel_mdl_bits": -16.2732
+  },
+  {
+    "tactic_id": "T_R3_peel_componen_a306f1b8",
+    "family": "peel_map_node",
+    "witness_mode": "component_peel",
+    "reason": "rejected_insufficient_improved_tasks",
+    "improved_count": 0,
+    "total_speedup_bits": 0.0,
+    "tactic_mdl_bits": 16.2732,
+    "net_godel_mdl_bits": -16.2732
+  }
+]
+Seed 62 Round 3 rollbacks:
+[
+  {
+    "tactic_id": "T_R3_fixp_bbox_pro_0685dde5",
+    "family": "fixpoint_node",
+    "witness_mode": "bbox_projection",
+    "reason": "rejected_insufficient_improved_tasks",
+    "improved_count": 0,
+    "total_speedup_bits": 0.0,
+    "tactic_mdl_bits": 16.2732,
+    "net_godel_mdl_bits": -16.2732
+  },
+  {
+    "tactic_id": "T_R3_fixp_color_ca_aba7aab2",
+    "family": "fixpoint_node",
+    "witness_mode": "color_carrier_ray",
+    "reason": "rejected_insufficient_improved_tasks",
+    "improved_count": 0,
+    "total_speedup_bits": 0.0,
+    "tactic_mdl_bits": 16.2732,
+    "net_godel_mdl_bits": -16.2732
+  },
+  {
+    "tactic_id": "T_R3_fixp_ortho_ra_ff4bd76a",
+    "family": "fixpoint_node",
+    "witness_mode": "ortho_ray",
+    "reason": "rejected_insufficient_improved_tasks",
+    "improved_count": 0,
+    "total_speedup_bits": 0.0,
+    "tactic_mdl_bits": 16.2732,
+    "net_godel_mdl_bits": -16.2732
+  },
+  {
+    "tactic_id": "T_R3_grow_grow_reg_6efd7fab",
+    "family": "grow_step_masked",
+    "witness_mode": "grow_region_split",
+    "reason": "rejected_insufficient_improved_tasks",
+    "improved_count": 1,
+    "total_speedup_bits": 4.4212,
+    "tactic_mdl_bits": 16.2732,
+    "net_godel_mdl_bits": -11.852
+  },
+  {
+    "tactic_id": "T_R3_carr_carrier__6bf6cd49",
+    "family": "carrier_map_node",
+    "witness_mode": "carrier_recolor",
+    "reason": "rejected_insufficient_improved_tasks",
+    "improved_count": 0,
+    "total_speedup_bits": 0.0,
+    "tactic_mdl_bits": 16.2732,
+    "net_godel_mdl_bits": -16.2732
+  },
+  {
+    "tactic_id": "T_R3_carr_color_ca_4bbc8338",
+    "family": "carrier_map_node",
+    "witness_mode": "color_carrier_span",
+    "reason": "rejected_insufficient_improved_tasks",
+    "improved_count": 0,
+    "total_speedup_bits": 0.0,
+    "tactic_mdl_bits": 16.2732,
+    "net_godel_mdl_bits": -16.2732
+  },
+  {
+    "tactic_id": "T_R3_carr_color_la_e8aceddb",
+    "family": "carrier_map_node",
+    "witness_mode": "color_layer_factor",
+    "reason": "rejected_insufficient_improved_tasks",
+    "improved_count": 0,
+    "total_speedup_bits": 0.0,
+    "tactic_mdl_bits": 16.2732,
+    "net_godel_mdl_bits": -16.2732
+  },
+  {
+    "tactic_id": "T_R3_peel_componen_a306f1b8",
+    "family": "peel_map_node",
+    "witness_mode": "component_peel",
+    "reason": "rejected_insufficient_improved_tasks",
+    "improved_count": 0,
+    "total_speedup_bits": 0.0,
+    "tactic_mdl_bits": 16.2732,
+    "net_godel_mdl_bits": -16.2732
+  }
+]
