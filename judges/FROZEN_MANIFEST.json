@@ -60,6 +60,20 @@
     "judges/s0_calibration_04.py": {
       "sha256_lf": "7bbbb69f51b575dd288ae17f7eefaceeae5862b2cf50b00d9564970f54c4b21b",
       "size_lf_bytes": 24386
+    },
+    "judges/judge_05_oie.py": {
+      "sha256_lf": "154f06b6144e52ceba1bd6653118b83424767fef38c731c2317726c8860d0137",
+      "size_lf_bytes": 27745
+    }
+  },
+  "frozen_artifacts": {
+    "judges/_arc_agi_1_oie05_frozen_200.bin": {
+      "sha256": "90fad4b44823f0478842b82a74e323b53ec9c72fef0eebbee82d4db117434fcb",
+      "size_bytes": 67238
+    },
+    "judges/oie05_s0_calibration.json": {
+      "sha256": "d9401875ef83e7da24861e6d51dd3351f65f4d270134de3d4137e96aae8224a5",
+      "size_lf_bytes": 5212
     }
   }
 }

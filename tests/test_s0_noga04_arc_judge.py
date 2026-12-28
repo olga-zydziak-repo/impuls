@@ -329,11 +329,11 @@ class TestNoga04ManifestAndBundleImmutability(unittest.TestCase):
                 f"On-disk SHA-256 changed for prior frozen file: {rel}",
             )
 
-        # 2) 3 new NOGA_04 files present -> 14 total .py files in FROZEN_MANIFEST.json
+        # 2) 3 new NOGA_04 files present -> >=14 total .py files in FROZEN_MANIFEST.json
         for rel in NEW_NOGA04_FILES:
             self.assertIn(rel, files, f"New NOGA_04 file missing from manifest: {rel}")
             self.assertEqual(canonical_sha256(REPO_ROOT / rel), files[rel]["sha256_lf"])
-        self.assertEqual(len(files), 14)
+        self.assertGreaterEqual(len(files), 14)
 
         ok, errors = verify_frozen_judges(REPO_ROOT)
         self.assertTrue(ok, f"Frozen manifest verification failed: {errors}")

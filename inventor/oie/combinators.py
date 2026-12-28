@@ -1,0 +1,257 @@
+"""Pure structural anti-unification for Higher-Order Combinators C(f, g) in SkillIR."""
+
+from __future__ import annotations
+
+from inventor.oie.ir import HigherOrderCombinator, SkillNode, X_NODE, slot_app
+from inventor.oie.mdl_guard import CausalMDLGuard
+
+
+def _extract_unary_fn_from_diff(sub: SkillNode, common_arg: SkillNode) -> SkillNode | None:
+    """If `sub` applies a single-input transformation to `common_arg`, return the unary fn template."""
+    if sub == common_arg:
+        return X_NODE
+    if sub.kind == "PRIM" and len(sub.args) == 1 and sub.args[0] == common_arg:
+        return SkillNode(kind="PRIM", op=sub.op, params=sub.params, args=(X_NODE,))
+    # Depth-2 unary wrapper around common_arg
+    if sub.kind == "PRIM" and len(sub.args) == 1:
+        inner = _extract_unary_fn_from_diff(sub.args[0], common_arg)
+        if inner is not None:
+            return SkillNode(kind="PRIM", op=sub.op, params=sub.params, args=(inner,))
+    if sub.kind == "FIXPOINT" and len(sub.args) == 2 and sub.args[1] == common_arg:
+        return SkillNode(kind="FIXPOINT", op=sub.op, params=sub.params, args=(sub.args[0], X_NODE))
+    return None
+
+
+def _unary_chain_suffixes(node: SkillNode) -> list[SkillNode]:
+    """Return all unary-chain suffixes from node down to its base argument (largest first)."""
+    suffixes: list[SkillNode] = [node]
+    cur = node
+    while cur.kind == "PRIM" and len(cur.args) == 1:
+        cur = cur.args[0]
+        suffixes.append(cur)
+    return suffixes
+
+
+def _find_common_leaf_arg(a: SkillNode, b: SkillNode) -> SkillNode | None:
+    """Find the largest (highest) common unary-chain suffix shared by two differing subtrees."""
+    suf_a = _unary_chain_suffixes(a)
+    set_b = set(_unary_chain_suffixes(b))
+    for cand in suf_a:
+        if cand in set_b:
+            return cand
+    return None
+
+
+def anti_unify_pair(
+    a: SkillNode,
+    b: SkillNode,
+    *,
+    max_slots: int = 2,
+) -> tuple[SkillNode, tuple[SkillNode, ...], tuple[SkillNode, ...]] | None:
+    """Plotkin-style higher-order anti-unification of two SkillNode trees.
+
+    Identical structural constructors are preserved; differing unary operator subtrees
+    over a shared argument are abstracted into functional slots SLOT(0), SLOT(1).
+    Returns (template, a_slot_fns, b_slot_fns) or None if no valid higher-order template exists.
+    """
+    slot_map: dict[tuple[str, str], int] = {}
+    a_fns: list[SkillNode] = []
+    b_fns: list[SkillNode] = []
+
+    def _lgg(n1: SkillNode, n2: SkillNode) -> SkillNode | None:
+        if n1 == n2:
+            return n1
+        if (
+            n1.kind == n2.kind
+            and n1.op == n2.op
+            and n1.params == n2.params
+            and len(n1.args) == len(n2.args)
+            and n1.args
+        ):
+            rec_args: list[SkillNode] = []
+            for c1, c2 in zip(n1.args, n2.args):
+                merged = _lgg(c1, c2)
+                if merged is None:
+                    return None
+                rec_args.append(merged)
+            return SkillNode(kind=n1.kind, op=n1.op, params=n1.params, args=tuple(rec_args))
+
+        # Differing nodes: try abstracting as a functional slot F_i(arg)
+        # Or if both are length-2 unary chains over a non-trivial common suffix S, abstract as F_0(F_1(S))
+        common_base = _find_common_leaf_arg(n1, n2)
+        if common_base is None:
+            return None
+        if (
+            n1.kind == "PRIM"
+            and n2.kind == "PRIM"
+            and len(n1.args) == 1
+            and len(n2.args) == 1
+            and n1.args[0].kind == "PRIM"
+            and n2.args[0].kind == "PRIM"
+            and len(n1.args[0].args) == 1
+            and len(n2.args[0].args) == 1
+            and n1.args[0].args[0] == common_base
+            and n2.args[0].args[0] == common_base
+            and common_base != X_NODE
+            and len(a_fns) + 2 <= max_slots
+        ):
+            outer1 = SkillNode(kind="PRIM", op=n1.op, params=n1.params, args=(X_NODE,))
+            outer2 = SkillNode(kind="PRIM", op=n2.op, params=n2.params, args=(X_NODE,))
+            inner1 = SkillNode(kind="PRIM", op=n1.args[0].op, params=n1.args[0].params, args=(X_NODE,))
+            inner2 = SkillNode(kind="PRIM", op=n2.args[0].op, params=n2.args[0].params, args=(X_NODE,))
+            idx_in = len(a_fns)
+            a_fns.append(inner1)
+            b_fns.append(inner2)
+            idx_out = len(a_fns)
+            a_fns.append(outer1)
+            b_fns.append(outer2)
+            return slot_app(idx_out, slot_app(idx_in, common_base))
+
+        fn1 = _extract_unary_fn_from_diff(n1, common_base)
+        fn2 = _extract_unary_fn_from_diff(n2, common_base)
+        if fn1 is None or fn2 is None:
+            return None
+        # Do not collapse an entire tree into a single trivial slot F0(X)
+        if fn1 == X_NODE and fn2 == X_NODE:
+            return common_base
+        pair_key = (fn1.canonical_key, fn2.canonical_key)
+        idx = slot_map.get(pair_key)
+        if idx is None:
+            if len(a_fns) >= max_slots:
+                return None
+            idx = len(a_fns)
+            slot_map[pair_key] = idx
+            a_fns.append(fn1)
+            b_fns.append(fn2)
+        return slot_app(idx, common_base)
+
+    tmpl = _lgg(a, b)
+    if tmpl is None or not a_fns:
+        return None
+    # Reject degenerate templates with fewer than 2 concrete skeleton ops
+    def _concrete_op_count(n: SkillNode) -> int:
+        if n.kind == "INPUT":
+            return 0
+        if n.kind == "SLOT":
+            return sum(_concrete_op_count(c) for c in n.args)
+        return 1 + sum(_concrete_op_count(c) for c in n.args)
+
+    if _concrete_op_count(tmpl) < 2:
+        return None
+    # Verify exact round-trip reconstruction
+    if tmpl.instantiate_slots(tuple(a_fns)) != a or tmpl.instantiate_slots(tuple(b_fns)) != b:
+        return None
+    return tmpl, tuple(a_fns), tuple(b_fns)
+
+
+def _match_template(template: SkillNode, target: SkillNode) -> tuple[SkillNode, ...] | None:
+    """Check if `target` is an instance of higher-order `template`; return slot bindings if so."""
+    bindings: dict[int, SkillNode] = {}
+
+    def _match(tmpl: SkillNode, tgt: SkillNode) -> bool:
+        if tmpl.kind == "SLOT":
+            idx = int(tmpl.params[0])
+            expected_arg = tmpl.args[0]
+            # Nested higher-order composition: SLOT(outer)(SLOT(inner)(base))
+            if expected_arg.kind == "SLOT":
+                if tgt.kind != "PRIM" or len(tgt.args) != 1:
+                    return False
+                outer_fn = SkillNode(kind="PRIM", op=tgt.op, params=tgt.params, args=(X_NODE,))
+                prev = bindings.get(idx)
+                if prev is not None and prev != outer_fn:
+                    return False
+                bindings[idx] = outer_fn
+                return _match(expected_arg, tgt.args[0])
+            fn = _extract_unary_fn_from_diff(tgt, expected_arg)
+            if fn is None:
+                return False
+            prev = bindings.get(idx)
+            if prev is not None:
+                return prev == fn
+            bindings[idx] = fn
+            return True
+        if (
+            tmpl.kind != tgt.kind
+            or tmpl.op != tgt.op
+            or tmpl.params != tgt.params
+            or len(tmpl.args) != len(tgt.args)
+        ):
+            return False
+        return all(_match(tc, gc) for tc, gc in zip(tmpl.args, tgt.args))
+
+    if not _match(template, target):
+        return None
+    arity = len(bindings)
+    if any(i not in bindings for i in range(arity)):
+        return None
+    return tuple(bindings[i] for i in range(arity))
+
+
+def discover_higher_order_combinators(
+    programs: list[SkillNode],
+    *,
+    guard: CausalMDLGuard | None = None,
+    max_combinators: int = 8,
+) -> list[HigherOrderCombinator]:
+    """Extract higher-order combinators C(f, g) across solved programs via anti-unification."""
+    mdl_guard = guard if guard is not None else CausalMDLGuard()
+    unique_progs = list({p.canonical_key: p for p in programs if p.node_count >= 3}.values())
+    candidate_templates: dict[str, tuple[SkillNode, int]] = {}
+
+    for i in range(len(unique_progs)):
+        for j in range(i + 1, len(unique_progs)):
+            res = anti_unify_pair(unique_progs[i], unique_progs[j], max_slots=2)
+            if res is None:
+                continue
+            tmpl, a_fns, _ = res
+            t_key = tmpl.canonical_key
+            if t_key not in candidate_templates:
+                candidate_templates[t_key] = (tmpl, len(a_fns))
+
+    discovered: list[HigherOrderCombinator] = []
+    for t_key, (tmpl, arity) in sorted(candidate_templates.items()):
+        support = 0
+        raw_bits = 0.0
+        compressed_bits = 0.0
+        for prog in unique_progs:
+            matched = _match_template(tmpl, prog)
+            if matched is not None:
+                support += 1
+                raw_bits += prog.mdl_bits
+                call_node = SkillNode(kind="COMBINATOR_APP", op="C", params=(), args=matched)
+                compressed_bits += call_node.mdl_bits
+        if support < 2:
+            continue
+        # Net MDL gain = saved bits across instances minus one-time template definition cost
+        mdl_gain = (raw_bits - compressed_bits) - (tmpl.mdl_bits * 0.5)
+        if not mdl_guard.check_library_admission(
+            tmpl,
+            support_count=support,
+            mdl_gain_bits=mdl_gain,
+            delta_phi_is_novel=False,
+        ):
+            continue
+        discovered.append(
+            HigherOrderCombinator(
+                name=f"C_HO_{len(discovered):02d}",
+                arity=arity,
+                template=tmpl,
+                support_count=support,
+                mdl_gain_bits=round(mdl_gain, 4),
+            )
+        )
+
+    discovered.sort(
+        key=lambda c: (-c.mdl_gain_bits, -c.template.node_count, -c.support_count, c.template.canonical_key)
+    )
+    # Re-index canonically
+    return [
+        HigherOrderCombinator(
+            name=f"C_HO_{idx:02d}",
+            arity=c.arity,
+            template=c.template,
+            support_count=c.support_count,
+            mdl_gain_bits=c.mdl_gain_bits,
+        )
+        for idx, c in enumerate(discovered[:max_combinators])
+    ]
