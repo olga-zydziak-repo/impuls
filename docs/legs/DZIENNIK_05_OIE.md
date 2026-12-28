@@ -280,3 +280,13 @@
   2. Ontogeneza Fazy I działa teraz prawdziwie i nie-zdegenerowanie (`12` kombinatorów `C_HO` o wsparciu `3..6` odrębnych zadań z `POOL05_TRAIN_100` i `mdl_gain = 12,9..55,0` bitów; na ziarnie `51` wyuczony kombinator wygrał na MDL i rozwiązał `1/1` zadania z `combinator_reuse_rate_on_solved = 1,0`).
   3. Zmemoizowany `RewriteEngine` z indeksowaniem `(kind, op, params)` zbił czas pojedynczego wątku na zadaniu nierozwiązanym (`200 000` op.) z `~4,3 s` do **`2,7299 s`** (`<= 3,0 s` wg §2.2), przy `0` kontrprzykładów na `64` niezależnych siatkach.
   4. **OBOWIĄZKOWY STOP**: `exam05_runs_executed = 0`, plik `artifacts/s1_noga05_results.json` nie istnieje. Czekamy na decyzję po audycie `AUDIT_SNAPSHOT_8.txt`.
+
+---
+
+## Wpis zamykający — Formalne zamknięcie `NOGA_05_OIE_CORE` na bazie commita `72eee7c` (`2026-12-28`)
+
+- **Decyzja zamykająca**: formalne zamknięcie nogi `NOGA_05_OIE_CORE` bez uruchamiania biegu konfirmacyjnego `--confirm`, na bazie czystego stanu `72eee7c` (`AUDIT_SNAPSHOT_8.txt`, `git_head_synced_with_origin_main: true`).
+- **Werdykt kontraktu (`PRE_05_OIE_CORE.md` §4.3 i §5.4 + `ANEKS_05_OIE-2.md`)**: **`NIEROZSTRZYGNIĘTE + znalezisko`** (`TW-20` w `KSIEGA_TWIERDZEN.md`; przyrząd S0 `TW-19: PASS` nienaruszony).
+- **Stan zbioru konfirmacyjnego**: `exam05_runs_executed = 0`; plik `artifacts/s1_noga05_results.json` nie powstał; ziarna `[501..505]` nie były używane dla pełnej metody.
+- **Raport końcowy i księgi**: zapisano `docs/legs/RAPORT_05_OIE.md` oraz zaktualizowano `KSIEGA_TWIERDZEN.md` (`TW-20`), `KATALOG_NOG.md` (`0` otwartych nóg) i `KSIEGA_PREDYKCJI.md` (rozliczenie `P(PASS) = 0,32`).
+- **Następny krok zalecany w raporcie**: przejście do zwiadu `ZWIAD_06` (bez otwierania kodu `NOGA_06` przed ratyfikacją nowego kierunku). **STOP.**
