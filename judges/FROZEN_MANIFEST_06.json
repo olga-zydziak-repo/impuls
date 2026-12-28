@@ -1,0 +1,33 @@
+{
+  "schema": "HOOPS06_FROZEN_MANIFEST_V1",
+  "contract": "docs/legs/PRE_06_HOOPS_RSI.md",
+  "contract_version": "v1.0",
+  "frozen_utc": "2026-12-28T14:12:34.407240Z",
+  "frozen_files": {
+    "judges/judge_06_hoops.py": {
+      "sha256": "1eeb00c7573b712e11dfa4824a3e5b88017b0e3d7571aee0e4d30a3a34eb46e9",
+      "size_bytes": 47860,
+      "hash_mode": "lf"
+    },
+    "judges/_arc_agi_1_hoops06_dev30.bin": {
+      "sha256": "927ead955f4b1623d228daf8343eb0784b77e04841bfad54daeb902c5c3d7de3",
+      "size_bytes": 9018,
+      "hash_mode": "raw"
+    },
+    "judges/hoops06_splits.json": {
+      "sha256": "a01b1200c2d6463d5df6ed95b554c93353bcb8ebb5f5b831fe1b194a7c9a71c0",
+      "size_bytes": 11081,
+      "hash_mode": "lf"
+    },
+    "tests/test_hoops_06_guards.py": {
+      "sha256": "9b034b3822cc37a69464f64ec725711a42b82fdb1b4e7455d07447618681bee2",
+      "size_bytes": 21318,
+      "hash_mode": "lf"
+    },
+    "artifacts/s0_noga06_calibration.json": {
+      "sha256": "664d4b8ef1a80858f8b4a2a6363432798d69bc119812a0dd29fe65536b93c9bd",
+      "size_bytes": 5564,
+      "hash_mode": "lf"
+    }
+  }
+}

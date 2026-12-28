@@ -64,6 +64,10 @@
     "judges/judge_05_oie.py": {
       "sha256_lf": "3b819697817a6c4a841364bbc5320152e54234a7708be15cab1bd21cb3bd9e9a",
       "size_lf_bytes": 42202
+    },
+    "judges/judge_06_hoops.py": {
+      "sha256_lf": "1eeb00c7573b712e11dfa4824a3e5b88017b0e3d7571aee0e4d30a3a34eb46e9",
+      "size_lf_bytes": 47860
     }
   },
   "frozen_artifacts": {
