@@ -1,7 +1,8 @@
-"""CausalMDLGuard: anti-memorization and compression gate for OIE-Core."""
+"""CausalMDLGuard: anti-memorization and principled bitwise DAG-MDL compression gate for OIE-Core."""
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 from inventor.oie.contract import GoalContract, GoalEvaluation
@@ -19,19 +20,62 @@ class MDLVerdict:
     compression_ratio: float
 
 
+def compute_dag_mdl_bits(expr: SkillNode, combinator_library_size: int = 0) -> float:
+    """Compute honest bitwise description length with DAG sharing.
+
+    - Each unique node pays its true SkillNode / COMB_CALL cost on first occurrence:
+        * INPUT / STATE / SLOT: 1.0 bit
+        * COMBINATOR_APP: log2(max(2, combinator_library_size + 1)) bits
+        * PRIM / FIXPOINT / CARRIER_MAP / PEEL_MAP / DISPATCH: 4.2 + 2.0 * len(params) bits
+    - Each subsequent reference to an already-encoded DAG node pays a pointer cost of
+      ceil(log2(dag_nc + 1)) bits (never below 1.0 bit).
+    """
+    unique_ids: set[int] = set()
+
+    def _collect(node: SkillNode) -> None:
+        fid = node._fast_id
+        if fid in unique_ids:
+            return
+        unique_ids.add(fid)
+        for a in node.args:
+            _collect(a)
+
+    _collect(expr)
+    dag_nc = len(unique_ids)
+    ptr_bits = float(max(1, math.ceil(math.log2(dag_nc + 1))))
+    comb_call_bits = math.log2(max(2, combinator_library_size + 1))
+
+    encoded: set[int] = set()
+
+    def _cost(node: SkillNode) -> float:
+        fid = node._fast_id
+        if fid in encoded:
+            return ptr_bits
+        encoded.add(fid)
+        if node.kind in ("INPUT", "STATE", "SLOT"):
+            base = 1.0
+        elif node.kind == "COMBINATOR_APP":
+            base = comb_call_bits
+        else:
+            base = 4.2 + 2.0 * len(node.params)
+        return base + sum(_cost(a) for a in node.args)
+
+    return _cost(expr)
+
+
 class CausalMDLGuard:
     """Rejects per-example memorizers and bloated programs lacking causal compression.
 
     Rules:
       1. Any piecewise conditional dispatch with branch support < 2 when example_count >= 2
          is rejected as a memorizer.
-      2. A task solution is accepted if either:
-         - it is compact (node_count <= compact_node_cap and mdl_bits <= max_mdl_ratio * entropy + margin),
-         - OR it achieves genuine description-length compression (mdl_bits < max_mdl_ratio * target_entropy_bits).
-      3. For tasks with tiny targets (e.g., 1x1 outputs where entropy is tiny), compact general
-         programs (node_count <= 10) without per-example branching are still permitted ONLY if
-         their color/shape rule is uniform across >= 2 examples.
-      4. A library / archive candidate requires either positive CausalMDL gain (mdl_gain_bits > 0
+      2. Program description length is computed honestly via `compute_dag_mdl_bits`
+         (full node cost for unique nodes + ceil(log2(dag_nc + 1)) pointer cost for DAG reuse).
+      3. A task solution is accepted if either:
+         - it is compact (dag_nc <= compact_node_cap and mdl_bits < entropy or ratio <= 1.25),
+         - OR it achieves genuine description-length compression (mdl_bits <= max_mdl_ratio * entropy).
+      4. For tasks with tiny targets (entropy < 16 bits), deep trees (dag_nc > 10) are rejected.
+      5. A library / archive candidate requires either positive CausalMDL gain (mdl_gain_bits > 0
          and support_count >= min_support) OR opening a genuinely novel DeltaPhi niche with
          bounded node complexity.
     """
@@ -40,7 +84,7 @@ class CausalMDLGuard:
         self,
         *,
         max_mdl_ratio: float = 0.85,
-        compact_node_cap: int = 24,
+        compact_node_cap: int = 12,
         min_library_support: int = 2,
         max_library_nodes: int = 24,
     ) -> None:
@@ -51,7 +95,6 @@ class CausalMDLGuard:
 
     @staticmethod
     def _dag_node_count(expr: SkillNode) -> int:
-        """Count distinct structural subtrees (DAG size) so shared algebraic carriers are not penalized."""
         seen: set[int] = set()
 
         def _walk(node: SkillNode) -> None:
@@ -66,7 +109,7 @@ class CausalMDLGuard:
 
     @staticmethod
     def _has_piecewise_memorizer_structure(expr: SkillNode) -> bool:
-        """Detect brittle per-example dispatch chains or excessive literal recolor chains."""
+        """Detect brittle per-example dispatch chains or excessive DAG bloat."""
         if expr.kind == "DISPATCH":
             return True
         if CausalMDLGuard._dag_node_count(expr) > 48:
@@ -96,10 +139,11 @@ class CausalMDLGuard:
         expr: SkillNode,
         contract: GoalContract,
         evaluation: GoalEvaluation,
+        *,
+        combinator_library_size: int = 0,
     ) -> MDLVerdict:
         dag_nc = self._dag_node_count(expr)
-        # DAG-based MDL bits prevents over-penalizing shared algebraic subexpressions (like Z0/BG)
-        mdl = min(expr.mdl_bits, dag_nc * 3.2)
+        mdl = compute_dag_mdl_bits(expr, combinator_library_size=combinator_library_size)
         entropy = max(1.0, contract.target_entropy_bits())
         ratio = mdl / entropy
 
@@ -111,20 +155,16 @@ class CausalMDLGuard:
 
         n_ex = contract.example_count()
         overlay_cnt = self._count_overlay_intersect_nodes(expr)
-        # Reject deep conditional overlay/intersect cascades exceeding raw target entropy bits
         if n_ex >= 2 and overlay_cnt >= 2 and mdl >= entropy:
             return MDLVerdict(False, "overlay_memorizer_exceeds_entropy", mdl, entropy, ratio)
 
-        # Reject trivial identity memorization if entropy is tiny and program is overly bloated
         if n_ex >= 2 and dag_nc > self.compact_node_cap and ratio > self.max_mdl_ratio:
             return MDLVerdict(False, "mdl_ratio_exceeded", mdl, entropy, ratio)
 
-        # On very small outputs (entropy < 16 bits), disallow deep chains that overfit 1-2 cells
         if entropy < 16.0 and dag_nc > 10:
             return MDLVerdict(False, "small_target_overfit_rejected", mdl, entropy, ratio)
 
-        # Reject non-compressing bloated trees (while allowing compact structural shrink programs with <=2 overlays)
-        if ratio > 1.25 and (dag_nc > self.compact_node_cap or overlay_cnt >= 3):
+        if ratio > 1.25 and dag_nc > self.compact_node_cap:
             return MDLVerdict(False, "no_compression_gain", mdl, entropy, ratio)
 
         return MDLVerdict(True, "accepted", mdl, entropy, ratio)

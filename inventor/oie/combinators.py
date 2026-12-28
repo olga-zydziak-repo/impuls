@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from typing import Callable
+from typing import Callable, Sequence
 
 from inventor.oie.contract import BudgetCounter, BudgetExceeded, GoalContract
 from inventor.oie.ir import HigherOrderCombinator, SkillNode, X_NODE, execute_skill, slot_app
-from inventor.oie.mdl_guard import CausalMDLGuard
+from inventor.oie.mdl_guard import CausalMDLGuard, compute_dag_mdl_bits
 
 
 def minimize_skill_causally(
@@ -129,7 +129,7 @@ def _has_unbound_state(node: SkillNode, in_fixpoint_body: bool = False) -> bool:
 
 
 def _concrete_op_count(n: SkillNode) -> int:
-    if n.kind == "INPUT":
+    if n.kind in ("INPUT", "STATE"):
         return 0
     if n.kind == "SLOT":
         return sum(_concrete_op_count(c) for c in n.args)
@@ -137,7 +137,11 @@ def _concrete_op_count(n: SkillNode) -> int:
 
 
 def _has_rich_combinator_skeleton(tmpl: SkillNode) -> bool:
-    """Allow templates with >= 2 concrete skeleton ops OR a structural closure/binary skeleton."""
+    """Reject degenerate wrappers (C(x)=x, C(f)=f(x)); require real concrete skeleton ops."""
+    if tmpl.kind in ("INPUT", "STATE"):
+        return False
+    if tmpl.kind == "SLOT" and _concrete_op_count(tmpl) == 0:
+        return False
     if _concrete_op_count(tmpl) >= 2:
         return True
     if tmpl.kind in ("FIXPOINT", "CARRIER_MAP", "PEEL_MAP"):
@@ -151,7 +155,6 @@ def _has_rich_combinator_skeleton(tmpl: SkillNode) -> bool:
         "axis_tile_to_ref",
         "grow_step_masked",
     ):
-        # Require at least one concrete non-slot/non-trivial branch or nested op
         return any(a.kind == "PRIM" or a.kind == "INPUT" for a in tmpl.args)
     return False
 
@@ -297,21 +300,28 @@ def _match_template(template: SkillNode, target: SkillNode) -> tuple[SkillNode, 
     return tuple(bindings[i] for i in range(arity))
 
 
-def _collect_subtrees(programs: list[SkillNode]) -> list[SkillNode]:
-    """Collect programs and their non-trivial structural subtrees (node_count >= 3) for anti-unification."""
-    bag: dict[str, SkillNode] = {}
+def _collect_subtrees_with_origins(
+    programs: list[SkillNode],
+    origins: list[int],
+) -> list[tuple[SkillNode, frozenset[int]]]:
+    """Collect programs and non-trivial subtrees (node_count 3..24) tracking distinct origin task indices."""
+    bag: dict[str, tuple[SkillNode, set[int]]] = {}
 
-    def _walk(node: SkillNode) -> None:
+    def _walk(node: SkillNode, origin_id: int) -> None:
         if node.uses_slot() or node.kind in ("INPUT", "STATE"):
             return
         if 3 <= node.node_count <= 24 and not _has_unbound_state(node):
-            bag[node.canonical_key] = node
+            key = node.canonical_key
+            if key not in bag:
+                bag[key] = (node, {origin_id})
+            else:
+                bag[key][1].add(origin_id)
         for c in node.args:
-            _walk(c)
+            _walk(c, origin_id)
 
-    for p in programs:
-        _walk(p)
-    return list(bag.values())
+    for prog, orig in zip(programs, origins):
+        _walk(prog, orig)
+    return [(n, frozenset(ids)) for n, ids in bag.values()]
 
 
 def _skeleton_signature(node: SkillNode) -> str:
@@ -333,27 +343,58 @@ def discover_higher_order_combinators(
     include_subtrees: bool = False,
     enforce_guard: bool = True,
     priority_programs: list[SkillNode] | None = None,
+    task_origins: Sequence[int] | None = None,
 ) -> list[HigherOrderCombinator]:
-    """Extract diverse higher-order combinators C(f) and C(f, g) via anti-unification."""
+    """Extract diverse, non-degenerate higher-order combinators C(f) and C(f, g) via anti-unification.
+
+    Every admitted combinator MUST:
+      - be supported by >= 2 DISTINCT origin tasks (when `task_origins` is provided; otherwise each
+        input program is treated as a distinct task index),
+      - yield strictly positive bitwise MDL compression gain (mdl_gain_bits > 0.0),
+      - contain real concrete skeleton operations (never degenerate C(x)=x or C(f)=f(x)).
+    """
     mdl_guard = guard if guard is not None else CausalMDLGuard()
     prio_keys = {p.canonical_key for p in (priority_programs or ())}
+    origins = list(task_origins) if task_origins is not None else list(range(len(programs)))
+    if len(origins) != len(programs):
+        raise ValueError("task_origins length must match programs length")
+
     if include_subtrees:
-        unique_progs = _collect_subtrees(programs)
+        items = _collect_subtrees_with_origins(programs, origins)
     else:
-        unique_progs = list({p.canonical_key: p for p in programs if p.node_count >= 3}.values())
-    # Prioritize full solved programs before partial subtrees
-    unique_progs.sort(
-        key=lambda p: (0 if p.canonical_key in prio_keys else 1, p.node_count, p.canonical_key)
+        grouped: dict[str, tuple[SkillNode, set[int]]] = {}
+        for p, orig in zip(programs, origins):
+            if p.node_count >= 3 and not _has_unbound_state(p):
+                k = p.canonical_key
+                if k not in grouped:
+                    grouped[k] = (p, {orig})
+                else:
+                    grouped[k][1].add(orig)
+        items = [(n, frozenset(ids)) for n, ids in grouped.values()]
+
+    items.sort(
+        key=lambda item: (
+            0 if item[0].canonical_key in prio_keys else 1,
+            0 if 4 <= item[0].node_count <= 10 else 1,
+            -len(item[1]),
+            item[0].node_count,
+            item[0].canonical_key,
+        )
     )
-    if len(unique_progs) > 80:
-        unique_progs = unique_progs[:80]
+    if len(items) > 140:
+        items = items[:140]
 
     candidate_templates: dict[str, tuple[SkillNode, int]] = {}
-    for i in range(len(unique_progs)):
-        for j in range(i + 1, len(unique_progs)):
+    for i in range(len(items)):
+        pi, orig_i = items[i]
+        for j in range(i + 1, len(items)):
+            pj, orig_j = items[j]
+            # Require pairs coming from at least 2 distinct source tasks
+            if len(orig_i | orig_j) < 2:
+                continue
             res = anti_unify_pair(
-                unique_progs[i],
-                unique_progs[j],
+                pi,
+                pj,
                 max_slots=2,
                 allow_rich_binary_skeleton=include_subtrees,
             )
@@ -365,38 +406,49 @@ def discover_higher_order_combinators(
                 candidate_templates[t_key] = (tmpl, len(a_fns))
 
     discovered: list[HigherOrderCombinator] = []
-    for t_key, (tmpl, arity) in sorted(candidate_templates.items()):
-        support = 0
-        prio_support = 0
-        raw_bits = 0.0
-        compressed_bits = 0.0
-        for prog in unique_progs:
+    for _, (tmpl, arity) in sorted(candidate_templates.items()):
+        supporting_tasks: set[int] = set()
+        # Keep the highest compression saving per distinct task so one task cannot inflate gain
+        best_task_saving: dict[int, float] = {}
+        prio_hits = 0
+        for prog, orig_set in items:
             matched = _match_template(tmpl, prog)
-            if matched is not None:
-                support += 1
-                if prog.canonical_key in prio_keys:
-                    prio_support += 1
-                raw_bits += prog.mdl_bits
-                call_node = SkillNode(kind="COMBINATOR_APP", op="C", params=(), args=matched)
-                compressed_bits += call_node.mdl_bits
-        if support < 2:
+            if matched is None:
+                continue
+            raw_bits = compute_dag_mdl_bits(prog, combinator_library_size=0)
+            call_node = SkillNode(kind="COMBINATOR_APP", op="C", params=(), args=matched)
+            comp_bits = compute_dag_mdl_bits(call_node, combinator_library_size=max_combinators)
+            saving = raw_bits - comp_bits
+            if saving <= 0.0:
+                continue
+            if prog.canonical_key in prio_keys:
+                prio_hits += 1
+            for tid in orig_set:
+                supporting_tasks.add(tid)
+                prev_s = best_task_saving.get(tid, 0.0)
+                if saving > prev_s:
+                    best_task_saving[tid] = saving
+
+        distinct_support = len(supporting_tasks)
+        if distinct_support < 2:
             continue
-        mdl_gain = (raw_bits - compressed_bits) - (tmpl.mdl_bits * 0.5)
+        tmpl_bits = compute_dag_mdl_bits(tmpl, combinator_library_size=0)
+        mdl_gain = sum(best_task_saving.values()) - (tmpl_bits * 0.5)
+        if mdl_gain <= 0.0:
+            continue
         if enforce_guard and not mdl_guard.check_library_admission(
             tmpl,
-            support_count=support,
+            support_count=distinct_support,
             mdl_gain_bits=mdl_gain,
             delta_phi_is_novel=False,
         ):
-            continue
-        if mdl_gain <= 0.0:
             continue
         discovered.append(
             HigherOrderCombinator(
                 name=f"C_HO_{len(discovered):02d}",
                 arity=arity,
                 template=tmpl,
-                support_count=support + prio_support,
+                support_count=distinct_support,
                 mdl_gain_bits=round(mdl_gain, 4),
             )
         )
@@ -404,7 +456,6 @@ def discover_higher_order_combinators(
     discovered.sort(
         key=lambda c: (-c.support_count, -c.mdl_gain_bits, -c.template.node_count, c.template.canonical_key)
     )
-    # Diversity filter: allow at most 2 combinators per coarse structural skeleton
     selected: list[HigherOrderCombinator] = []
     skel_counts: dict[str, int] = {}
     for comb in discovered:

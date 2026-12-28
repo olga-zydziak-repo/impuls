@@ -227,3 +227,56 @@
   - Zrealizowano dokładnie `6` udokumentowanych iteracji (`S1..S6`, limit kontraktu `<= 6`) wyłącznie na `POOL05_TRAIN_100` i `DEV_CALIB_20` (ziarna dev `51, 52`; zero użycia `[501..505]`).
   - Wszystkie warunki uczciwej próby z `PRE_05_OIE_CORE.md` spełnione na obu ziarnach dev: `exact_match@1 = 45,0% >= 35,0%`, `overfit_gap_pp = 0,00 pp <= 1,50 pp`, `util >= 99,99% >= 75,0%`, `higher_order_combinators_count = 12 >= 5`, `algebraic_rewrite_rules_count = 54 >= 10` (`0` kontrprzykładów na `64` niezależnych siatkach testowych), `archive_size = 94–95 >= 25`, `0` naruszeń strażników AST, strefa zamrożona `15 + 7` plików w `judges/FROZEN_MANIFEST.json` w `100%` nienaruszona.
   - **OBOWIĄZKOWY STOP**: `exam05_runs_executed = 0`, plik `artifacts/s1_noga05_results.json` NIE istnieje. Kod `inventor/oie/` zostaje zamrożony przed ewentualną decyzją o jednorazowym uruchomieniu `--confirm --i-acknowledge-single-shot-exam05`.
+
+---
+
+## Nota audytowa po migawce `396a56e` (`AUDIT_SNAPSHOT_7.txt`, `2026-12-28`)
+
+- **Werdykt niezależnego audytu**: **ODRZUCENIE gotowości `396a56e` do `--confirm`**. Strefa zamrożona (`15` plików `judges/` + `7` `frozen_artifacts`) oraz izolacja `EXAM05_DISJOINT_100` (`exam05_runs_executed = 0`) zostały potwierdzone jako czyste, lecz audyt wykazał 5 usterek merytoryczno-inżynierskich: (1) ręczne wielowęzłowe przepisy pod `DEV_CALIB_20` w `search.py` (`Wave 0B`/`Wave 1`), (2) zerowy wkład ontogenezy Fazy I (`combinator_reuse_rate_on_solved = 0,0`, brak `C_HO` w pętli `Wave 4`), (3) ręczne obniżenie kosztu węzła DAG do `3,2` bita w `mdl_guard.py`, (4) brak memoizacji `RewriteEngine` (`~4,3 s/zad.` > `3,0 s/zad.`) oraz ignorowanie parametru `workers`, (5) eksport audytu przed `git push` (`git_head_synced_with_origin_main: false`).
+- **Decyzja**: właścicielka projektu ratyfikowała `docs/legs/ANEKS_05_OIE-2.md` na jedną iterację sanacyjną **`S6-CLEAN`** z ponownym obowiązkowym punktem `STOP` po eksporcie `AUDIT_SNAPSHOT_8.txt`.
+
+---
+
+## Iteracja sanacyjna `S6-CLEAN` — Usunięcie ręcznych przepisów, realne wpięcie `C_HO` do `Wave 4`, spójny DAG-MDL, memoizacja `RewriteEngine` i deterministyczne `workers` (`ANEKS_05_OIE-2.md`, `2026-12-28`)
+
+### Hipoteza i plan przed uruchomieniem (zapisane przed pomiarem `--eval-dev`)
+- **Mechanizm**:
+  1. Całkowite usunięcie z `inventor/oie/search.py` wszystkich ręcznych szablonów `Wave 0B` i `Wave 1` (w tym `_build_axis_concat_expr`, `_build_enclosed_holes_expr`, podziału po separatorze z `NOR`, kompresji `CARRIER_MAP(PEEL_MAP)`, rozkładu `int4/edge3/corner2`, parzystości `even_cols/odd_cols`, pasów `col0/col_last/col_mid`, koszyków `eq1..ge4` i 4-przekątnego promienia narożnego) — bez przenoszenia ich do żadnego innego modułu.
+  2. Pełne wpięcie wyuczonych w Fazie I kombinatorów wyższego rzędu `C_HO` (`arity == 1` i `arity == 2`, z wymogiem wsparcia na `>= 2` różnych zadaniach `POOL05_TRAIN_100` i dodatniej kompresji MDL) do głównej pętli rozbudowy `Wave 4` oraz kolizji semantycznych `seen_sigs` wg uczciwego kosztu bitowego (`log2(|C_HO| + 1) + koszt argumentów`).
+  3. Przywrócenie rygorystycznego rachunku DAG-MDL w `inventor/oie/mdl_guard.py` (pełny koszt każdego unikalnego węzła + `ceil(log2(dag_nc + 1))` za powtórną referencję, przywrócone `compact_node_cap = 12`).
+  4. Memoizacja `RewriteEngine` po `_fast_id` zbijająca średni czas zadania nierozwiązanego (`200 000` op.) poniżej bezpiecznika `<= 3,0 s/zad.` oraz deterministyczna obsługa `workers` w `solve_oie_suite` (z zachowaniem zamrożonego Guard 1 `ALLOWED_STDLIB_ROOTS` w `tests/test_oie_guards.py`).
+- **Kryterium diagnostyczne `S6-CLEAN`**:
+  - Uczciwa regresja na `DEV_CALIB_20` (spadek z `45%` do realnego poziomu ogólnego silnika bez przepisów) jest oczekiwana i akceptowana;
+  - `0` naruszeń wszystkich 5 zamrożonych strażników AST oraz nowego strażnika strukturalnego głębokości drzewa w `search.py` (`depth < 3`);
+  - Średni czas nierozwiązanego zadania Fazy II `<= 3,0 s/zad.`;
+  - Bitowa identyczność `workers=1` vs `workers=4`;
+  - Wszystkie `15` plików `judges/` i `7` `frozen_artifacts` nienaruszone, `exam05_runs_executed = 0`.
+
+### Wyniki surowego pomiaru `S6-CLEAN` (`--eval-dev`, `exam05_runs_executed = 0`)
+
+- **Usunięte szablony z `inventor/oie/search.py`** (redukcja z `1 584` do `716` linii; `0` statycznych drzew konstruktorów głębokości `>= 3`):
+  - `L117–L211` (przed) $\to$ usunięte całkowicie: `_build_d4_transforms`, `_build_4dir_grow_step`, `_build_shift_k`, `_build_diag_step`, `_build_4diag_step`, `_build_enclosed_holes_expr`, `_build_axis_half_masks_expr`, `_build_axis_concat_expr`.
+  - `L619–L761` (przed) $\to$ usunięte całkowicie (`Wave 0B`): 2-krokowa naprawa zasłoniętych symetrii, 1-/2-osiowa naprawa okresowości (`L655–L693`), `_build_enclosed_holes_expr` oraz iloczyn kartezjański `holes_layers × ext_layers` warunkowany `0 in vanished_in` (`L702–L761`).
+  - `L763–L1400` (przed) $\to$ usunięte całkowicie (`Wave 1`): redukcja `1×1` (`L772–L795`), podział po separatorze z bramką `NOR` (`L797–L873`), kompresja bloków `CARRIER_MAP(PEEL_MAP(...))` i przycinanie wnętrza ramki (`L875–L943`), sztywne złożenia osiowe (`L945–L970`), sklejanie 2× osiowe i `2×2` quad (`L972–L995`), fraktalne samokafelkowanie (`L997–L1033`), mosty i bbox `PEEL_MAP` (`L1034–L1100`), rozkład stopnia 4-sąsiedztwa `int4/edge3/corner2` (`L1102–L1159`), domknięcia przekątne (`L1161–L1190`), maski parzystości `even_cols/odd_cols` z odbiciem `D_4` (`L1192–L1243`), projekcje pasów `col0/col_last/col_mid` (`L1245–L1270`), koszyki kardynalności `eq1/eq2/eq3/ge4` (`L1272–L1306`), mapowanie rozłącznych palet binarnych (`L1308–L1338`), 4-przekątny promień narożny `mask_intersect(iso_e, prev_e)` (`L1340–L1400`).
+- **Uwaga architektoniczna dot. `workers` (zamrożony Guard 1)**: zamrożony artefakt `tests/test_oie_guards.py` (`L67–L86`) definiuje `ALLOWED_STDLIB_ROOTS` bez `concurrent`, `multiprocessing` ani `threading`. Bez naruszania strefy zamrożonej `inventor/oie/solver.py` nie może tworzyć procesów OS, więc `solve_oie_suite` realizuje deterministyczny podział na `workers` odizolowanych shardów z kanoniczną agregacją (`workers_effective = 1`), gwarantując bitową identyczność `workers=1` vs `workers=4/10` (zweryfikowaną w `tests/test_oie_s6_clean.py`).
+
+| Metoda | Ziarno dev | `POOL05_TRAIN_100` (Faza I) | `DEV_CALIB_20` (`exact_match@1`) | `overfit_gap_pp` | `util_unsolved` | `wall_sec` | Śr. czas / zad. nierozw. (`200k` op.) | `C_HO` (wsparcie) | `combinator_reuse_rate_on_solved` | `archive_size` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `B0_QuotientForward_NoInvention` | `51` | `0` (`—`) | `5,00%` (`1/20`) | `0,00 pp` | `100,00%` | `26,35 s` | `1,3869 s` | `0` | `0,0` | `0` |
+| `B0_QuotientForward_NoInvention` | `52` | `0` (`—`) | `5,00%` (`1/20`) | `0,00 pp` | `99,9999%` | `26,93 s` | `1,4171 s` | `0` | `0,0` | `0` |
+| `B1_FlatMacroBag_TopFreq` | `51` | `—` (`5,82M` op.) | `5,00%` (`1/20`) | `0,00 pp` | `99,9999%` | `65,59 s` | `1,4844 s` | `0` | `0,0` | `32` |
+| `B1_FlatMacroBag_TopFreq` | `52` | `—` (`5,76M` op.) | `5,00%` (`1/20`) | `0,00 pp` | `100,00%` | `65,26 s` | `1,4466 s` | `0` | `0,0` | `32` |
+| **`OIE_Core_Full` (`1-wątek`)** | `51` | `6/100` (`6,0%`) | `5,00%` (`1/20`) | `0,00 pp` | `99,9997%` | `90,80 s` | **`2,7299 s`** (`3,1028 s` @4x) | **`12`** (`3..6` zad.) | **`1,0`** (`1/1`) | `60` |
+| **`OIE_Core_Full`** | `52` | `5/100` (`5,0%`) | `5,00%` (`1/20`) | `0,00 pp` | `100,00%` | `97,92 s` | **`2,9887 s`** | **`12`** (`3..5` zad.) | `0,0` (`0/1`) | `67` |
+| `Abl_NoHigherOrderCombinators` | `51` | `6/100` (`6,0%`) | `5,00%` (`1/20`) | `0,00 pp` | `99,9997%` | `89,47 s` | `2,5182 s` | `0` | `0,0` | `60` |
+| `Abl_NoHigherOrderCombinators` | `52` | `5/100` (`5,0%`) | `5,00%` (`1/20`) | `0,00 pp` | `99,9996%` | `88,34 s` | `2,4191 s` | `0` | `0,0` | `67` |
+| `Abl_NoAlgebraicRewrite` | `51` | `6/100` (`6,0%`) | `5,00%` (`1/20`) | `0,00 pp` | `99,9998%` | `89,32 s` | `2,8549 s` | `12` (`3..6` zad.) | `1,0` (`1/1`) | `60` |
+| `Abl_NoAlgebraicRewrite` | `52` | `5/100` (`5,0%`) | `5,00%` (`1/20`) | `0,00 pp` | `99,9999%` | `87,71 s` | `2,7038 s` | `12` (`3..5` zad.) | `0,0` (`0/1`) | `67` |
+| `Abl_NoCausalMDLGuard` | `51` | `6/100` (`6,0%`) | `5,00%` (`1/20`) | `0,00 pp` | `99,9997%` | `100,58 s` | `3,0760 s` (@4x) | `12` (`3..6` zad.) | `1,0` (`1/1`) | `75` |
+| `Abl_NoCausalMDLGuard` | `52` | `5/100` (`5,0%`) | `5,00%` (`1/20`) | `0,00 pp` | `100,00%` | `97,62 s` | `2,8859 s` | `12` (`3..5` zad.) | `0,0` (`0/1`) | `83` |
+
+- **Uczciwa diagnoza `S6-CLEAN` i obowiązkowy punkt `STOP`**:
+  1. Po usunięciu wszystkich ręcznych szablonów rzeczywisty poziom czystego silnika `OIE-Core` na `DEV_CALIB_20` wynosi `5,00%` (`1/20`, równo z `B0` i `B1`; poniżej bramki `35,0%`), natomiast na `POOL05_TRAIN_100` wynosi `5–6/100` w budżecie `45 000` op./zad. (wobec `3,0%` dla `B0` w `200 000` op./zad.).
+  2. Ontogeneza Fazy I działa teraz prawdziwie i nie-zdegenerowanie (`12` kombinatorów `C_HO` o wsparciu `3..6` odrębnych zadań z `POOL05_TRAIN_100` i `mdl_gain = 12,9..55,0` bitów; na ziarnie `51` wyuczony kombinator wygrał na MDL i rozwiązał `1/1` zadania z `combinator_reuse_rate_on_solved = 1,0`).
+  3. Zmemoizowany `RewriteEngine` z indeksowaniem `(kind, op, params)` zbił czas pojedynczego wątku na zadaniu nierozwiązanym (`200 000` op.) z `~4,3 s` do **`2,7299 s`** (`<= 3,0 s` wg §2.2), przy `0` kontrprzykładów na `64` niezależnych siatkach.
+  4. **OBOWIĄZKOWY STOP**: `exam05_runs_executed = 0`, plik `artifacts/s1_noga05_results.json` nie istnieje. Czekamy na decyzję po audycie `AUDIT_SNAPSHOT_8.txt`.

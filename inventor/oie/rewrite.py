@@ -164,43 +164,142 @@ def _apply_pattern(pattern: SkillNode, env: dict[int, SkillNode]) -> SkillNode:
 
 
 class RewriteEngine:
-    """Applies verified algebraic rewrite rules P_1 -> P_2 bottom-up to canonicalize SkillNodes."""
+    """Applies verified algebraic rewrite rules P_1 -> P_2 bottom-up with O(1) _fast_id memoization."""
 
     def __init__(self, rules: list[RewriteRule] | None = None) -> None:
         self.rules: tuple[RewriteRule, ...] = tuple(rules or ())
-        self._by_root: dict[tuple[str, str], list[RewriteRule]] = {}
+        self._by_root: dict[tuple[str, str, tuple[int | str, ...]], list[RewriteRule]] = {}
         for r in self.rules:
-            k = (r.lhs.kind, r.lhs.op)
+            k = (r.lhs.kind, r.lhs.op, r.lhs.params)
             self._by_root.setdefault(k, []).append(r)
         self.total_rewrites = 0
+        # Pure deterministic memo table: _fast_id -> (canonical_node, rewrites_applied)
+        self._memo: dict[int, tuple[SkillNode, int]] = {}
+        self._canonical_ids: set[int] = {X_NODE._fast_id}
+        self._max_memo_entries = 262_144
+
+    def clear_cache(self) -> None:
+        self._memo.clear()
+        self._canonical_ids = {X_NODE._fast_id}
+
+    def has_root_rule(self, kind: str, op: str, params: tuple[int | str, ...]) -> bool:
+        return (kind, op, params) in self._by_root
+
+    def is_canonical(self, node: SkillNode) -> bool:
+        return node._fast_id in self._canonical_ids
 
     def rewrite(self, expr: SkillNode, *, max_passes: int = 4) -> SkillNode:
         if not self.rules:
             return expr
+        fid = expr._fast_id
+        canon_ids = self._canonical_ids
+        if fid in canon_ids:
+            return expr
+        memo = self._memo
+        cached = memo.get(fid)
+        if cached is not None:
+            canon, rw = cached
+            if rw:
+                self.total_rewrites += rw
+            return canon
+
+        # O(1) allocation-free fast-path when immediate children are already canonical
+        args = expr.args
+        nargs = len(args)
+        if nargs == 1:
+            children_canon = args[0]._fast_id in canon_ids
+        elif nargs == 2:
+            children_canon = args[0]._fast_id in canon_ids and args[1]._fast_id in canon_ids
+        elif nargs == 0:
+            children_canon = True
+        else:
+            children_canon = all(a._fast_id in canon_ids for a in args)
+
+        if children_canon:
+            candidates = self._by_root.get((expr.kind, expr.op, expr.params))
+            if not candidates:
+                if len(canon_ids) >= self._max_memo_entries:
+                    self.clear_cache()
+                    canon_ids = self._canonical_ids
+                canon_ids.add(fid)
+                return expr
+            for rule in candidates:
+                env: dict[int, SkillNode] = {}
+                if _match_pattern(rule.lhs, expr, env):
+                    reduced = _apply_pattern(rule.rhs, env)
+                    self.total_rewrites += 1
+                    sub_rw_before = self.total_rewrites
+                    final = self.rewrite(reduced, max_passes=max_passes - 1) if max_passes > 1 else reduced
+                    sub_rw = self.total_rewrites - sub_rw_before
+                    if len(memo) >= self._max_memo_entries:
+                        self.clear_cache()
+                        memo = self._memo
+                        canon_ids = self._canonical_ids
+                    memo[fid] = (final, 1 + sub_rw)
+                    canon_ids.add(final._fast_id)
+                    return final
+            if len(canon_ids) >= self._max_memo_entries:
+                self.clear_cache()
+                canon_ids = self._canonical_ids
+            canon_ids.add(fid)
+            return expr
+
         cur = expr
+        total_rw = 0
         for _ in range(max_passes):
-            nxt = self._rewrite_once(cur)
+            nxt, step_rw = self._rewrite_once(cur)
+            total_rw += step_rw
             if nxt == cur:
                 break
             cur = nxt
+            if cur._fast_id in canon_ids:
+                break
+            sub_hit = memo.get(cur._fast_id)
+            if sub_hit is not None:
+                cur, sub_rw = sub_hit
+                total_rw += sub_rw
+                break
+
+        if len(memo) >= self._max_memo_entries or len(canon_ids) >= self._max_memo_entries:
+            self.clear_cache()
+            memo = self._memo
+            canon_ids = self._canonical_ids
+        if total_rw == 0:
+            canon_ids.add(fid)
+        else:
+            memo[fid] = (cur, total_rw)
+            canon_ids.add(cur._fast_id)
+            self.total_rewrites += total_rw
         return cur
 
-    def _rewrite_once(self, node: SkillNode) -> SkillNode:
-        if node.args:
-            new_args = tuple(self._rewrite_once(a) for a in node.args)
-            if new_args != node.args:
-                node = SkillNode(kind=node.kind, op=node.op, params=node.params, args=new_args)
+    def _rewrite_once(self, node: SkillNode) -> tuple[SkillNode, int]:
+        fid = node._fast_id
+        if fid in self._canonical_ids:
+            return node, 0
+        cached = self._memo.get(fid)
+        if cached is not None:
+            return cached
 
-        # Also handle parametric generic idempotences verified by S_0 algebra
-        # (only when corresponding concrete rules were verified in self.rules)
-        candidates = self._by_root.get((node.kind, node.op))
+        rw_acc = 0
+        if node.args:
+            new_args_list: list[SkillNode] = []
+            changed = False
+            for a in node.args:
+                ra, a_rw = self._rewrite_once(a)
+                rw_acc += a_rw
+                if ra != a:
+                    changed = True
+                new_args_list.append(ra)
+            if changed:
+                node = SkillNode(kind=node.kind, op=node.op, params=node.params, args=tuple(new_args_list))
+
+        candidates = self._by_root.get((node.kind, node.op, node.params))
         if candidates:
             for rule in candidates:
                 env: dict[int, SkillNode] = {}
                 if _match_pattern(rule.lhs, node, env):
-                    self.total_rewrites += 1
-                    return _apply_pattern(rule.rhs, env)
-        return node
+                    return _apply_pattern(rule.rhs, env), rw_acc + 1
+        return node, rw_acc
 
 
 def discover_algebraic_rewrite_rules(
