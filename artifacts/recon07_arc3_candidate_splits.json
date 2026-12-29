@@ -1,0 +1,39 @@
+{
+  "split_seed": 202607,
+  "dev_fraction": 0.4,
+  "full_public_set_available": true,
+  "total_public_games": 25,
+  "dev_count": 10,
+  "exam_count": 15,
+  "DEV_ARC3": [
+    "ar25-0c556536",
+    "cd82-fb555c5d",
+    "dc22-fdcac232",
+    "ft09-0d8bbf25",
+    "lf52-271a04aa",
+    "r11l-495a7899",
+    "re86-8af5384d",
+    "s5i5-18d95033",
+    "sk48-d8078629",
+    "tn36-ef4dde99"
+  ],
+  "EXAM_ARC3": [
+    "bp35-0a0ad940",
+    "cn04-2fe56bfb",
+    "g50t-5849a774",
+    "ka59-38d34dbb",
+    "lp85-305b61c3",
+    "ls20-9607627b",
+    "m0r0-492f87ba",
+    "sb26-7fbdac44",
+    "sc25-635fd71a",
+    "sp80-589a99af",
+    "su15-1944f8ab",
+    "tr87-cd924810",
+    "tu93-0768757b",
+    "vc33-5430563c",
+    "wa30-ee6fef47"
+  ],
+  "exam_arc3_runs_executed": 0,
+  "note": "Blind split computed strictly from lexicographically sorted public game IDs; EXAM_ARC3 never instantiated."
+}

@@ -6,3 +6,4 @@ audit_out/
 raw_archives/
 .DS_Store
 *.egg-info/
+.arc3_offline_vault/
