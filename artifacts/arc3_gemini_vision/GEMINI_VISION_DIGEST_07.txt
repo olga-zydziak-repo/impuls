@@ -1,0 +1,194 @@
+# GEMINI_VISION_DIGEST_07 — NOGA_07_ARC3_OMM (Full_OMM_RSI, seed=71, budget=1500)
+Anonimowe epizody DEV_ARC3 (episode_00..episode_09) + SynthMoore3LevelGame | Blind Vault | exam_arc3_runs_executed = 0
+Układ storyboard PNG (3 kolumny x 256x256 px): [1: Rzeczywista + celownik A6] | [2: Oczy Agenta HUD+Role] | [3: Predykcja + czerwony błąd]
+
+## synth_moore — SynthMoore3LevelGame (S0.2)
+- Wynik: RHAE=89.100346, poziomy=3/3, level_actions=[17, 12, 14], GAME_OVER=1, dyn_acc(>50)=97.14%, no-op=0, high_err(>=16px)=6, max_err=32px@t=1
+- Rozkład akcji: A0=1, A1=14, A2=4, A3=5, A4=19
+- HUD: maska=1184 px, stride=4, digest start=[70, 68, 64, 64] -> end=[68, 68, 64, 64]
+- Phi_WIN: [{"kind": "CONTACT_GOAL", "target_color": 5, "requires_trigger_color": null, "candidate_prereq_colors": [3], "confidence": 0.85}, {"kind": "CLEAR_COLOR", "target_color": 5, "requires_trigger_color": null, "candidate_prereq_colors": [], "confidence": 0.6}]
+- Phi_LOSE: {"hazard_contact_colors": [4], "hazard_click_colors": [], "hud_exhaustion_observed": false, "game_over_count": 1}
+- H_l: [{"name": "NAV_GOAL(5)", "kind": "NAV_TO_GOAL", "goal_color": 5, "trigger_color": null, "gain_bits": 1.765535}] | hidden_registers: []
+- Diagnoza: Ukończył 3/3 poziomów (transfer H_l zadziałał na L2+).
+- Wybrane klatki w storyboard PNG:
+    * t=   0 [L1 START] L=0->0 INIT plan=init(INIT) chg=0px err=0px rule=INIT(0.0)
+    * t=   1 [FIRST DYN] L=0->0 A1 plan=explore_interaction(DISCOVER_DIR_DELTA) chg=32px err=32px rule=UNKNOWN(0.0)
+    * t=   5 [PRE GAMEOVER] L=0->0 A4 plan=explore_interaction(PROBE_COLOR(5)) chg=32px err=0px rule=MOVER_STEP(0.85)
+    * t=   6 [FIRST GAMEOVER] L=0->0 A4 plan=explore_interaction(PLAN_EXEC:PROBE_COLOR(5)) chg=16px err=16px rule=MOVER_STEP(0.85)
+    * t=  17 [L1 WIN] L=0->1 A1 plan=explore_interaction(PLAN_EXEC:PROBE_COLOR(5)) chg=256px err=0px rule=MOVER_STEP(0.85)
+    * t=  18 [L2 START/H1] L=1->1 A3 plan=macro_H_l(PREREQ_TRIG(3)) chg=32px err=0px rule=MOVER_STEP(0.85)
+    * t=  29 [L2 WIN] L=1->2 A4 plan=macro_H_l(PLAN_EXEC:MACRO_NAV(5)) chg=304px err=0px rule=MOVER_WIN(1.0)
+
+## ep00 — DEV_ARC3 episode_00 (seed 71)
+- Wynik: RHAE=0.001425, poziomy=1/8, level_actions=[1413, 87, 0, 0], GAME_OVER=21, dyn_acc(>50)=76.42%, no-op=39, high_err(>=16px)=1451, max_err=487px@t=1494
+- Rozkład akcji: A0=21, A1=95, A2=217, A3=518, A4=580, A5=12, A6=15, A7=42
+- HUD: maska=256 px, stride=3, digest start=[6, 21, 1, 16] -> end=[6, 21, 1, 16]
+- Phi_WIN: [{"kind": "CONTACT_GOAL", "target_color": 9, "requires_trigger_color": null, "candidate_prereq_colors": [0], "confidence": 0.85}]
+- Phi_LOSE: {"hazard_contact_colors": [], "hazard_click_colors": [], "hud_exhaustion_observed": true, "game_over_count": 21}
+- H_l: [{"name": "NAV_GOAL(9)", "kind": "NAV_TO_GOAL", "goal_color": 9, "trigger_color": null, "gain_bits": 1.584963}] | hidden_registers: []
+- Diagnoza: Ukończył L1 w 1413 akcjach, utknął na L2: przeniesione Phi_WIN (1 hip.) i H_l (1) nie wystarczają do rozwiązania globalnej konfiguracji L2 w pozostałym budżecie.
+- Wybrane klatki w storyboard PNG:
+    * t=   0 [L1 START] L=0->0 INIT plan=init(INIT) chg=0px err=0px rule=INIT(0.0)
+    * t=   1 [FIRST DYN] L=0->0 A1 plan=explore_interaction(DISCOVER_DIR_DELTA) chg=109px err=109px rule=UNKNOWN(0.0)
+    * t=  72 [PRE GAMEOVER] L=0->0 A4 plan=explore_interaction(PROBE_COLOR(11)) chg=109px err=110px rule=MOVER_STEP(0.85)
+    * t=  73 [FIRST GAMEOVER] L=0->0 A1 plan=explore_interaction(RETEST_LOCKED(9)) chg=107px err=107px rule=MOVER_WALL(0.95)
+    * t= 210 [L1 MAX ERR] L=0->0 RESET plan=reset_after_game_over(RESET_AFTER_GAME_OVER) chg=244px err=244px rule=INIT(0.0)
+    * t=1413 [L1 WIN] L=0->1 A3 plan=explore_interaction(PLAN_EXEC:FRONTIER_CELL) chg=748px err=0px rule=MOVER_WALL(0.95)
+    * t=1414 [L2 START/H1] L=1->1 A2 plan=macro_H_l(PREREQ_TRIG(0)) chg=0px err=0px rule=MOVER_STEP(0.85)
+    * t=1494 [L2 MAX ERR/LOOP] L=1->1 A3 plan=explore_interaction(MENTAL_EXPLORE) chg=487px err=487px rule=MOVER_WALL(0.95)
+
+## ep01 — DEV_ARC3 episode_01 (seed 71)
+- Wynik: RHAE=0.000000, poziomy=0/6, level_actions=[1500, 0, 0, 0], GAME_OVER=14, dyn_acc(>50)=89.89%, no-op=533, high_err(>=16px)=24, max_err=286px@t=101
+- Rozkład akcji: A0=14, A1=5, A2=3, A3=18, A4=8, A5=10, A6=1442
+- HUD: maska=704 px, stride=6, digest start=[79, 16, 5, 10] -> end=[79, 2, 5, 9]
+- Phi_WIN: []
+- Phi_LOSE: {"hazard_contact_colors": [], "hazard_click_colors": [], "hud_exhaustion_observed": true, "game_over_count": 14}
+- H_l: [] | hidden_registers: []
+- Diagnoza: Utknął na L1 (gra klikana ACTION6: lokalne zmiany kafelków/kolorów przewidywalne, brak globalnej hipotezy Phi_WIN).
+- Wybrane klatki w storyboard PNG:
+    * t=   0 [L1 START] L=0->0 INIT plan=init(INIT) chg=0px err=0px rule=INIT(0.0)
+    * t=   1 [FIRST DYN] L=0->0 A1 plan=explore_interaction(DISCOVER_DIR_DELTA) chg=1px err=1px rule=UNKNOWN(0.0)
+    * t=  99 [PRE GAMEOVER] L=0->0 A6(16,6) plan=explore_interaction(MENTAL_UNTESTED_TYPE) chg=0px err=0px rule=CLICK_SPECIFIC(1.0)
+    * t= 100 [FIRST GAMEOVER] L=0->0 A6(16,29) plan=explore_interaction(MENTAL_UNTESTED_TYPE) chg=1px err=1px rule=CLICK_SPECIFIC(1.0)
+    * t= 101 [L1 MAX ERR] L=0->0 RESET plan=reset_after_game_over(RESET_AFTER_GAME_OVER) chg=286px err=286px rule=INIT(0.0)
+    * t= 750 [L1 MID LOOP] L=0->0 A6(31,18) plan=explore_interaction(MENTAL_UNTESTED_TYPE) chg=1px err=1px rule=CLICK_PX_COLOR(0.9398)
+    * t=1500 [L1 FINAL] L=0->0 A6(8,0) plan=explore_interaction(MENTAL_UNTESTED_TYPE) chg=1px err=1px rule=CLICK_SPECIFIC(0.9459)
+
+## ep02 — DEV_ARC3 episode_02 (seed 71)
+- Wynik: RHAE=0.000000, poziomy=0/6, level_actions=[1500, 0, 0, 0], GAME_OVER=12, dyn_acc(>50)=94.82%, no-op=259, high_err(>=16px)=86, max_err=200px@t=773
+- Rozkład akcji: A0=12, A1=576, A2=173, A3=291, A4=292, A6=156
+- HUD: maska=704 px, stride=2, digest start=[96, 96, 20, 64] -> end=[96, 96, 64, 20]
+- Phi_WIN: []
+- Phi_LOSE: {"hazard_contact_colors": [], "hazard_click_colors": [], "hud_exhaustion_observed": true, "game_over_count": 12}
+- H_l: [] | hidden_registers: []
+- Diagnoza: Utknął na L1 (gra kierunkowa/mieszana: ruch obiektów wykryty, brak globalnego warunku ukończenia lub ukryta mechanika poza kontaktem).
+- Wybrane klatki w storyboard PNG:
+    * t=   0 [L1 START] L=0->0 INIT plan=init(INIT) chg=0px err=0px rule=INIT(0.0)
+    * t=   1 [FIRST DYN] L=0->0 A1 plan=explore_interaction(DISCOVER_DIR_DELTA) chg=9px err=9px rule=UNKNOWN(0.0)
+    * t= 127 [PRE GAMEOVER] L=0->0 A4 plan=explore_interaction(MENTAL_EXPLORE) chg=9px err=1px rule=MOVER_EMPIRICAL_CTX(0.9167)
+    * t= 128 [FIRST GAMEOVER] L=0->0 A3 plan=explore_interaction(MENTAL_EXPLORE) chg=8px err=0px rule=MOVER_EMPIRICAL_CTX(1.0)
+    * t= 750 [L1 MID LOOP] L=0->0 A3 plan=explore_interaction(MENTAL_EXPLORE) chg=9px err=1px rule=MOVER_EMPIRICAL_CTX(0.9588)
+    * t= 773 [L1 MAX ERR] L=0->0 RESET plan=reset_after_game_over(RESET_AFTER_GAME_OVER) chg=200px err=200px rule=INIT(0.0)
+    * t=1500 [L1 FINAL] L=0->0 A3 plan=explore_interaction(MENTAL_EXPLORE) chg=8px err=0px rule=MOVER_EMPIRICAL_CTX(0.942)
+
+## ep03 — DEV_ARC3 episode_03 (seed 71)
+- Wynik: RHAE=0.000000, poziomy=0/6, level_actions=[1500, 0, 0, 0], GAME_OVER=39, dyn_acc(>50)=96.90%, no-op=191, high_err(>=16px)=1309, max_err=280px@t=71
+- Rozkład akcji: A0=39, A6=1461
+- HUD: maska=704 px, stride=2, digest start=[36, 46, 1, 16] -> end=[36, 46, 1, 16]
+- Phi_WIN: []
+- Phi_LOSE: {"hazard_contact_colors": [], "hazard_click_colors": [], "hud_exhaustion_observed": true, "game_over_count": 39}
+- H_l: [] | hidden_registers: []
+- Diagnoza: Utknął na L1 (gra klikana ACTION6: lokalne zmiany kafelków/kolorów przewidywalne, brak globalnej hipotezy Phi_WIN).
+- Wybrane klatki w storyboard PNG:
+    * t=   0 [L1 START] L=0->0 INIT plan=init(INIT) chg=0px err=0px rule=INIT(0.0)
+    * t=  19 [FIRST DYN] L=0->0 A6(39,46) plan=fallback(MENTAL_CYCLE_ESCAPE) chg=38px err=38px rule=CLICK_TYPE(1.0)
+    * t=  69 [PRE GAMEOVER] L=0->0 A6(47,41) plan=explore_interaction(MENTAL_NOVEL_STATE) chg=38px err=38px rule=CLICK_SPECIFIC(1.0)
+    * t=  70 [FIRST GAMEOVER] L=0->0 A6(47,41) plan=explore_interaction(MENTAL_NOVEL_STATE) chg=38px err=38px rule=CLICK_SPECIFIC(0.9167)
+    * t=  71 [L1 MAX ERR] L=0->0 RESET plan=reset_after_game_over(RESET_AFTER_GAME_OVER) chg=280px err=280px rule=INIT(0.0)
+    * t= 750 [L1 MID LOOP] L=0->0 A6(47,41) plan=explore_interaction(MENTAL_NOVEL_STATE) chg=38px err=38px rule=CLICK_SPECIFIC(0.9965)
+    * t=1500 [L1 FINAL] L=0->0 A6(47,41) plan=explore_interaction(MENTAL_NOVEL_STATE) chg=38px err=38px rule=CLICK_SPECIFIC(0.9838)
+
+## ep04 — DEV_ARC3 episode_04 (seed 71)
+- Wynik: RHAE=0.182513, poziomy=1/10, level_actions=[101, 1399, 0, 0], GAME_OVER=2, dyn_acc(>50)=33.75%, no-op=730, high_err(>=16px)=558, max_err=671px@t=1457
+- Rozkład akcji: A0=2, A1=41, A2=3, A3=116, A4=6, A6=1329, A7=3
+- HUD: maska=320 px, stride=1, digest start=[16, 0, 1, 1] -> end=[16, 0, 1, 1]
+- Phi_WIN: [{"kind": "CLICK_TARGET", "target_color": 1, "requires_trigger_color": null, "candidate_prereq_colors": [], "confidence": 0.7}]
+- Phi_LOSE: {"hazard_contact_colors": [], "hazard_click_colors": [], "hud_exhaustion_observed": true, "game_over_count": 2}
+- H_l: [{"name": "CLICK_GOAL(1)", "kind": "CLICK_CLASS_GOAL", "goal_color": 1, "trigger_color": null, "gain_bits": 1.613817}] | hidden_registers: []
+- Diagnoza: Ukończył L1 w 101 akcjach, utknął na L2: przeniesione Phi_WIN (1 hip.) i H_l (1) nie wystarczają do rozwiązania globalnej konfiguracji L2 w pozostałym budżecie.
+- Wybrane klatki w storyboard PNG:
+    * t=   0 [L1 START] L=0->0 INIT plan=init(INIT) chg=0px err=0px rule=INIT(0.0)
+    * t=   1 [FIRST DYN] L=0->0 A1 plan=explore_interaction(DISCOVER_DIR_DELTA) chg=1px err=1px rule=UNKNOWN(0.0)
+    * t=  65 [PRE GAMEOVER] L=0->0 A6(21,30) plan=explore_interaction(MENTAL_UNTESTED_TYPE) chg=1px err=1px rule=CLICK_SPECIFIC(0.5)
+    * t=  66 [FIRST GAMEOVER] L=0->0 A6(44,39) plan=explore_interaction(MENTAL_UNTESTED_TYPE) chg=1px err=1px rule=CLICK_TYPE(0.5385)
+    * t=  67 [L1 MAX ERR] L=0->0 RESET plan=reset_after_game_over(RESET_AFTER_GAME_OVER) chg=258px err=258px rule=INIT(0.0)
+    * t= 101 [L1 WIN] L=0->1 A6(42,25) plan=explore_interaction(MENTAL_UNTESTED_TYPE) chg=1705px err=0px rule=CLICK_SPECIFIC(0.5)
+    * t= 102 [L2 START/H1] L=1->1 A1 plan=explore_interaction(DISCOVER_DIR_DELTA) chg=1px err=1px rule=ACTION_GENERAL(0.5556)
+    * t= 110 [L2 PHI_WIN/H1] L=1->1 A6(43,18) plan=pursue_phi_win(MENTAL_PHI_WIN_CLICK) chg=1px err=1px rule=CLICK_COLOR(0.5)
+
+## ep05 — DEV_ARC3 episode_05 (seed 71)
+- Wynik: RHAE=0.000000, poziomy=0/6, level_actions=[1500, 0, 0, 0], GAME_OVER=24, dyn_acc(>50)=91.52%, no-op=0, high_err(>=16px)=260, max_err=192px@t=427
+- Rozkład akcji: A0=24, A6=1476
+- HUD: maska=619 px, stride=1, digest start=[72, 45, 28, 34] -> end=[70, 45, 19, 34]
+- Phi_WIN: []
+- Phi_LOSE: {"hazard_contact_colors": [], "hazard_click_colors": [], "hud_exhaustion_observed": true, "game_over_count": 24}
+- H_l: [] | hidden_registers: []
+- Diagnoza: Utknął na L1 (gra klikana ACTION6: lokalne zmiany kafelków/kolorów przewidywalne, brak globalnej hipotezy Phi_WIN).
+- Wybrane klatki w storyboard PNG:
+    * t=   0 [L1 START] L=0->0 INIT plan=init(INIT) chg=0px err=0px rule=INIT(0.0)
+    * t=   1 [FIRST DYN] L=0->0 A6(42,20) plan=explore_interaction(MENTAL_UNTESTED_TYPE) chg=114px err=114px rule=UNKNOWN(0.0)
+    * t=  59 [PRE GAMEOVER] L=0->0 A6(31,56) plan=explore_interaction(MENTAL_DEPTH2_NOVEL) chg=14px err=7px rule=CLICK_SPECIFIC(0.7778)
+    * t=  60 [FIRST GAMEOVER] L=0->0 A6(28,60) plan=explore_interaction(MENTAL_DEPTH2_NOVEL) chg=1px err=7px rule=CLICK_SPECIFIC(0.85)
+    * t= 427 [L1 MAX ERR] L=0->0 RESET plan=reset_after_game_over(RESET_AFTER_GAME_OVER) chg=192px err=192px rule=INIT(0.0)
+    * t= 750 [L1 MID LOOP] L=0->0 A6(27,60) plan=explore_interaction(MENTAL_UNTESTED_TYPE) chg=25px err=13px rule=CLICK_SPECIFIC(0.7318)
+    * t=1500 [L1 FINAL] L=0->0 A6(27,60) plan=explore_interaction(MENTAL_NOVEL_STATE) chg=8px err=8px rule=CLICK_SPECIFIC(0.9412)
+
+## ep06 — DEV_ARC3 episode_06 (seed 71)
+- Wynik: RHAE=0.000000, poziomy=0/8, level_actions=[1500, 0, 0, 0], GAME_OVER=14, dyn_acc(>50)=73.16%, no-op=474, high_err(>=16px)=168, max_err=130px@t=101
+- Rozkład akcji: A0=14, A1=1, A2=1423, A3=1, A4=61
+- HUD: maska=384 px, stride=3, digest start=[2, 16, 1, 1] -> end=[2, 17, 1, 1]
+- Phi_WIN: []
+- Phi_LOSE: {"hazard_contact_colors": [], "hazard_click_colors": [], "hud_exhaustion_observed": true, "game_over_count": 14}
+- H_l: [] | hidden_registers: []
+- Diagnoza: Utknął na L1 (gra kierunkowa/mieszana: ruch obiektów wykryty, brak globalnego warunku ukończenia lub ukryta mechanika poza kontaktem).
+- Wybrane klatki w storyboard PNG:
+    * t=   0 [L1 START] L=0->0 INIT plan=init(INIT) chg=0px err=0px rule=INIT(0.0)
+    * t=   1 [FIRST DYN] L=0->0 A1 plan=explore_interaction(DISCOVER_DIR_DELTA) chg=61px err=61px rule=UNKNOWN(0.0)
+    * t=  99 [PRE GAMEOVER] L=0->0 A2 plan=explore_interaction(PLAN_EXEC:PROBE_COLOR(4)) chg=0px err=0px rule=MOVER_WALL(0.95)
+    * t= 100 [FIRST GAMEOVER] L=0->0 A2 plan=explore_interaction(PROBE_COLOR(4)) chg=1px err=1px rule=MOVER_WALL(0.95)
+    * t= 101 [L1 MAX ERR] L=0->0 RESET plan=reset_after_game_over(RESET_AFTER_GAME_OVER) chg=130px err=130px rule=INIT(0.0)
+    * t= 750 [L1 MID LOOP] L=0->0 A2 plan=explore_interaction(PLAN_EXEC:PROBE_COLOR(4)) chg=1px err=1px rule=MOVER_WALL(0.95)
+    * t=1500 [L1 FINAL] L=0->0 A2 plan=explore_interaction(PROBE_COLOR(4)) chg=1px err=1px rule=MOVER_WALL(0.95)
+
+## ep07 — DEV_ARC3 episode_07 (seed 71)
+- Wynik: RHAE=0.000549, poziomy=1/8, level_actions=[1423, 77, 0, 0], GAME_OVER=27, dyn_acc(>50)=65.49%, no-op=6, high_err(>=16px)=84, max_err=228px@t=1499
+- Rozkład akcji: A0=27, A6=1473
+- HUD: maska=916 px, stride=3, digest start=[0, 16, 1, 1] -> end=[0, 55, 2, 2]
+- Phi_WIN: [{"kind": "CLICK_TARGET", "target_color": 4, "requires_trigger_color": null, "candidate_prereq_colors": [], "confidence": 0.7}, {"kind": "CLEAR_COLOR", "target_color": 13, "requires_trigger_color": null, "candidate_prereq_colors": [], "confidence": 0.6}]
+- Phi_LOSE: {"hazard_contact_colors": [], "hazard_click_colors": [], "hud_exhaustion_observed": true, "game_over_count": 27}
+- H_l: [{"name": "CLICK_GOAL(4)", "kind": "CLICK_CLASS_GOAL", "goal_color": 4, "trigger_color": null, "gain_bits": 1.585977}] | hidden_registers: []
+- Diagnoza: Ukończył L1 w 1423 akcjach, utknął na L2: przeniesione Phi_WIN (2 hip.) i H_l (1) nie wystarczają do rozwiązania globalnej konfiguracji L2 w pozostałym budżecie.
+- Wybrane klatki w storyboard PNG:
+    * t=   0 [L1 START] L=0->0 INIT plan=init(INIT) chg=0px err=0px rule=INIT(0.0)
+    * t=   1 [FIRST DYN] L=0->0 A6(52,9) plan=explore_interaction(MENTAL_UNTESTED_TYPE) chg=1px err=1px rule=UNKNOWN(0.0)
+    * t=  49 [PRE GAMEOVER] L=0->0 A6(24,38) plan=explore_interaction(MENTAL_UNTESTED_TYPE) chg=2px err=2px rule=CLICK_TYPE(0.5)
+    * t=  50 [FIRST GAMEOVER] L=0->0 A6(24,38) plan=explore_interaction(MENTAL_UNTESTED_TYPE) chg=1px err=1px rule=CLICK_SPECIFIC(1.0)
+    * t= 510 [L1 MAX ERR] L=0->0 RESET plan=reset_after_game_over(RESET_AFTER_GAME_OVER) chg=161px err=161px rule=INIT(0.0)
+    * t=1423 [L1 WIN] L=0->1 A6(45,21) plan=explore_interaction(MENTAL_UNTESTED_TYPE) chg=920px err=0px rule=CLICK_SPECIFIC(0.52)
+    * t=1424 [L2 START/H1] L=1->1 A6(36,57) plan=pursue_phi_win(MENTAL_PHI_WIN_CLICK) chg=0px err=0px rule=CLICK_TYPE(0.2693)
+    * t=1499 [L2 MAX ERR/LOOP] L=1->1 A6(12,57) plan=pursue_phi_win(MENTAL_PHI_WIN_CLICK) chg=228px err=228px rule=CLICK_SPECIFIC(0.3451)
+
+## ep08 — DEV_ARC3 episode_08 (seed 71)
+- Wynik: RHAE=0.000000, poziomy=0/8, level_actions=[1500, 0, 0, 0], GAME_OVER=6, dyn_acc(>50)=46.06%, no-op=524, high_err(>=16px)=368, max_err=252px@t=457
+- Rozkład akcji: A0=6, A1=400, A2=186, A3=481, A4=196, A6=32, A7=199
+- HUD: maska=768 px, stride=6, digest start=[0, 96, 11, 11] -> end=[0, 96, 11, 11]
+- Phi_WIN: []
+- Phi_LOSE: {"hazard_contact_colors": [], "hazard_click_colors": [], "hud_exhaustion_observed": true, "game_over_count": 6}
+- H_l: [] | hidden_registers: []
+- Diagnoza: Utknął na L1 (gra kierunkowa/mieszana: ruch obiektów wykryty, brak globalnego warunku ukończenia lub ukryta mechanika poza kontaktem).
+- Wybrane klatki w storyboard PNG:
+    * t=   0 [L1 START] L=0->0 INIT plan=init(INIT) chg=0px err=0px rule=INIT(0.0)
+    * t=   1 [FIRST DYN] L=0->0 A1 plan=explore_interaction(DISCOVER_DIR_DELTA) chg=96px err=96px rule=UNKNOWN(0.0)
+    * t= 272 [PRE GAMEOVER] L=0->0 A1 plan=explore_interaction(PROBE_COLOR(6)) chg=0px err=0px rule=MOVER_BLOCKED(0.7037)
+    * t= 273 [FIRST GAMEOVER] L=0->0 A1 plan=explore_interaction(PROBE_COLOR(6)) chg=1px err=1px rule=MOVER_BLOCKED(0.7064)
+    * t= 457 [L1 MAX ERR] L=0->0 A7 plan=explore_interaction(MENTAL_EXPLORE) chg=168px err=252px rule=ACTION_GENERAL(0.25)
+    * t= 750 [L1 MID LOOP] L=0->0 A2 plan=explore_interaction(PLAN_EXEC:PROBE_COLOR(6)) chg=1px err=1px rule=MOVER_WALL(0.95)
+    * t=1500 [L1 FINAL] L=0->0 A4 plan=explore_interaction(MENTAL_NOVEL_STATE) chg=12px err=12px rule=ACTION_GENERAL(0.7353)
+
+## ep09 — DEV_ARC3 episode_09 (seed 71)
+- Wynik: RHAE=0.000000, poziomy=0/7, level_actions=[1500, 0, 0, 0], GAME_OVER=24, dyn_acc(>50)=74.70%, no-op=0, high_err(>=16px)=24, max_err=61px@t=62
+- Rozkład akcji: A0=24, A6=1476
+- HUD: maska=0 px, stride=1, digest start=[15, 3, 0, 0] -> end=[15, 3, 0, 0]
+- Phi_WIN: []
+- Phi_LOSE: {"hazard_contact_colors": [], "hazard_click_colors": [9], "hud_exhaustion_observed": true, "game_over_count": 24}
+- H_l: [] | hidden_registers: []
+- Diagnoza: Utknął na L1 (gra klikana ACTION6: lokalne zmiany kafelków/kolorów przewidywalne, brak globalnej hipotezy Phi_WIN).
+- Wybrane klatki w storyboard PNG:
+    * t=   0 [L1 START] L=0->0 INIT plan=init(INIT) chg=0px err=0px rule=INIT(0.0)
+    * t=   1 [FIRST DYN] L=0->0 A6(32,39) plan=explore_interaction(MENTAL_UNTESTED_TYPE) chg=1px err=1px rule=UNKNOWN(0.0)
+    * t=  60 [PRE GAMEOVER] L=0->0 A6(44,27) plan=explore_interaction(MENTAL_UNTESTED_TYPE) chg=1px err=1px rule=CLICK_SPECIFIC(0.75)
+    * t=  61 [FIRST GAMEOVER] L=0->0 A6(1,1) plan=explore_interaction(MENTAL_UNTESTED_TYPE) chg=1px err=1px rule=CLICK_COLOR(1.0)
+    * t=  62 [L1 MAX ERR] L=0->0 RESET plan=reset_after_game_over(RESET_AFTER_GAME_OVER) chg=61px err=61px rule=INIT(0.0)
+    * t= 750 [L1 MID LOOP] L=0->0 A6(32,31) plan=explore_interaction(MENTAL_UNTESTED_TYPE) chg=1px err=1px rule=CLICK_SPECIFIC(0.7669)
+    * t=1500 [L1 FINAL] L=0->0 A6(40,23) plan=explore_interaction(MENTAL_UNTESTED_TYPE) chg=1px err=1px rule=CLICK_SPECIFIC(0.7561)
+

@@ -7,3 +7,6 @@ raw_archives/
 .DS_Store
 *.egg-info/
 .arc3_offline_vault/
+.arc3_exam_vault/
+artifacts/arc3_viewer/traces/
+artifacts/arc3_gemini_vision/*.png

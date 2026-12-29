@@ -141,6 +141,19 @@ Artefakty: `artifacts/dev07_arc3_seed71.json`, `artifacts/dev07_arc3_seed72.json
    - **Diagnoza naukowa (bez podglądania skarbca)**: lokalny model obiektowy 1-krokowy (`M_t`) uczy się fizyki przejść realnych gier `ARC-AGI-3` (`~76,6%` trafności dynamicznej po 50 akcjach) i realizuje pełny transfer między poziomami w środowisku z lokalnym warunkiem celu (`SynthMoore3LevelGame`: `2,15×`), natomiast w realnych zagadkach `ARC-AGI-3` wąskim gardłem pozostaje **luka semantyczna globalnego warunku celu `Phi_WIN`** (brak bezmodelowego sygnału odległości do globalnego wzorca/relacji wygranej) oraz kwadratowa kara `RHAE ~ (h/a)^2` za długą eksplorację zimnego startu na Poziomie 1 (`3–4` ukończone poziomy dają tylko `0,02–0,04` pkt `RHAE`).
 - **PUNKT STOP PO `S5` PRZED `--confirm`**: zatrzymanie zgodnie z `§8`, wygenerowano `artifacts/AUDIT_SNAPSHOT_07_PRECONFIRM.txt`, `exam_arc3_runs_executed = 0`, `.arc3_exam_vault/` nie istnieje.
 
+---
+
+## Wpis diagnostyczny — `ARC3 X-Ray Simulator` i pakiet wizyjny (`2026-12-29`)
+
+- **Stan bazowy przed instrumentacją**: commit **`f46aba3`** (`121/121` testów OK, `0` błędów manifestów i AST).
+- **Instrumentacja nieinwazyjna (`record_xray: bool = False`)**:
+  - Dodano w `inventor/arc3/agent.py` oraz `inventor/arc3/world_model.py` wyłącznie w pamięci (zero I/O, `0` naruszeń strażnika AST) opcjonalny zapis migawek umysłu agenta (`hud_mask`, `objects` z rolami, `predicted_next_frame` przed `omega_{t+1}`, `error_mask`, `plan_reason`, `mental_steps`, `M_t`, `Phi_WIN`, `Phi_LOSE`, `hidden_registers`, `H_l`, `noop_actions`) oraz interfejs pojedynczego kroku `begin_episode`/`step_agent`/`step_manual` dla trybu `--live`.
+  - Test jednostkowy `test_06_record_xray_non_invasive_bit_for_bit_parity` potwierdził bitową identyczność trajektorii i `RHAE` między `record_xray=False` a `record_xray=True` zarówno na `SynthMoore3LevelGame`, jak i na epizodzie `DEV_ARC3` (`episode_00`, ziarno `71`).
+- **Wygenerowane narzędzia diagnostyczne (czysty Python `stdlib` + `numpy 2.2.6`, `0` nowych paczek `pip`, Blind Vault, `exam_arc3_runs_executed = 0`)**:
+  - Samowystarczalny odtwarzacz HTML5 `artifacts/arc3_viewer/index.html` (4 zsynchronizowane panele Canvas + oś zdarzeń + tryb plikowy `file://` bez CORS dla `11` śladów RLE + tryb żywy `--live --port 8765` z obsługą agenta i sterowania ręcznego człowieka przez `Arc3OfflineBroker`).
+  - Pakiet multimodalny `artifacts/arc3_gemini_vision/`: `11` plansz `*_storyboard.png` (powiększenie `4×`, `3` kolumny `256×256` px, do `8` kluczowych klatek diagnostycznych), plansza zbiorcza `overview_dev07_seed71.png` oraz zwięzły raport tekstowy `GEMINI_VISION_DIGEST_07.txt` (`18 837 B`).
+
+
 
 
 

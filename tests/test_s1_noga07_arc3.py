@@ -163,6 +163,116 @@ class TestS1Noga07Arc3OmmRsi(unittest.TestCase):
         self.assertFalse(pre["allowed"])
         self.assertTrue(any("--i-acknowledge-single-shot-exam-arc3" in r for r in pre["reasons"]))
 
+    def test_06_record_xray_non_invasive_bit_for_bit_parity(self) -> None:
+        """Verify record_xray=True causes ZERO disturbance vs record_xray=False on SynthMoore & DEV_ARC3."""
+        broker = Arc3OfflineBroker(max_actions_per_game=BUDGET_ACTIONS_07, max_wall_sec_per_game=MAX_WALL_SEC_07)
+
+        # 1) SynthMoore3LevelGame bit-exact parity
+        h_off = broker.open_synthetic_episode(SynthMoore3LevelGame("synth-xray-off"), episode_idx=0)
+        ag_off = OmmRsiAgent(mode="Full_OMM_RSI", seed=71, record_xray=False)
+        d_off = ag_off.run_episode(h_off)
+        s_off = broker.close_episode(h_off)
+
+        h_on = broker.open_synthetic_episode(SynthMoore3LevelGame("synth-xray-on"), episode_idx=0)
+        ag_on = OmmRsiAgent(mode="Full_OMM_RSI", seed=71, record_xray=True)
+        d_on = ag_on.run_episode(h_on)
+        s_on = broker.close_episode(h_on)
+
+        self.assertEqual(d_off["level1_action_trace"], d_on["level1_action_trace"])
+        self.assertEqual(s_off.actions_used, s_on.actions_used)
+        self.assertEqual(s_off.level_actions, s_on.level_actions)
+        self.assertAlmostEqual(s_off.rhae_score, s_on.rhae_score, places=9)
+        self.assertEqual(len(ag_off.xray_frames), 0)
+        self.assertEqual(len(ag_on.xray_frames), s_on.actions_used + 1)
+
+        # 2) Real DEV_ARC3 episode_00 (seed 71, 200 actions) bit-exact parity
+        from judges.judge_07_arc3 import DEV_VAULT_DIR, load_arc3_07_splits
+
+        splits = load_arc3_07_splits()
+        ep0_gid = splits["DEV_ARC3"][0]
+        dev_broker = Arc3OfflineBroker(
+            environments_dir=DEV_VAULT_DIR,
+            forbidden_game_ids=set(splits["EXAM_ARC3"]),
+            max_actions_per_game=200,
+            max_wall_sec_per_game=MAX_WALL_SEC_07,
+        )
+        hd_off = dev_broker.open_offline_episode(ep0_gid, episode_idx=0, seed=71000, max_actions=200)
+        agd_off = OmmRsiAgent(mode="Full_OMM_RSI", seed=71000, record_xray=False)
+        dd_off = agd_off.run_episode(hd_off)
+        sd_off = dev_broker.close_episode(hd_off)
+
+        hd_on = dev_broker.open_offline_episode(ep0_gid, episode_idx=0, seed=71000, max_actions=200)
+        agd_on = OmmRsiAgent(mode="Full_OMM_RSI", seed=71000, record_xray=True)
+        dd_on = agd_on.run_episode(hd_on)
+        sd_on = dev_broker.close_episode(hd_on)
+
+        self.assertEqual(dd_off["level1_action_trace"], dd_on["level1_action_trace"])
+        self.assertEqual(sd_off.actions_used, sd_on.actions_used)
+        self.assertEqual(sd_off.levels_completed, sd_on.levels_completed)
+        self.assertAlmostEqual(sd_off.rhae_score, sd_on.rhae_score, places=9)
+        self.assertEqual(len(agd_on.xray_frames), sd_on.actions_used + 1)
+        # Verify required X-Ray snapshot fields exist & have exact (64, 64) shapes
+        sample = agd_on.xray_frames[-1]
+        self.assertEqual(sample["frame_after"].shape, (64, 64))
+        self.assertEqual(sample["predicted_next_frame"].shape, (64, 64))
+        self.assertEqual(sample["error_mask"].shape, (64, 64))
+        self.assertEqual(sample["hud_mask"].shape, (64, 64))
+        self.assertIn("Phi_WIN", sample)
+        self.assertIn("Phi_LOSE", sample)
+        self.assertIn("H_l", sample)
+        self.assertIn("hidden_registers", sample)
+
+    def test_07_xray_png_encoder_and_live_http_server_smoke(self) -> None:
+        """Verify pure-Python PNG encoder and --live localhost broker API (agent + manual + RESET)."""
+        import tempfile
+        import threading
+        import urllib.request
+
+        from scripts.run_arc3_simulator import create_live_server, draw_text_3x5, write_png_rgb
+
+        with tempfile.TemporaryDirectory() as td:
+            img = np.zeros((40, 120, 3), dtype=np.uint8)
+            draw_text_3x5(img, 4, 4, "EP00 STEP:42 ERR=0", scale=2)
+            out_png = Path(td) / "smoke.png"
+            write_png_rgb(out_png, img)
+            raw = out_png.read_bytes()
+            self.assertTrue(raw.startswith(b"\x89PNG\r\n\x1a\n"))
+            self.assertIn(b"IHDR", raw)
+            self.assertIn(b"IDAT", raw)
+            self.assertIn(b"IEND", raw)
+
+        # Smoke-test --live server on ephemeral port 0 using SynthMoore3LevelGame
+        srv = create_live_server(port=0)
+        port = srv.server_address[1]
+        t = threading.Thread(target=srv.serve_forever, daemon=True)
+        t.start()
+        try:
+            def _post(path: str, payload: dict[str, object]) -> dict[str, object]:
+                req = urllib.request.Request(
+                    f"http://127.0.0.1:{port}{path}",
+                    data=json.dumps(payload).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(req, timeout=5.0) as resp:
+                    self.assertEqual(resp.status, 200)
+                    return json.loads(resp.read().decode("utf-8"))
+
+            r0 = _post("/api/live/start", {"episode_id": "synth_moore", "seed": 71})
+            self.assertEqual(r0["step"]["t"], 0)
+            r1 = _post("/api/live/step_agent", {})
+            self.assertEqual(r1["step"]["t"], 1)
+            r2 = _post("/api/live/step_manual", {"action": 2})
+            self.assertEqual(r2["step"]["t"], 2)
+            self.assertEqual(r2["step"]["pr"], "manual_human")
+            r3 = _post("/api/live/step_manual", {"action": 0})
+            self.assertEqual(r3["step"]["t"], 3)
+            self.assertEqual(r3["step"]["act"], 0)
+        finally:
+            srv.shutdown()
+            srv.server_close()
+            t.join(timeout=2.0)
+
 
 if __name__ == "__main__":
     unittest.main()

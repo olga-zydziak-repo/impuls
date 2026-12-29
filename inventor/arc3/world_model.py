@@ -886,6 +886,53 @@ class ObjectMooreModel:
                 by_key[key] = h
         self.win_hypotheses = sorted(by_key.values(), key=lambda h: -h.confidence)
 
+    def render_xray_predicted_frame(
+        self,
+        frame_before: np.ndarray,
+        scene_before: SceneFrame,
+        action: int,
+        x: int | None,
+        y: int | None,
+        prediction: PredictedTransition | None,
+    ) -> np.ndarray:
+        """Read-only 64x64 predicted frame reconstruction for X-Ray diagnostics (zero side effects)."""
+        if prediction is None:
+            return frame_before.copy()
+        if prediction.predicted_frame is not None:
+            return prediction.predicted_frame.copy()
+        pred = frame_before.copy()
+        if not prediction.delta_sig:
+            return pred
+
+        # Apply local predicted click or object color/vanish/move events for visual comparison
+        clicked_obj = (
+            self._find_clicked_object(scene_before, x, y)
+            if (action == ACTION_CLICK and x is not None and y is not None)
+            else None
+        )
+        for ev in prediction.delta_sig:
+            kind, cb, ca, dy, dx = ev
+            if kind == "COLOR_CHANGE" and clicked_obj is not None and clicked_obj.color == cb and 0 <= ca < 16:
+                r0, c0, r1, c1 = clicked_obj.bbox
+                patch = pred[r0 : r1 + 1, c0 : c1 + 1]
+                patch[patch == cb] = np.int8(ca)
+            elif kind == "VANISH" and clicked_obj is not None and clicked_obj.color == cb:
+                r0, c0, r1, c1 = clicked_obj.bbox
+                patch = pred[r0 : r1 + 1, c0 : c1 + 1]
+                patch[patch == cb] = np.int8(scene_before.bg_color)
+            elif kind in ("MOVE", "SLIDE") and cb >= 0 and (-8 <= dy <= 8) and (-8 <= dx <= 8):
+                cand_objs = [o for o in scene_before.play_objects if o.color == cb]
+                if len(cand_objs) == 1:
+                    r0, c0, r1, c1 = cand_objs[0].bbox
+                    nr0, nc0 = r0 + dy, c0 + dx
+                    nr1, nc1 = r1 + dy, c1 + dx
+                    if 0 <= nr0 and nr1 < FRAME_H and 0 <= nc0 and nc1 < FRAME_W:
+                        src_patch = frame_before[r0 : r1 + 1, c0 : c1 + 1]
+                        mask = src_patch == cb
+                        pred[r0 : r1 + 1, c0 : c1 + 1][mask] = np.int8(scene_before.bg_color)
+                        pred[nr0 : nr1 + 1, nc0 : nc1 + 1][mask] = np.int8(cb)
+        return pred
+
     def export_summary(self) -> dict[str, Any]:
         return {
             "actor_color": self.actor_color,
