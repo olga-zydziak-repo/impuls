@@ -1,0 +1,2779 @@
+{
+  "schema": "ARC3_07_DEV_EVAL_V1",
+  "seed": 71,
+  "exam_arc3_runs_executed": 0,
+  "level1_parity_a1_vs_full": true,
+  "dynamic_1step_obj_acc_after_50": 0.765513,
+  "mean_mental_steps_per_real_action": 218.0213,
+  "max_wall_sec_per_game": 3.1786,
+  "nonempty_transfer_pkg_on_all_l1_wins": true,
+  "synth_moore_frame_acc": 0.971429,
+  "synth_moore_l23_action_ratio": 2.1538,
+  "full_omm_rsi_rhae": 0.018449,
+  "a1_omm_norsi_rhae": 0.018449,
+  "b1_novelty_probe_rhae": 0.523099,
+  "b0_centroid_rhae": 0.072769,
+  "variants": {
+    "B0_Centroid": {
+      "variant": "B0_Centroid",
+      "seed": 71,
+      "games_evaluated": 10,
+      "mean_rhae": 0.072769,
+      "total_levels_completed": 3,
+      "games_reaching_level2": 1,
+      "total_game_overs": 215,
+      "all_runs_count_eq_1": true,
+      "mean_wall_sec": 0.6263,
+      "max_wall_sec": 1.7066,
+      "dynamic_1step_obj_acc_after_50_micro": 0.0,
+      "dynamic_1step_obj_acc_after_50_macro": 0.0,
+      "dynamic_1step_counts_after_50": [
+        0,
+        0
+      ],
+      "mean_mental_steps_per_real_action": 0.0,
+      "nonempty_transfer_pkg_on_all_l1_wins": false,
+      "per_episode": [
+        {
+          "episode_idx": 0,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 16,
+          "game_overs": 16,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 0.3181,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "B0_Centroid",
+            "dynamic_1step_obj_acc_after_50": 0.0,
+            "mean_mental_steps_per_real_action": 0.0
+          }
+        },
+        {
+          "episode_idx": 1,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 14,
+          "game_overs": 14,
+          "levels_completed": 1,
+          "win_levels": 6,
+          "level_actions": [
+            618,
+            882,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.037716,
+          "wall_sec": 0.3196,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "B0_Centroid",
+            "dynamic_1step_obj_acc_after_50": 0.0,
+            "mean_mental_steps_per_real_action": 0.0
+          }
+        },
+        {
+          "episode_idx": 2,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 11,
+          "game_overs": 11,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 0.5915,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "B0_Centroid",
+            "dynamic_1step_obj_acc_after_50": 0.0,
+            "mean_mental_steps_per_real_action": 0.0
+          }
+        },
+        {
+          "episode_idx": 3,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 6,
+          "game_overs": 6,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 0.5692,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "B0_Centroid",
+            "dynamic_1step_obj_acc_after_50": 0.0,
+            "mean_mental_steps_per_real_action": 0.0
+          }
+        },
+        {
+          "episode_idx": 4,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 15,
+          "game_overs": 15,
+          "levels_completed": 0,
+          "win_levels": 10,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 0.6092,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "B0_Centroid",
+            "dynamic_1step_obj_acc_after_50": 0.0,
+            "mean_mental_steps_per_real_action": 0.0
+          }
+        },
+        {
+          "episode_idx": 5,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 81,
+          "game_overs": 81,
+          "levels_completed": 2,
+          "win_levels": 6,
+          "level_actions": [
+            59,
+            610,
+            831,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.68997,
+          "wall_sec": 1.7066,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "B0_Centroid",
+            "dynamic_1step_obj_acc_after_50": 0.0,
+            "mean_mental_steps_per_real_action": 0.0
+          }
+        },
+        {
+          "episode_idx": 6,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 14,
+          "game_overs": 14,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 0.1807,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "B0_Centroid",
+            "dynamic_1step_obj_acc_after_50": 0.0,
+            "mean_mental_steps_per_real_action": 0.0
+          }
+        },
+        {
+          "episode_idx": 7,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 29,
+          "game_overs": 29,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 0.606,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "B0_Centroid",
+            "dynamic_1step_obj_acc_after_50": 0.0,
+            "mean_mental_steps_per_real_action": 0.0
+          }
+        },
+        {
+          "episode_idx": 8,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 5,
+          "game_overs": 5,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 0.3855,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "B0_Centroid",
+            "dynamic_1step_obj_acc_after_50": 0.0,
+            "mean_mental_steps_per_real_action": 0.0
+          }
+        },
+        {
+          "episode_idx": 9,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 24,
+          "game_overs": 24,
+          "levels_completed": 0,
+          "win_levels": 7,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 0.977,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "B0_Centroid",
+            "dynamic_1step_obj_acc_after_50": 0.0,
+            "mean_mental_steps_per_real_action": 0.0
+          }
+        }
+      ]
+    },
+    "B1_NoveltyProbe": {
+      "variant": "B1_NoveltyProbe",
+      "seed": 71,
+      "games_evaluated": 10,
+      "mean_rhae": 0.523099,
+      "total_levels_completed": 2,
+      "games_reaching_level2": 0,
+      "total_game_overs": 133,
+      "all_runs_count_eq_1": true,
+      "mean_wall_sec": 1.3285,
+      "max_wall_sec": 2.8101,
+      "dynamic_1step_obj_acc_after_50_micro": 0.0,
+      "dynamic_1step_obj_acc_after_50_macro": 0.0,
+      "dynamic_1step_counts_after_50": [
+        0,
+        0
+      ],
+      "mean_mental_steps_per_real_action": 0.0,
+      "nonempty_transfer_pkg_on_all_l1_wins": false,
+      "per_episode": [
+        {
+          "episode_idx": 0,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 4,
+          "game_overs": 4,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 0.4517,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "B1_NoveltyProbe",
+            "effective_steps": 366,
+            "noops_count": 1130,
+            "unique_frames_seen": 343,
+            "dynamic_1step_obj_acc_after_50": 0.0,
+            "mean_mental_steps_per_real_action": 0.0
+          }
+        },
+        {
+          "episode_idx": 1,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 14,
+          "game_overs": 14,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 0.8544,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "B1_NoveltyProbe",
+            "effective_steps": 977,
+            "noops_count": 509,
+            "unique_frames_seen": 786,
+            "dynamic_1step_obj_acc_after_50": 0.0,
+            "mean_mental_steps_per_real_action": 0.0
+          }
+        },
+        {
+          "episode_idx": 2,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 12,
+          "game_overs": 12,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 1.7291,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "B1_NoveltyProbe",
+            "effective_steps": 879,
+            "noops_count": 609,
+            "unique_frames_seen": 594,
+            "dynamic_1step_obj_acc_after_50": 0.0,
+            "mean_mental_steps_per_real_action": 0.0
+          }
+        },
+        {
+          "episode_idx": 3,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 0,
+          "game_overs": 0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 0.5282,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "B1_NoveltyProbe",
+            "effective_steps": 0,
+            "noops_count": 1500,
+            "unique_frames_seen": 1,
+            "dynamic_1step_obj_acc_after_50": 0.0,
+            "mean_mental_steps_per_real_action": 0.0
+          }
+        },
+        {
+          "episode_idx": 4,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 0,
+          "game_overs": 0,
+          "levels_completed": 1,
+          "win_levels": 10,
+          "level_actions": [
+            63,
+            1437,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.46909,
+          "wall_sec": 1.9745,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "B1_NoveltyProbe",
+            "effective_steps": 736,
+            "noops_count": 701,
+            "unique_frames_seen": 358,
+            "dynamic_1step_obj_acc_after_50": 0.0,
+            "mean_mental_steps_per_real_action": 0.0
+          }
+        },
+        {
+          "episode_idx": 5,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 35,
+          "game_overs": 35,
+          "levels_completed": 1,
+          "win_levels": 6,
+          "level_actions": [
+            15,
+            1485,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 4.761905,
+          "wall_sec": 2.8101,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "B1_NoveltyProbe",
+            "effective_steps": 1450,
+            "noops_count": 0,
+            "unique_frames_seen": 1304,
+            "dynamic_1step_obj_acc_after_50": 0.0,
+            "mean_mental_steps_per_real_action": 0.0
+          }
+        },
+        {
+          "episode_idx": 6,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 14,
+          "game_overs": 14,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 1.0211,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "B1_NoveltyProbe",
+            "effective_steps": 1486,
+            "noops_count": 0,
+            "unique_frames_seen": 1396,
+            "dynamic_1step_obj_acc_after_50": 0.0,
+            "mean_mental_steps_per_real_action": 0.0
+          }
+        },
+        {
+          "episode_idx": 7,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 29,
+          "game_overs": 29,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 1.1298,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "B1_NoveltyProbe",
+            "effective_steps": 1471,
+            "noops_count": 0,
+            "unique_frames_seen": 694,
+            "dynamic_1step_obj_acc_after_50": 0.0,
+            "mean_mental_steps_per_real_action": 0.0
+          }
+        },
+        {
+          "episode_idx": 8,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 1,
+          "game_overs": 1,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 0.5943,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "B1_NoveltyProbe",
+            "effective_steps": 253,
+            "noops_count": 1246,
+            "unique_frames_seen": 202,
+            "dynamic_1step_obj_acc_after_50": 0.0,
+            "mean_mental_steps_per_real_action": 0.0
+          }
+        },
+        {
+          "episode_idx": 9,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 24,
+          "game_overs": 24,
+          "levels_completed": 0,
+          "win_levels": 7,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 2.1918,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "B1_NoveltyProbe",
+            "effective_steps": 1476,
+            "noops_count": 0,
+            "unique_frames_seen": 1170,
+            "dynamic_1step_obj_acc_after_50": 0.0,
+            "mean_mental_steps_per_real_action": 0.0
+          }
+        }
+      ]
+    },
+    "A1_OMM_NoRSI": {
+      "variant": "A1_OMM_NoRSI",
+      "seed": 71,
+      "games_evaluated": 10,
+      "mean_rhae": 0.018449,
+      "total_levels_completed": 3,
+      "games_reaching_level2": 0,
+      "total_game_overs": 184,
+      "all_runs_count_eq_1": true,
+      "mean_wall_sec": 2.153,
+      "max_wall_sec": 3.1928,
+      "dynamic_1step_obj_acc_after_50_micro": 0.785282,
+      "dynamic_1step_obj_acc_after_50_macro": 0.777752,
+      "dynamic_1step_counts_after_50": [
+        9476,
+        12067
+      ],
+      "mean_mental_steps_per_real_action": 220.5831,
+      "nonempty_transfer_pkg_on_all_l1_wins": false,
+      "per_episode": [
+        {
+          "episode_idx": 0,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 21,
+          "game_overs": 21,
+          "levels_completed": 1,
+          "win_levels": 8,
+          "level_actions": [
+            1413,
+            87,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.001425,
+          "wall_sec": 1.6849,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "A1_OMM_NoRSI",
+            "dynamic_1step_exact_after_50": 1116,
+            "dynamic_1step_total_after_50": 1400,
+            "dynamic_1step_obj_acc_after_50": 0.797143,
+            "synth_frame_pred_exact": 0,
+            "synth_frame_pred_total": 1379,
+            "synth_frame_pred_acc": 0.0,
+            "mental_steps_total": 492465,
+            "mean_mental_steps_per_real_action": 328.31,
+            "hidden_registers_promoted": 0,
+            "macros_promoted": 0,
+            "retracted_rules_count": 0,
+            "transfer_packages_count": 0,
+            "transfer_packages": [],
+            "final_model_summary": {
+              "actor_color": 0,
+              "action_deltas": {
+                "3": [
+                  0,
+                  -3
+                ],
+                "4": [
+                  0,
+                  3
+                ]
+              },
+              "wall_colors": [],
+              "pushable_colors": [
+                5,
+                10
+              ],
+              "click_rules_count": 10,
+              "responsive_click_colors": [],
+              "noop_click_colors": [],
+              "hidden_registers": [],
+              "win_hypotheses": [],
+              "retracted_rules_count": 0
+            },
+            "final_hazards_summary": {
+              "hazard_contact_colors": [],
+              "hazard_click_colors": [],
+              "hud_exhaustion_observed": true,
+              "game_over_count": 1
+            }
+          }
+        },
+        {
+          "episode_idx": 1,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 14,
+          "game_overs": 14,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 1.0166,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "A1_OMM_NoRSI",
+            "dynamic_1step_exact_after_50": 827,
+            "dynamic_1step_total_after_50": 920,
+            "dynamic_1step_obj_acc_after_50": 0.898913,
+            "synth_frame_pred_exact": 0,
+            "synth_frame_pred_total": 0,
+            "synth_frame_pred_acc": 0.0,
+            "mental_steps_total": 109574,
+            "mean_mental_steps_per_real_action": 73.0493,
+            "hidden_registers_promoted": 0,
+            "macros_promoted": 0,
+            "retracted_rules_count": 0,
+            "transfer_packages_count": 0,
+            "transfer_packages": [],
+            "final_model_summary": {
+              "actor_color": null,
+              "action_deltas": {},
+              "wall_colors": [],
+              "pushable_colors": [],
+              "click_rules_count": 31,
+              "responsive_click_colors": [
+                0,
+                2,
+                3,
+                4,
+                5,
+                15
+              ],
+              "noop_click_colors": [],
+              "hidden_registers": [],
+              "win_hypotheses": [],
+              "retracted_rules_count": 0
+            },
+            "final_hazards_summary": {
+              "hazard_contact_colors": [],
+              "hazard_click_colors": [],
+              "hud_exhaustion_observed": true,
+              "game_over_count": 14
+            }
+          }
+        },
+        {
+          "episode_idx": 2,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 12,
+          "game_overs": 12,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 2.9323,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "A1_OMM_NoRSI",
+            "dynamic_1step_exact_after_50": 1134,
+            "dynamic_1step_total_after_50": 1196,
+            "dynamic_1step_obj_acc_after_50": 0.948161,
+            "synth_frame_pred_exact": 664,
+            "synth_frame_pred_total": 1328,
+            "synth_frame_pred_acc": 0.5,
+            "mental_steps_total": 484555,
+            "mean_mental_steps_per_real_action": 323.0367,
+            "hidden_registers_promoted": 0,
+            "macros_promoted": 0,
+            "retracted_rules_count": 0,
+            "transfer_packages_count": 0,
+            "transfer_packages": [],
+            "final_model_summary": {
+              "actor_color": 14,
+              "action_deltas": {
+                "1": [
+                  -2,
+                  0
+                ],
+                "2": [
+                  2,
+                  0
+                ],
+                "3": [
+                  0,
+                  -2
+                ],
+                "4": [
+                  0,
+                  2
+                ]
+              },
+              "wall_colors": [
+                4
+              ],
+              "pushable_colors": [],
+              "click_rules_count": 29,
+              "responsive_click_colors": [
+                0,
+                3,
+                4,
+                5,
+                8,
+                9,
+                14
+              ],
+              "noop_click_colors": [],
+              "hidden_registers": [],
+              "win_hypotheses": [],
+              "retracted_rules_count": 0
+            },
+            "final_hazards_summary": {
+              "hazard_contact_colors": [],
+              "hazard_click_colors": [],
+              "hud_exhaustion_observed": true,
+              "game_over_count": 12
+            }
+          }
+        },
+        {
+          "episode_idx": 3,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 39,
+          "game_overs": 39,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 3.1928,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "A1_OMM_NoRSI",
+            "dynamic_1step_exact_after_50": 1220,
+            "dynamic_1step_total_after_50": 1259,
+            "dynamic_1step_obj_acc_after_50": 0.969023,
+            "synth_frame_pred_exact": 0,
+            "synth_frame_pred_total": 0,
+            "synth_frame_pred_acc": 0.0,
+            "mental_steps_total": 214816,
+            "mean_mental_steps_per_real_action": 143.2107,
+            "hidden_registers_promoted": 0,
+            "macros_promoted": 0,
+            "retracted_rules_count": 0,
+            "transfer_packages_count": 0,
+            "transfer_packages": [],
+            "final_model_summary": {
+              "actor_color": null,
+              "action_deltas": {},
+              "wall_colors": [],
+              "pushable_colors": [],
+              "click_rules_count": 24,
+              "responsive_click_colors": [
+                8,
+                9
+              ],
+              "noop_click_colors": [
+                0,
+                2,
+                4,
+                11,
+                12
+              ],
+              "hidden_registers": [],
+              "win_hypotheses": [],
+              "retracted_rules_count": 0
+            },
+            "final_hazards_summary": {
+              "hazard_contact_colors": [],
+              "hazard_click_colors": [],
+              "hud_exhaustion_observed": true,
+              "game_over_count": 39
+            }
+          }
+        },
+        {
+          "episode_idx": 4,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 3,
+          "game_overs": 3,
+          "levels_completed": 1,
+          "win_levels": 10,
+          "level_actions": [
+            101,
+            1399,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.182513,
+          "wall_sec": 3.0474,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "A1_OMM_NoRSI",
+            "dynamic_1step_exact_after_50": 697,
+            "dynamic_1step_total_after_50": 1107,
+            "dynamic_1step_obj_acc_after_50": 0.62963,
+            "synth_frame_pred_exact": 79,
+            "synth_frame_pred_total": 782,
+            "synth_frame_pred_acc": 0.101023,
+            "mental_steps_total": 254822,
+            "mean_mental_steps_per_real_action": 169.8813,
+            "hidden_registers_promoted": 0,
+            "macros_promoted": 0,
+            "retracted_rules_count": 0,
+            "transfer_packages_count": 0,
+            "transfer_packages": [],
+            "final_model_summary": {
+              "actor_color": 11,
+              "action_deltas": {
+                "1": [
+                  -1,
+                  0
+                ],
+                "2": [
+                  1,
+                  0
+                ],
+                "3": [
+                  0,
+                  -1
+                ],
+                "4": [
+                  0,
+                  1
+                ]
+              },
+              "wall_colors": [],
+              "pushable_colors": [],
+              "click_rules_count": 22,
+              "responsive_click_colors": [
+                0,
+                1,
+                2,
+                3,
+                5,
+                9,
+                10,
+                14,
+                15
+              ],
+              "noop_click_colors": [],
+              "hidden_registers": [],
+              "win_hypotheses": [],
+              "retracted_rules_count": 0
+            },
+            "final_hazards_summary": {
+              "hazard_contact_colors": [],
+              "hazard_click_colors": [],
+              "hud_exhaustion_observed": true,
+              "game_over_count": 2
+            }
+          }
+        },
+        {
+          "episode_idx": 5,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 24,
+          "game_overs": 24,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 2.2127,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "A1_OMM_NoRSI",
+            "dynamic_1step_exact_after_50": 1306,
+            "dynamic_1step_total_after_50": 1427,
+            "dynamic_1step_obj_acc_after_50": 0.915207,
+            "synth_frame_pred_exact": 0,
+            "synth_frame_pred_total": 0,
+            "synth_frame_pred_acc": 0.0,
+            "mental_steps_total": 262652,
+            "mean_mental_steps_per_real_action": 175.1013,
+            "hidden_registers_promoted": 0,
+            "macros_promoted": 0,
+            "retracted_rules_count": 0,
+            "transfer_packages_count": 0,
+            "transfer_packages": [],
+            "final_model_summary": {
+              "actor_color": null,
+              "action_deltas": {},
+              "wall_colors": [],
+              "pushable_colors": [],
+              "click_rules_count": 17,
+              "responsive_click_colors": [
+                3,
+                5,
+                15
+              ],
+              "noop_click_colors": [],
+              "hidden_registers": [],
+              "win_hypotheses": [],
+              "retracted_rules_count": 0
+            },
+            "final_hazards_summary": {
+              "hazard_contact_colors": [],
+              "hazard_click_colors": [],
+              "hud_exhaustion_observed": true,
+              "game_over_count": 24
+            }
+          }
+        },
+        {
+          "episode_idx": 6,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 14,
+          "game_overs": 14,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 0.8417,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "A1_OMM_NoRSI",
+            "dynamic_1step_exact_after_50": 714,
+            "dynamic_1step_total_after_50": 976,
+            "dynamic_1step_obj_acc_after_50": 0.731557,
+            "synth_frame_pred_exact": 474,
+            "synth_frame_pred_total": 1482,
+            "synth_frame_pred_acc": 0.319838,
+            "mental_steps_total": 457827,
+            "mean_mental_steps_per_real_action": 305.218,
+            "hidden_registers_promoted": 0,
+            "macros_promoted": 0,
+            "retracted_rules_count": 0,
+            "transfer_packages_count": 0,
+            "transfer_packages": [],
+            "final_model_summary": {
+              "actor_color": 9,
+              "action_deltas": {
+                "1": [
+                  -3,
+                  0
+                ],
+                "2": [
+                  3,
+                  0
+                ],
+                "3": [
+                  0,
+                  -3
+                ],
+                "4": [
+                  0,
+                  3
+                ]
+              },
+              "wall_colors": [
+                5
+              ],
+              "pushable_colors": [
+                0
+              ],
+              "click_rules_count": 0,
+              "responsive_click_colors": [],
+              "noop_click_colors": [],
+              "hidden_registers": [],
+              "win_hypotheses": [],
+              "retracted_rules_count": 0
+            },
+            "final_hazards_summary": {
+              "hazard_contact_colors": [],
+              "hazard_click_colors": [],
+              "hud_exhaustion_observed": true,
+              "game_over_count": 14
+            }
+          }
+        },
+        {
+          "episode_idx": 7,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 27,
+          "game_overs": 27,
+          "levels_completed": 1,
+          "win_levels": 8,
+          "level_actions": [
+            1423,
+            77,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.000549,
+          "wall_sec": 1.7627,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "A1_OMM_NoRSI",
+            "dynamic_1step_exact_after_50": 964,
+            "dynamic_1step_total_after_50": 1417,
+            "dynamic_1step_obj_acc_after_50": 0.680311,
+            "synth_frame_pred_exact": 0,
+            "synth_frame_pred_total": 0,
+            "synth_frame_pred_acc": 0.0,
+            "mental_steps_total": 230077,
+            "mean_mental_steps_per_real_action": 153.3847,
+            "hidden_registers_promoted": 0,
+            "macros_promoted": 0,
+            "retracted_rules_count": 0,
+            "transfer_packages_count": 0,
+            "transfer_packages": [],
+            "final_model_summary": {
+              "actor_color": null,
+              "action_deltas": {},
+              "wall_colors": [],
+              "pushable_colors": [],
+              "click_rules_count": 4,
+              "responsive_click_colors": [
+                10
+              ],
+              "noop_click_colors": [],
+              "hidden_registers": [],
+              "win_hypotheses": [],
+              "retracted_rules_count": 0
+            },
+            "final_hazards_summary": {
+              "hazard_contact_colors": [],
+              "hazard_click_colors": [],
+              "hud_exhaustion_observed": false,
+              "game_over_count": 0
+            }
+          }
+        },
+        {
+          "episode_idx": 8,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 6,
+          "game_overs": 6,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 2.2238,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "A1_OMM_NoRSI",
+            "dynamic_1step_exact_after_50": 432,
+            "dynamic_1step_total_after_50": 938,
+            "dynamic_1step_obj_acc_after_50": 0.460554,
+            "synth_frame_pred_exact": 390,
+            "synth_frame_pred_total": 945,
+            "synth_frame_pred_acc": 0.412698,
+            "mental_steps_total": 619148,
+            "mean_mental_steps_per_real_action": 412.7653,
+            "hidden_registers_promoted": 0,
+            "macros_promoted": 0,
+            "retracted_rules_count": 0,
+            "transfer_packages_count": 0,
+            "transfer_packages": [],
+            "final_model_summary": {
+              "actor_color": 1,
+              "action_deltas": {
+                "1": [
+                  -6,
+                  0
+                ],
+                "2": [
+                  6,
+                  0
+                ],
+                "3": [
+                  0,
+                  -1
+                ]
+              },
+              "wall_colors": [
+                4,
+                5
+              ],
+              "pushable_colors": [
+                0,
+                1,
+                2,
+                3,
+                6,
+                14
+              ],
+              "click_rules_count": 21,
+              "responsive_click_colors": [],
+              "noop_click_colors": [
+                2,
+                3,
+                6,
+                8,
+                9
+              ],
+              "hidden_registers": [],
+              "win_hypotheses": [],
+              "retracted_rules_count": 0
+            },
+            "final_hazards_summary": {
+              "hazard_contact_colors": [],
+              "hazard_click_colors": [],
+              "hud_exhaustion_observed": true,
+              "game_over_count": 6
+            }
+          }
+        },
+        {
+          "episode_idx": 9,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 24,
+          "game_overs": 24,
+          "levels_completed": 0,
+          "win_levels": 7,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 2.6155,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "A1_OMM_NoRSI",
+            "dynamic_1step_exact_after_50": 1066,
+            "dynamic_1step_total_after_50": 1427,
+            "dynamic_1step_obj_acc_after_50": 0.747022,
+            "synth_frame_pred_exact": 0,
+            "synth_frame_pred_total": 0,
+            "synth_frame_pred_acc": 0.0,
+            "mental_steps_total": 182811,
+            "mean_mental_steps_per_real_action": 121.874,
+            "hidden_registers_promoted": 0,
+            "macros_promoted": 0,
+            "retracted_rules_count": 0,
+            "transfer_packages_count": 0,
+            "transfer_packages": [],
+            "final_model_summary": {
+              "actor_color": null,
+              "action_deltas": {},
+              "wall_colors": [],
+              "pushable_colors": [],
+              "click_rules_count": 22,
+              "responsive_click_colors": [
+                3,
+                4,
+                5,
+                9
+              ],
+              "noop_click_colors": [],
+              "hidden_registers": [],
+              "win_hypotheses": [],
+              "retracted_rules_count": 0
+            },
+            "final_hazards_summary": {
+              "hazard_contact_colors": [],
+              "hazard_click_colors": [
+                9
+              ],
+              "hud_exhaustion_observed": true,
+              "game_over_count": 24
+            }
+          }
+        }
+      ]
+    },
+    "Full_OMM_RSI": {
+      "variant": "Full_OMM_RSI",
+      "seed": 71,
+      "games_evaluated": 10,
+      "mean_rhae": 0.018449,
+      "total_levels_completed": 3,
+      "games_reaching_level2": 0,
+      "total_game_overs": 183,
+      "all_runs_count_eq_1": true,
+      "mean_wall_sec": 2.1213,
+      "max_wall_sec": 3.1786,
+      "dynamic_1step_obj_acc_after_50_micro": 0.765513,
+      "dynamic_1step_obj_acc_after_50_macro": 0.742706,
+      "dynamic_1step_counts_after_50": [
+        8932,
+        11668
+      ],
+      "mean_mental_steps_per_real_action": 218.0213,
+      "nonempty_transfer_pkg_on_all_l1_wins": true,
+      "per_episode": [
+        {
+          "episode_idx": 0,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 21,
+          "game_overs": 21,
+          "levels_completed": 1,
+          "win_levels": 8,
+          "level_actions": [
+            1413,
+            87,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.001425,
+          "wall_sec": 1.7008,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "Full_OMM_RSI",
+            "dynamic_1step_exact_after_50": 1063,
+            "dynamic_1step_total_after_50": 1391,
+            "dynamic_1step_obj_acc_after_50": 0.764198,
+            "synth_frame_pred_exact": 13,
+            "synth_frame_pred_total": 1405,
+            "synth_frame_pred_acc": 0.009253,
+            "mental_steps_total": 483753,
+            "mean_mental_steps_per_real_action": 322.502,
+            "hidden_registers_promoted": 0,
+            "macros_promoted": 1,
+            "retracted_rules_count": 63,
+            "transfer_packages_count": 1,
+            "transfer_packages": [
+              {
+                "source_level": 1,
+                "step_provenance": [
+                  0,
+                  1413
+                ],
+                "level_actions": 1413,
+                "M_l": {
+                  "actor_color": 0,
+                  "action_deltas": {
+                    "1": [
+                      -3,
+                      0
+                    ],
+                    "2": [
+                      3,
+                      0
+                    ],
+                    "3": [
+                      0,
+                      -3
+                    ],
+                    "4": [
+                      0,
+                      3
+                    ]
+                  },
+                  "wall_colors": [
+                    9
+                  ],
+                  "pushable_colors": [
+                    4,
+                    5,
+                    10,
+                    11
+                  ],
+                  "click_rules_count": 17,
+                  "responsive_click_colors": [],
+                  "noop_click_colors": [
+                    4,
+                    5,
+                    10,
+                    11
+                  ],
+                  "hidden_registers": [],
+                  "win_hypotheses": [
+                    {
+                      "kind": "CONTACT_GOAL",
+                      "target_color": 9,
+                      "requires_trigger_color": null,
+                      "candidate_prereq_colors": [
+                        0
+                      ],
+                      "confidence": 0.85
+                    }
+                  ],
+                  "retracted_rules_count": 0
+                },
+                "Phi_LOSE": {
+                  "hazard_contact_colors": [],
+                  "hazard_click_colors": [],
+                  "hud_exhaustion_observed": true,
+                  "game_over_count": 20
+                },
+                "Phi_WIN": [
+                  {
+                    "kind": "CONTACT_GOAL",
+                    "target_color": 9,
+                    "requires_trigger_color": null,
+                    "confidence": 0.85
+                  }
+                ],
+                "H_l": [
+                  {
+                    "name": "NAV_GOAL(9)",
+                    "kind": "NAV_TO_GOAL",
+                    "trigger_color": null,
+                    "goal_color": 9,
+                    "godel_mdl_gain_bits": 1.584963,
+                    "provenance_steps": [
+                      0,
+                      1413
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final_model_summary": {
+              "actor_color": 0,
+              "action_deltas": {
+                "1": [
+                  -3,
+                  0
+                ],
+                "2": [
+                  3,
+                  0
+                ],
+                "3": [
+                  0,
+                  -3
+                ],
+                "4": [
+                  0,
+                  3
+                ]
+              },
+              "wall_colors": [
+                9
+              ],
+              "pushable_colors": [
+                4,
+                5,
+                10,
+                11
+              ],
+              "click_rules_count": 17,
+              "responsive_click_colors": [],
+              "noop_click_colors": [
+                4,
+                5,
+                10,
+                11
+              ],
+              "hidden_registers": [],
+              "win_hypotheses": [
+                {
+                  "kind": "CONTACT_GOAL",
+                  "target_color": 9,
+                  "requires_trigger_color": null,
+                  "candidate_prereq_colors": [
+                    0
+                  ],
+                  "confidence": 0.85
+                }
+              ],
+              "retracted_rules_count": 63
+            },
+            "final_hazards_summary": {
+              "hazard_contact_colors": [],
+              "hazard_click_colors": [],
+              "hud_exhaustion_observed": true,
+              "game_over_count": 21
+            }
+          }
+        },
+        {
+          "episode_idx": 1,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 14,
+          "game_overs": 14,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 1.033,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "Full_OMM_RSI",
+            "dynamic_1step_exact_after_50": 827,
+            "dynamic_1step_total_after_50": 920,
+            "dynamic_1step_obj_acc_after_50": 0.898913,
+            "synth_frame_pred_exact": 0,
+            "synth_frame_pred_total": 0,
+            "synth_frame_pred_acc": 0.0,
+            "mental_steps_total": 109574,
+            "mean_mental_steps_per_real_action": 73.0493,
+            "hidden_registers_promoted": 0,
+            "macros_promoted": 0,
+            "retracted_rules_count": 0,
+            "transfer_packages_count": 0,
+            "transfer_packages": [],
+            "final_model_summary": {
+              "actor_color": null,
+              "action_deltas": {},
+              "wall_colors": [],
+              "pushable_colors": [],
+              "click_rules_count": 31,
+              "responsive_click_colors": [
+                0,
+                2,
+                3,
+                4,
+                5,
+                15
+              ],
+              "noop_click_colors": [],
+              "hidden_registers": [],
+              "win_hypotheses": [],
+              "retracted_rules_count": 0
+            },
+            "final_hazards_summary": {
+              "hazard_contact_colors": [],
+              "hazard_click_colors": [],
+              "hud_exhaustion_observed": true,
+              "game_over_count": 14
+            }
+          }
+        },
+        {
+          "episode_idx": 2,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 12,
+          "game_overs": 12,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 2.8735,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "Full_OMM_RSI",
+            "dynamic_1step_exact_after_50": 1134,
+            "dynamic_1step_total_after_50": 1196,
+            "dynamic_1step_obj_acc_after_50": 0.948161,
+            "synth_frame_pred_exact": 664,
+            "synth_frame_pred_total": 1328,
+            "synth_frame_pred_acc": 0.5,
+            "mental_steps_total": 484555,
+            "mean_mental_steps_per_real_action": 323.0367,
+            "hidden_registers_promoted": 0,
+            "macros_promoted": 0,
+            "retracted_rules_count": 0,
+            "transfer_packages_count": 0,
+            "transfer_packages": [],
+            "final_model_summary": {
+              "actor_color": 14,
+              "action_deltas": {
+                "1": [
+                  -2,
+                  0
+                ],
+                "2": [
+                  2,
+                  0
+                ],
+                "3": [
+                  0,
+                  -2
+                ],
+                "4": [
+                  0,
+                  2
+                ]
+              },
+              "wall_colors": [
+                4
+              ],
+              "pushable_colors": [],
+              "click_rules_count": 29,
+              "responsive_click_colors": [
+                0,
+                3,
+                4,
+                5,
+                8,
+                9,
+                14
+              ],
+              "noop_click_colors": [],
+              "hidden_registers": [],
+              "win_hypotheses": [],
+              "retracted_rules_count": 0
+            },
+            "final_hazards_summary": {
+              "hazard_contact_colors": [],
+              "hazard_click_colors": [],
+              "hud_exhaustion_observed": true,
+              "game_over_count": 12
+            }
+          }
+        },
+        {
+          "episode_idx": 3,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 39,
+          "game_overs": 39,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 3.1786,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "Full_OMM_RSI",
+            "dynamic_1step_exact_after_50": 1220,
+            "dynamic_1step_total_after_50": 1259,
+            "dynamic_1step_obj_acc_after_50": 0.969023,
+            "synth_frame_pred_exact": 0,
+            "synth_frame_pred_total": 0,
+            "synth_frame_pred_acc": 0.0,
+            "mental_steps_total": 214816,
+            "mean_mental_steps_per_real_action": 143.2107,
+            "hidden_registers_promoted": 0,
+            "macros_promoted": 0,
+            "retracted_rules_count": 0,
+            "transfer_packages_count": 0,
+            "transfer_packages": [],
+            "final_model_summary": {
+              "actor_color": null,
+              "action_deltas": {},
+              "wall_colors": [],
+              "pushable_colors": [],
+              "click_rules_count": 24,
+              "responsive_click_colors": [
+                8,
+                9
+              ],
+              "noop_click_colors": [
+                0,
+                2,
+                4,
+                11,
+                12
+              ],
+              "hidden_registers": [],
+              "win_hypotheses": [],
+              "retracted_rules_count": 0
+            },
+            "final_hazards_summary": {
+              "hazard_contact_colors": [],
+              "hazard_click_colors": [],
+              "hud_exhaustion_observed": true,
+              "game_over_count": 39
+            }
+          }
+        },
+        {
+          "episode_idx": 4,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 2,
+          "game_overs": 2,
+          "levels_completed": 1,
+          "win_levels": 10,
+          "level_actions": [
+            101,
+            1399,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.182513,
+          "wall_sec": 2.7498,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "Full_OMM_RSI",
+            "dynamic_1step_exact_after_50": 242,
+            "dynamic_1step_total_after_50": 717,
+            "dynamic_1step_obj_acc_after_50": 0.337517,
+            "synth_frame_pred_exact": 26,
+            "synth_frame_pred_total": 109,
+            "synth_frame_pred_acc": 0.238532,
+            "mental_steps_total": 229140,
+            "mean_mental_steps_per_real_action": 152.76,
+            "hidden_registers_promoted": 0,
+            "macros_promoted": 1,
+            "retracted_rules_count": 42,
+            "transfer_packages_count": 1,
+            "transfer_packages": [
+              {
+                "source_level": 1,
+                "step_provenance": [
+                  0,
+                  101
+                ],
+                "level_actions": 101,
+                "M_l": {
+                  "actor_color": null,
+                  "action_deltas": {},
+                  "wall_colors": [],
+                  "pushable_colors": [],
+                  "click_rules_count": 10,
+                  "responsive_click_colors": [
+                    1,
+                    5,
+                    9,
+                    10
+                  ],
+                  "noop_click_colors": [],
+                  "hidden_registers": [],
+                  "win_hypotheses": [
+                    {
+                      "kind": "CLICK_TARGET",
+                      "target_color": 1,
+                      "requires_trigger_color": null,
+                      "candidate_prereq_colors": [],
+                      "confidence": 0.7
+                    }
+                  ],
+                  "retracted_rules_count": 0
+                },
+                "Phi_LOSE": {
+                  "hazard_contact_colors": [],
+                  "hazard_click_colors": [],
+                  "hud_exhaustion_observed": true,
+                  "game_over_count": 1
+                },
+                "Phi_WIN": [
+                  {
+                    "kind": "CLICK_TARGET",
+                    "target_color": 1,
+                    "requires_trigger_color": null,
+                    "confidence": 0.7
+                  }
+                ],
+                "H_l": [
+                  {
+                    "name": "CLICK_GOAL(1)",
+                    "kind": "CLICK_CLASS_GOAL",
+                    "trigger_color": null,
+                    "goal_color": 1,
+                    "godel_mdl_gain_bits": 1.613817,
+                    "provenance_steps": [
+                      0,
+                      101
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final_model_summary": {
+              "actor_color": 11,
+              "action_deltas": {
+                "3": [
+                  0,
+                  -1
+                ],
+                "4": [
+                  0,
+                  1
+                ]
+              },
+              "wall_colors": [],
+              "pushable_colors": [],
+              "click_rules_count": 16,
+              "responsive_click_colors": [
+                0,
+                1,
+                2,
+                5,
+                9,
+                10,
+                14,
+                15
+              ],
+              "noop_click_colors": [
+                11,
+                12
+              ],
+              "hidden_registers": [],
+              "win_hypotheses": [
+                {
+                  "kind": "CLICK_TARGET",
+                  "target_color": 1,
+                  "requires_trigger_color": null,
+                  "candidate_prereq_colors": [],
+                  "confidence": 0.7
+                }
+              ],
+              "retracted_rules_count": 42
+            },
+            "final_hazards_summary": {
+              "hazard_contact_colors": [],
+              "hazard_click_colors": [],
+              "hud_exhaustion_observed": true,
+              "game_over_count": 2
+            }
+          }
+        },
+        {
+          "episode_idx": 5,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 24,
+          "game_overs": 24,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 2.1846,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "Full_OMM_RSI",
+            "dynamic_1step_exact_after_50": 1306,
+            "dynamic_1step_total_after_50": 1427,
+            "dynamic_1step_obj_acc_after_50": 0.915207,
+            "synth_frame_pred_exact": 0,
+            "synth_frame_pred_total": 0,
+            "synth_frame_pred_acc": 0.0,
+            "mental_steps_total": 262652,
+            "mean_mental_steps_per_real_action": 175.1013,
+            "hidden_registers_promoted": 0,
+            "macros_promoted": 0,
+            "retracted_rules_count": 0,
+            "transfer_packages_count": 0,
+            "transfer_packages": [],
+            "final_model_summary": {
+              "actor_color": null,
+              "action_deltas": {},
+              "wall_colors": [],
+              "pushable_colors": [],
+              "click_rules_count": 17,
+              "responsive_click_colors": [
+                3,
+                5,
+                15
+              ],
+              "noop_click_colors": [],
+              "hidden_registers": [],
+              "win_hypotheses": [],
+              "retracted_rules_count": 0
+            },
+            "final_hazards_summary": {
+              "hazard_contact_colors": [],
+              "hazard_click_colors": [],
+              "hud_exhaustion_observed": true,
+              "game_over_count": 24
+            }
+          }
+        },
+        {
+          "episode_idx": 6,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 14,
+          "game_overs": 14,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 0.8555,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "Full_OMM_RSI",
+            "dynamic_1step_exact_after_50": 714,
+            "dynamic_1step_total_after_50": 976,
+            "dynamic_1step_obj_acc_after_50": 0.731557,
+            "synth_frame_pred_exact": 474,
+            "synth_frame_pred_total": 1482,
+            "synth_frame_pred_acc": 0.319838,
+            "mental_steps_total": 457827,
+            "mean_mental_steps_per_real_action": 305.218,
+            "hidden_registers_promoted": 0,
+            "macros_promoted": 0,
+            "retracted_rules_count": 0,
+            "transfer_packages_count": 0,
+            "transfer_packages": [],
+            "final_model_summary": {
+              "actor_color": 9,
+              "action_deltas": {
+                "1": [
+                  -3,
+                  0
+                ],
+                "2": [
+                  3,
+                  0
+                ],
+                "3": [
+                  0,
+                  -3
+                ],
+                "4": [
+                  0,
+                  3
+                ]
+              },
+              "wall_colors": [
+                5
+              ],
+              "pushable_colors": [
+                0
+              ],
+              "click_rules_count": 0,
+              "responsive_click_colors": [],
+              "noop_click_colors": [],
+              "hidden_registers": [],
+              "win_hypotheses": [],
+              "retracted_rules_count": 0
+            },
+            "final_hazards_summary": {
+              "hazard_contact_colors": [],
+              "hazard_click_colors": [],
+              "hud_exhaustion_observed": true,
+              "game_over_count": 14
+            }
+          }
+        },
+        {
+          "episode_idx": 7,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 27,
+          "game_overs": 27,
+          "levels_completed": 1,
+          "win_levels": 8,
+          "level_actions": [
+            1423,
+            77,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.000549,
+          "wall_sec": 1.7561,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "Full_OMM_RSI",
+            "dynamic_1step_exact_after_50": 928,
+            "dynamic_1step_total_after_50": 1417,
+            "dynamic_1step_obj_acc_after_50": 0.654905,
+            "synth_frame_pred_exact": 0,
+            "synth_frame_pred_total": 0,
+            "synth_frame_pred_acc": 0.0,
+            "mental_steps_total": 226043,
+            "mean_mental_steps_per_real_action": 150.6953,
+            "hidden_registers_promoted": 0,
+            "macros_promoted": 1,
+            "retracted_rules_count": 0,
+            "transfer_packages_count": 1,
+            "transfer_packages": [
+              {
+                "source_level": 1,
+                "step_provenance": [
+                  0,
+                  1423
+                ],
+                "level_actions": 1423,
+                "M_l": {
+                  "actor_color": null,
+                  "action_deltas": {},
+                  "wall_colors": [],
+                  "pushable_colors": [],
+                  "click_rules_count": 25,
+                  "responsive_click_colors": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    11,
+                    13,
+                    14
+                  ],
+                  "noop_click_colors": [],
+                  "hidden_registers": [],
+                  "win_hypotheses": [
+                    {
+                      "kind": "CLICK_TARGET",
+                      "target_color": 4,
+                      "requires_trigger_color": null,
+                      "candidate_prereq_colors": [],
+                      "confidence": 0.7
+                    },
+                    {
+                      "kind": "CLEAR_COLOR",
+                      "target_color": 13,
+                      "requires_trigger_color": null,
+                      "candidate_prereq_colors": [],
+                      "confidence": 0.6
+                    }
+                  ],
+                  "retracted_rules_count": 0
+                },
+                "Phi_LOSE": {
+                  "hazard_contact_colors": [],
+                  "hazard_click_colors": [],
+                  "hud_exhaustion_observed": true,
+                  "game_over_count": 27
+                },
+                "Phi_WIN": [
+                  {
+                    "kind": "CLICK_TARGET",
+                    "target_color": 4,
+                    "requires_trigger_color": null,
+                    "confidence": 0.7
+                  },
+                  {
+                    "kind": "CLEAR_COLOR",
+                    "target_color": 13,
+                    "requires_trigger_color": null,
+                    "confidence": 0.6
+                  }
+                ],
+                "H_l": [
+                  {
+                    "name": "CLICK_GOAL(4)",
+                    "kind": "CLICK_CLASS_GOAL",
+                    "trigger_color": null,
+                    "goal_color": 4,
+                    "godel_mdl_gain_bits": 1.585977,
+                    "provenance_steps": [
+                      0,
+                      1423
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final_model_summary": {
+              "actor_color": null,
+              "action_deltas": {},
+              "wall_colors": [],
+              "pushable_colors": [],
+              "click_rules_count": 25,
+              "responsive_click_colors": [
+                2,
+                3,
+                4,
+                5,
+                11,
+                13,
+                14
+              ],
+              "noop_click_colors": [],
+              "hidden_registers": [],
+              "win_hypotheses": [
+                {
+                  "kind": "CLICK_TARGET",
+                  "target_color": 4,
+                  "requires_trigger_color": null,
+                  "candidate_prereq_colors": [],
+                  "confidence": 0.7
+                },
+                {
+                  "kind": "CLEAR_COLOR",
+                  "target_color": 13,
+                  "requires_trigger_color": null,
+                  "candidate_prereq_colors": [],
+                  "confidence": 0.6
+                }
+              ],
+              "retracted_rules_count": 0
+            },
+            "final_hazards_summary": {
+              "hazard_contact_colors": [],
+              "hazard_click_colors": [],
+              "hud_exhaustion_observed": true,
+              "game_over_count": 27
+            }
+          }
+        },
+        {
+          "episode_idx": 8,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 6,
+          "game_overs": 6,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 2.2152,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "Full_OMM_RSI",
+            "dynamic_1step_exact_after_50": 432,
+            "dynamic_1step_total_after_50": 938,
+            "dynamic_1step_obj_acc_after_50": 0.460554,
+            "synth_frame_pred_exact": 390,
+            "synth_frame_pred_total": 945,
+            "synth_frame_pred_acc": 0.412698,
+            "mental_steps_total": 619148,
+            "mean_mental_steps_per_real_action": 412.7653,
+            "hidden_registers_promoted": 0,
+            "macros_promoted": 0,
+            "retracted_rules_count": 0,
+            "transfer_packages_count": 0,
+            "transfer_packages": [],
+            "final_model_summary": {
+              "actor_color": 1,
+              "action_deltas": {
+                "1": [
+                  -6,
+                  0
+                ],
+                "2": [
+                  6,
+                  0
+                ],
+                "3": [
+                  0,
+                  -1
+                ]
+              },
+              "wall_colors": [
+                4,
+                5
+              ],
+              "pushable_colors": [
+                0,
+                1,
+                2,
+                3,
+                6,
+                14
+              ],
+              "click_rules_count": 21,
+              "responsive_click_colors": [],
+              "noop_click_colors": [
+                2,
+                3,
+                6,
+                8,
+                9
+              ],
+              "hidden_registers": [],
+              "win_hypotheses": [],
+              "retracted_rules_count": 0
+            },
+            "final_hazards_summary": {
+              "hazard_contact_colors": [],
+              "hazard_click_colors": [],
+              "hud_exhaustion_observed": true,
+              "game_over_count": 6
+            }
+          }
+        },
+        {
+          "episode_idx": 9,
+          "actions_used": 1500,
+          "scorecard_actions": 1500,
+          "scorecard_runs_count": 1,
+          "resets_called": 24,
+          "game_overs": 24,
+          "levels_completed": 0,
+          "win_levels": 7,
+          "level_actions": [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhae_score": 0.0,
+          "wall_sec": 2.6662,
+          "terminated_by": "ACTION_BUDGET",
+          "diag": {
+            "policy": "Full_OMM_RSI",
+            "dynamic_1step_exact_after_50": 1066,
+            "dynamic_1step_total_after_50": 1427,
+            "dynamic_1step_obj_acc_after_50": 0.747022,
+            "synth_frame_pred_exact": 0,
+            "synth_frame_pred_total": 0,
+            "synth_frame_pred_acc": 0.0,
+            "mental_steps_total": 182811,
+            "mean_mental_steps_per_real_action": 121.874,
+            "hidden_registers_promoted": 0,
+            "macros_promoted": 0,
+            "retracted_rules_count": 0,
+            "transfer_packages_count": 0,
+            "transfer_packages": [],
+            "final_model_summary": {
+              "actor_color": null,
+              "action_deltas": {},
+              "wall_colors": [],
+              "pushable_colors": [],
+              "click_rules_count": 22,
+              "responsive_click_colors": [
+                3,
+                4,
+                5,
+                9
+              ],
+              "noop_click_colors": [],
+              "hidden_registers": [],
+              "win_hypotheses": [],
+              "retracted_rules_count": 0
+            },
+            "final_hazards_summary": {
+              "hazard_contact_colors": [],
+              "hazard_click_colors": [
+                9
+              ],
+              "hud_exhaustion_observed": true,
+              "game_over_count": 24
+            }
+          }
+        }
+      ]
+    },
+    "level1_parity_a1_vs_full": true
+  },
+  "synth_moore": {
+    "A1_OMM_NoRSI": {
+      "final_state": "WIN",
+      "levels_completed": 3,
+      "actions_used": 73,
+      "level_actions": [
+        17,
+        31,
+        25
+      ],
+      "levels_2_3_actions": 56,
+      "rhae_score": 26.44181,
+      "scorecard_runs_count": 1,
+      "wall_sec": 0.0692,
+      "diag": {
+        "policy": "A1_OMM_NoRSI",
+        "dynamic_1step_exact_after_50": 18,
+        "dynamic_1step_total_after_50": 22,
+        "dynamic_1step_obj_acc_after_50": 0.818182,
+        "synth_frame_pred_exact": 51,
+        "synth_frame_pred_total": 55,
+        "synth_frame_pred_acc": 0.927273,
+        "mental_steps_total": 2994,
+        "mean_mental_steps_per_real_action": 41.0137,
+        "hidden_registers_promoted": 0,
+        "macros_promoted": 0,
+        "retracted_rules_count": 0,
+        "transfer_packages_count": 0,
+        "transfer_packages": [],
+        "final_model_summary": {
+          "actor_color": null,
+          "action_deltas": {},
+          "wall_colors": [],
+          "pushable_colors": [],
+          "click_rules_count": 0,
+          "responsive_click_colors": [],
+          "noop_click_colors": [],
+          "hidden_registers": [],
+          "win_hypotheses": [],
+          "retracted_rules_count": 0
+        },
+        "final_hazards_summary": {
+          "hazard_contact_colors": [],
+          "hazard_click_colors": [],
+          "hud_exhaustion_observed": false,
+          "game_over_count": 0
+        }
+      }
+    },
+    "Full_OMM_RSI": {
+      "final_state": "WIN",
+      "levels_completed": 3,
+      "actions_used": 43,
+      "level_actions": [
+        17,
+        12,
+        14
+      ],
+      "levels_2_3_actions": 26,
+      "rhae_score": 89.100346,
+      "scorecard_runs_count": 1,
+      "wall_sec": 0.0331,
+      "diag": {
+        "policy": "Full_OMM_RSI",
+        "dynamic_1step_exact_after_50": 0,
+        "dynamic_1step_total_after_50": 0,
+        "dynamic_1step_obj_acc_after_50": 0.0,
+        "synth_frame_pred_exact": 34,
+        "synth_frame_pred_total": 35,
+        "synth_frame_pred_acc": 0.971429,
+        "mental_steps_total": 1525,
+        "mean_mental_steps_per_real_action": 35.4651,
+        "hidden_registers_promoted": 0,
+        "macros_promoted": 1,
+        "retracted_rules_count": 0,
+        "transfer_packages_count": 3,
+        "transfer_packages": [
+          {
+            "source_level": 1,
+            "step_provenance": [
+              0,
+              17
+            ],
+            "level_actions": 17,
+            "M_l": {
+              "actor_color": 2,
+              "action_deltas": {
+                "1": [
+                  -4,
+                  0
+                ],
+                "2": [
+                  4,
+                  0
+                ],
+                "3": [
+                  0,
+                  -4
+                ],
+                "4": [
+                  0,
+                  4
+                ]
+              },
+              "wall_colors": [],
+              "pushable_colors": [],
+              "click_rules_count": 0,
+              "responsive_click_colors": [],
+              "noop_click_colors": [],
+              "hidden_registers": [],
+              "win_hypotheses": [
+                {
+                  "kind": "CONTACT_GOAL",
+                  "target_color": 5,
+                  "requires_trigger_color": null,
+                  "candidate_prereq_colors": [
+                    3
+                  ],
+                  "confidence": 0.85
+                },
+                {
+                  "kind": "CLEAR_COLOR",
+                  "target_color": 5,
+                  "requires_trigger_color": null,
+                  "candidate_prereq_colors": [],
+                  "confidence": 0.6
+                }
+              ],
+              "retracted_rules_count": 0
+            },
+            "Phi_LOSE": {
+              "hazard_contact_colors": [
+                4
+              ],
+              "hazard_click_colors": [],
+              "hud_exhaustion_observed": false,
+              "game_over_count": 1
+            },
+            "Phi_WIN": [
+              {
+                "kind": "CONTACT_GOAL",
+                "target_color": 5,
+                "requires_trigger_color": null,
+                "confidence": 0.85
+              },
+              {
+                "kind": "CLEAR_COLOR",
+                "target_color": 5,
+                "requires_trigger_color": null,
+                "confidence": 0.6
+              }
+            ],
+            "H_l": [
+              {
+                "name": "NAV_GOAL(5)",
+                "kind": "NAV_TO_GOAL",
+                "trigger_color": null,
+                "goal_color": 5,
+                "godel_mdl_gain_bits": 1.765535,
+                "provenance_steps": [
+                  0,
+                  17
+                ]
+              }
+            ]
+          },
+          {
+            "source_level": 2,
+            "step_provenance": [
+              17,
+              29
+            ],
+            "level_actions": 12,
+            "M_l": {
+              "actor_color": 2,
+              "action_deltas": {
+                "1": [
+                  -4,
+                  0
+                ],
+                "2": [
+                  4,
+                  0
+                ],
+                "3": [
+                  0,
+                  -4
+                ],
+                "4": [
+                  0,
+                  4
+                ]
+              },
+              "wall_colors": [],
+              "pushable_colors": [],
+              "click_rules_count": 0,
+              "responsive_click_colors": [],
+              "noop_click_colors": [],
+              "hidden_registers": [],
+              "win_hypotheses": [
+                {
+                  "kind": "CONTACT_GOAL",
+                  "target_color": 5,
+                  "requires_trigger_color": null,
+                  "candidate_prereq_colors": [
+                    3
+                  ],
+                  "confidence": 0.85
+                },
+                {
+                  "kind": "CLEAR_COLOR",
+                  "target_color": 5,
+                  "requires_trigger_color": null,
+                  "candidate_prereq_colors": [],
+                  "confidence": 0.6
+                }
+              ],
+              "retracted_rules_count": 0
+            },
+            "Phi_LOSE": {
+              "hazard_contact_colors": [
+                4
+              ],
+              "hazard_click_colors": [],
+              "hud_exhaustion_observed": false,
+              "game_over_count": 1
+            },
+            "Phi_WIN": [
+              {
+                "kind": "CONTACT_GOAL",
+                "target_color": 5,
+                "requires_trigger_color": null,
+                "confidence": 0.85
+              },
+              {
+                "kind": "CLEAR_COLOR",
+                "target_color": 5,
+                "requires_trigger_color": null,
+                "confidence": 0.6
+              }
+            ],
+            "H_l": [
+              {
+                "name": "NAV_GOAL(5)",
+                "kind": "NAV_TO_GOAL",
+                "trigger_color": null,
+                "goal_color": 5,
+                "godel_mdl_gain_bits": 1.765535,
+                "provenance_steps": [
+                  0,
+                  17
+                ]
+              }
+            ]
+          },
+          {
+            "source_level": 3,
+            "step_provenance": [
+              29,
+              43
+            ],
+            "level_actions": 14,
+            "M_l": {
+              "actor_color": 2,
+              "action_deltas": {
+                "1": [
+                  -4,
+                  0
+                ],
+                "2": [
+                  4,
+                  0
+                ],
+                "3": [
+                  0,
+                  -4
+                ],
+                "4": [
+                  0,
+                  4
+                ]
+              },
+              "wall_colors": [],
+              "pushable_colors": [],
+              "click_rules_count": 0,
+              "responsive_click_colors": [],
+              "noop_click_colors": [],
+              "hidden_registers": [],
+              "win_hypotheses": [
+                {
+                  "kind": "CONTACT_GOAL",
+                  "target_color": 5,
+                  "requires_trigger_color": null,
+                  "candidate_prereq_colors": [
+                    3
+                  ],
+                  "confidence": 0.85
+                },
+                {
+                  "kind": "CLEAR_COLOR",
+                  "target_color": 5,
+                  "requires_trigger_color": null,
+                  "candidate_prereq_colors": [],
+                  "confidence": 0.6
+                }
+              ],
+              "retracted_rules_count": 0
+            },
+            "Phi_LOSE": {
+              "hazard_contact_colors": [
+                4
+              ],
+              "hazard_click_colors": [],
+              "hud_exhaustion_observed": false,
+              "game_over_count": 1
+            },
+            "Phi_WIN": [
+              {
+                "kind": "CONTACT_GOAL",
+                "target_color": 5,
+                "requires_trigger_color": null,
+                "confidence": 0.85
+              },
+              {
+                "kind": "CLEAR_COLOR",
+                "target_color": 5,
+                "requires_trigger_color": null,
+                "confidence": 0.6
+              }
+            ],
+            "H_l": [
+              {
+                "name": "NAV_GOAL(5)",
+                "kind": "NAV_TO_GOAL",
+                "trigger_color": null,
+                "goal_color": 5,
+                "godel_mdl_gain_bits": 1.765535,
+                "provenance_steps": [
+                  0,
+                  17
+                ]
+              }
+            ]
+          }
+        ],
+        "final_model_summary": {
+          "actor_color": 2,
+          "action_deltas": {
+            "1": [
+              -4,
+              0
+            ],
+            "2": [
+              4,
+              0
+            ],
+            "3": [
+              0,
+              -4
+            ],
+            "4": [
+              0,
+              4
+            ]
+          },
+          "wall_colors": [],
+          "pushable_colors": [],
+          "click_rules_count": 0,
+          "responsive_click_colors": [],
+          "noop_click_colors": [],
+          "hidden_registers": [],
+          "win_hypotheses": [
+            {
+              "kind": "CONTACT_GOAL",
+              "target_color": 5,
+              "requires_trigger_color": null,
+              "candidate_prereq_colors": [
+                3
+              ],
+              "confidence": 0.85
+            },
+            {
+              "kind": "CLEAR_COLOR",
+              "target_color": 5,
+              "requires_trigger_color": null,
+              "candidate_prereq_colors": [],
+              "confidence": 0.6
+            }
+          ],
+          "retracted_rules_count": 0
+        },
+        "final_hazards_summary": {
+          "hazard_contact_colors": [
+            4
+          ],
+          "hazard_click_colors": [],
+          "hud_exhaustion_observed": false,
+          "game_over_count": 1
+        }
+      }
+    },
+    "level1_trajectory_identical": true,
+    "levels_2_3_action_ratio": 2.1538,
+    "full_synth_frame_acc": 0.971429
+  }
+}

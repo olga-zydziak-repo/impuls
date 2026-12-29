@@ -1,0 +1,579 @@
+==============================================================================
+AUDIT_SNAPSHOT_07_PRECONFIRM — NOGA_07_ARC3_OMM (PRE_07_ARC3_OMM v1.0)
+==============================================================================
+
+1. GIT STATUS & LOG (TOP 5)
+---------------------------
+## main...origin/main
+ M docs/legs/DZIENNIK_07_ARC3.md
+?? artifacts/AUDIT_SNAPSHOT_07_PRECONFIRM.txt
+?? artifacts/dev07_arc3_seed71.json
+?? artifacts/dev07_arc3_seed72.json
+?? inventor/arc3/
+?? scripts/run_noga07_dev.py
+?? tests/test_s1_noga07_arc3.py
+
+b20fbc2 NOGA_07 S0: ratify PRE_07_ARC3_OMM v1.0 and freeze S0 broker/judge instruments
+92a7fbe recon(noga07): complete RECON_07_ARC3 technical probe and ZWIAD_07 (offline vault isolated)
+bb9629a docs(noga06): close NOGA_06_HOOPS_RSI as TW-21 NIEROZSTRZYGNIETE + finding (based on f0e2ba8, exam05 untouched)
+f0e2ba8 feat(noga06): freeze S1..S5 H-OOPS implementation and dev06 artifacts (6.67% DEV06, gate STOP, exam05 untouched)
+e62b248 feat(noga06): complete S1..S5 H-OOPS development (108/108 tests, STOP before confirm, exam05 untouched)
+
+2. INVENTOR/ARC3/ FILE INVENTORY
+--------------------------------
+  - inventor/arc3/__init__.py: 409 bytes (16 lines)
+  - inventor/arc3/agent.py: 14844 bytes (332 lines)
+  - inventor/arc3/baseline_b1.py: 7015 bytes (160 lines)
+  - inventor/arc3/mdl_gates.py: 4119 bytes (120 lines)
+  - inventor/arc3/perception.py: 23929 bytes (614 lines)
+  - inventor/arc3/planner.py: 27932 bytes (634 lines)
+  - inventor/arc3/world_model.py: 42583 bytes (920 lines)
+
+3. AST GUARD, THREE FROZEN MANIFESTS & EXAM_ARC3 PHYSICAL ISOLATION
+-------------------------------------------------------------------
+AST Guard: {"ok": true, "s0_clean_absent": false, "files_scanned": 7, "violations": []}
+Manifests: {"ok": true, "errors": [], "prior_manifest_ok": true, "hoops06_manifest_ok": true, "manifest_07_checked": {"judges/arc3_07_splits.json": true, "judges/arc3_broker.py": true, "judges/arc3_synth_moore.py": true, "judges/judge_07_arc3.py": true, "tests/test_arc3_07_guards.py": true, "artifacts/s0_noga07_calibration.json": true}}
+Isolation: {"ok": true, "errors": [], "dev_count": 10, "exam_count": 15, "total_public_games": 25, "overlap_count": 0, "offline_dev_vault_count": 10, "exam_vault_exists": false, "exam_arc3_runs_executed": 0}
+.arc3_exam_vault exists: False
+exam_arc3_runs_executed: 0
+
+4. SYNTHETIC 3-LEVEL MOORE GAME (S0.2 / §5A — Full_OMM_RSI vs A1_OMM_NoRSI)
+---------------------------------------------------------------------------
+  A1_OMM_NoRSI: state=WIN, levels=3, actions=73 (per_level=[17, 31, 25], L2+L3=56), RHAE=26.44181, runs=1, frame_acc=0.927273, mental/real=41.0137
+  Full_OMM_RSI: state=WIN, levels=3, actions=43 (per_level=[17, 12, 14], L2+L3=26), RHAE=89.100346, runs=1, frame_acc=0.971429, mental/real=35.4651
+  level1_trajectory_identical: True
+  levels_2_3_action_ratio:     2.1538x (required >= 2.0x)
+  full_synth_frame_acc:        0.971429 (required >= 0.95)
+
+5. FULL 4-VARIANT LADDER ON DEV_ARC3 (10 GAMES, 1 500 ACTIONS/GAME, SEEDS 71 & 72)
+----------------------------------------------------------------------------------
+Variant            Seed       RHAE  Lvls  L2+    GO  DynAcc>50  Ment/Act   MaxSec  L1Par
+----------------------------------------------------------------------------------------
+B0_Centroid          71   0.072769     3    1   215     0.0000      0.00   1.7066      -
+B1_NoveltyProbe      71   0.523099     2    0   133     0.0000      0.00   2.8101      -
+A1_OMM_NoRSI         71   0.018449     3    0   184     0.7853    220.58   3.1928   True
+Full_OMM_RSI         71   0.018449     3    0   183     0.7655    218.02   3.1786   True
+B0_Centroid          72   0.506433     3    0   187     0.0000      0.00   1.9224      -
+B1_NoveltyProbe      72   0.001303     2    0   125     0.0000      0.00   2.5493      -
+A1_OMM_NoRSI         72   0.041496     4    0   177     0.7374    231.03   3.2716   True
+Full_OMM_RSI         72   0.041496     4    0   194     0.7663    265.14   3.9212   True
+
+6. SAMPLE TRANSFER PACKAGES (M_l, Phi_WIN, Phi_LOSE, H_l) — ANONYMOUS EPISODE_IDX ONLY
+--------------------------------------------------------------------------------------
+  [A] SynthMoore3LevelGame (Full_OMM_RSI transfer packages):
+[
+  {
+    "source_level": 1,
+    "step_provenance": [
+      0,
+      17
+    ],
+    "level_actions": 17,
+    "M_l": {
+      "actor_color": 2,
+      "action_deltas": {
+        "1": [
+          -4,
+          0
+        ],
+        "2": [
+          4,
+          0
+        ],
+        "3": [
+          0,
+          -4
+        ],
+        "4": [
+          0,
+          4
+        ]
+      },
+      "wall_colors": [],
+      "pushable_colors": [],
+      "click_rules_count": 0,
+      "responsive_click_colors": [],
+      "noop_click_colors": [],
+      "hidden_registers": [],
+      "win_hypotheses": [
+        {
+          "kind": "CONTACT_GOAL",
+          "target_color": 5,
+          "requires_trigger_color": null,
+          "candidate_prereq_colors": [
+            3
+          ],
+          "confidence": 0.85
+        },
+        {
+          "kind": "CLEAR_COLOR",
+          "target_color": 5,
+          "requires_trigger_color": null,
+          "candidate_prereq_colors": [],
+          "confidence": 0.6
+        }
+      ],
+      "retracted_rules_count": 0
+    },
+    "Phi_LOSE": {
+      "hazard_contact_colors": [
+        4
+      ],
+      "hazard_click_colors": [],
+      "hud_exhaustion_observed": false,
+      "game_over_count": 1
+    },
+    "Phi_WIN": [
+      {
+        "kind": "CONTACT_GOAL",
+        "target_color": 5,
+        "requires_trigger_color": null,
+        "confidence": 0.85
+      },
+      {
+        "kind": "CLEAR_COLOR",
+        "target_color": 5,
+        "requires_trigger_color": null,
+        "confidence": 0.6
+      }
+    ],
+    "H_l": [
+      {
+        "name": "NAV_GOAL(5)",
+        "kind": "NAV_TO_GOAL",
+        "trigger_color": null,
+        "goal_color": 5,
+        "godel_mdl_gain_bits": 1.765535,
+        "provenance_steps": [
+          0,
+          17
+        ]
+      }
+    ]
+  },
+  {
+    "source_level": 2,
+    "step_provenance": [
+      17,
+      29
+    ],
+    "level_actions": 12,
+    "M_l": {
+      "actor_color": 2,
+      "action_deltas": {
+        "1": [
+          -4,
+          0
+        ],
+        "2": [
+          4,
+          0
+        ],
+        "3": [
+          0,
+          -4
+        ],
+        "4": [
+          0,
+          4
+        ]
+      },
+      "wall_colors": [],
+      "pushable_colors": [],
+      "click_rules_count": 0,
+      "responsive_click_colors": [],
+      "noop_click_colors": [],
+      "hidden_registers": [],
+      "win_hypotheses": [
+        {
+          "kind": "CONTACT_GOAL",
+          "target_color": 5,
+          "requires_trigger_color": null,
+          "candidate_prereq_colors": [
+            3
+          ],
+          "confidence": 0.85
+        },
+        {
+          "kind": "CLEAR_COLOR",
+          "target_color": 5,
+          "requires_trigger_color": null,
+          "candidate_prereq_colors": [],
+          "confidence": 0.6
+        }
+      ],
+      "retracted_rules_count": 0
+    },
+    "Phi_LOSE": {
+      "hazard_contact_colors": [
+        4
+      ],
+      "hazard_click_colors": [],
+      "hud_exhaustion_observed": false,
+      "game_over_count": 1
+    },
+    "Phi_WIN": [
+      {
+        "kind": "CONTACT_GOAL",
+        "target_color": 5,
+        "requires_trigger_color": null,
+        "confidence": 0.85
+      },
+      {
+        "kind": "CLEAR_COLOR",
+        "target_color": 5,
+        "requires_trigger_color": null,
+        "confidence": 0.6
+      }
+    ],
+    "H_l": [
+      {
+        "name": "NAV_GOAL(5)",
+        "kind": "NAV_TO_GOAL",
+        "trigger_color": null,
+        "goal_color": 5,
+        "godel_mdl_gain_bits": 1.765535,
+        "provenance_steps": [
+          0,
+          17
+        ]
+      }
+    ]
+  },
+  {
+    "source_level": 3,
+    "step_provenance": [
+      29,
+      43
+    ],
+    "level_actions": 14,
+    "M_l": {
+      "actor_color": 2,
+      "action_deltas": {
+        "1": [
+          -4,
+          0
+        ],
+        "2": [
+          4,
+          0
+        ],
+        "3": [
+          0,
+          -4
+        ],
+        "4": [
+          0,
+          4
+        ]
+      },
+      "wall_colors": [],
+      "pushable_colors": [],
+      "click_rules_count": 0,
+      "responsive_click_colors": [],
+      "noop_click_colors": [],
+      "hidden_registers": [],
+      "win_hypotheses": [
+        {
+          "kind": "CONTACT_GOAL",
+          "target_color": 5,
+          "requires_trigger_color": null,
+          "candidate_prereq_colors": [
+            3
+          ],
+          "confidence": 0.85
+        },
+        {
+          "kind": "CLEAR_COLOR",
+          "target_color": 5,
+          "requires_trigger_color": null,
+          "candidate_prereq_colors": [],
+          "confidence": 0.6
+        }
+      ],
+      "retracted_rules_count": 0
+    },
+    "Phi_LOSE": {
+      "hazard_contact_colors": [
+        4
+      ],
+      "hazard_click_colors": [],
+      "hud_exhaustion_observed": false,
+      "game_over_count": 1
+    },
+    "Phi_WIN": [
+      {
+        "kind": "CONTACT_GOAL",
+        "target_color": 5,
+        "requires_trigger_color": null,
+        "confidence": 0.85
+      },
+      {
+        "kind": "CLEAR_COLOR",
+        "target_color": 5,
+        "requires_trigger_color": null,
+        "confidence": 0.6
+      }
+    ],
+    "H_l": [
+      {
+        "name": "NAV_GOAL(5)",
+        "kind": "NAV_TO_GOAL",
+        "trigger_color": null,
+        "goal_color": 5,
+        "godel_mdl_gain_bits": 1.765535,
+        "provenance_steps": [
+          0,
+          17
+        ]
+      }
+    ]
+  }
+]
+
+  [B] DEV_ARC3 Seed 71 Full_OMM_RSI episodes with completed Level >= 1 (anonymous episode_idx):
+  -- episode_idx=0, levels_completed=1, rhae=0.001425, dyn_acc=0.764198:
+[
+  {
+    "source_level": 1,
+    "step_provenance": [
+      0,
+      1413
+    ],
+    "level_actions": 1413,
+    "M_l": {
+      "actor_color": 0,
+      "action_deltas": {
+        "1": [
+          -3,
+          0
+        ],
+        "2": [
+          3,
+          0
+        ],
+        "3": [
+          0,
+          -3
+        ],
+        "4": [
+          0,
+          3
+        ]
+      },
+      "wall_colors": [
+        9
+      ],
+      "pushable_colors": [
+        4,
+        5,
+        10,
+        11
+      ],
+      "click_rules_count": 17,
+      "responsive_click_colors": [],
+      "noop_click_colors": [
+        4,
+        5,
+        10,
+        11
+      ],
+      "hidden_registers": [],
+      "win_hypotheses": [
+        {
+          "kind": "CONTACT_GOAL",
+          "target_color": 9,
+          "requires_trigger_color": null,
+          "candidate_prereq_colors": [
+            0
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "retracted_rules_count": 0
+    },
+    "Phi_LOSE": {
+      "hazard_contact_colors": [],
+      "hazard_click_colors": [],
+      "hud_exhaustion_observed": true,
+      "game_over_count": 20
+    },
+    "Phi_WIN": [
+      {
+        "kind": "CONTACT_GOAL",
+        "target_color": 9,
+        "requires_trigger_color": null,
+        "confidence": 0.85
+      }
+    ],
+    "H_l": [
+      {
+        "name": "NAV_GOAL(9)",
+        "kind": "NAV_TO_GOAL",
+        "trigger_color": null,
+        "goal_color": 9,
+        "godel_mdl_gain_bits": 1.584963,
+        "provenance_steps": [
+          0,
+          1413
+        ]
+      }
+    ]
+  }
+]
+  -- episode_idx=4, levels_completed=1, rhae=0.182513, dyn_acc=0.337517:
+[
+  {
+    "source_level": 1,
+    "step_provenance": [
+      0,
+      101
+    ],
+    "level_actions": 101,
+    "M_l": {
+      "actor_color": null,
+      "action_deltas": {},
+      "wall_colors": [],
+      "pushable_colors": [],
+      "click_rules_count": 10,
+      "responsive_click_colors": [
+        1,
+        5,
+        9,
+        10
+      ],
+      "noop_click_colors": [],
+      "hidden_registers": [],
+      "win_hypotheses": [
+        {
+          "kind": "CLICK_TARGET",
+          "target_color": 1,
+          "requires_trigger_color": null,
+          "candidate_prereq_colors": [],
+          "confidence": 0.7
+        }
+      ],
+      "retracted_rules_count": 0
+    },
+    "Phi_LOSE": {
+      "hazard_contact_colors": [],
+      "hazard_click_colors": [],
+      "hud_exhaustion_observed": true,
+      "game_over_count": 1
+    },
+    "Phi_WIN": [
+      {
+        "kind": "CLICK_TARGET",
+        "target_color": 1,
+        "requires_trigger_color": null,
+        "confidence": 0.7
+      }
+    ],
+    "H_l": [
+      {
+        "name": "CLICK_GOAL(1)",
+        "kind": "CLICK_CLASS_GOAL",
+        "trigger_color": null,
+        "goal_color": 1,
+        "godel_mdl_gain_bits": 1.613817,
+        "provenance_steps": [
+          0,
+          101
+        ]
+      }
+    ]
+  }
+]
+  -- episode_idx=7, levels_completed=1, rhae=0.000549, dyn_acc=0.654905:
+[
+  {
+    "source_level": 1,
+    "step_provenance": [
+      0,
+      1423
+    ],
+    "level_actions": 1423,
+    "M_l": {
+      "actor_color": null,
+      "action_deltas": {},
+      "wall_colors": [],
+      "pushable_colors": [],
+      "click_rules_count": 25,
+      "responsive_click_colors": [
+        2,
+        3,
+        4,
+        5,
+        11,
+        13,
+        14
+      ],
+      "noop_click_colors": [],
+      "hidden_registers": [],
+      "win_hypotheses": [
+        {
+          "kind": "CLICK_TARGET",
+          "target_color": 4,
+          "requires_trigger_color": null,
+          "candidate_prereq_colors": [],
+          "confidence": 0.7
+        },
+        {
+          "kind": "CLEAR_COLOR",
+          "target_color": 13,
+          "requires_trigger_color": null,
+          "candidate_prereq_colors": [],
+          "confidence": 0.6
+        }
+      ],
+      "retracted_rules_count": 0
+    },
+    "Phi_LOSE": {
+      "hazard_contact_colors": [],
+      "hazard_click_colors": [],
+      "hud_exhaustion_observed": true,
+      "game_over_count": 27
+    },
+    "Phi_WIN": [
+      {
+        "kind": "CLICK_TARGET",
+        "target_color": 4,
+        "requires_trigger_color": null,
+        "confidence": 0.7
+      },
+      {
+        "kind": "CLEAR_COLOR",
+        "target_color": 13,
+        "requires_trigger_color": null,
+        "confidence": 0.6
+      }
+    ],
+    "H_l": [
+      {
+        "name": "CLICK_GOAL(4)",
+        "kind": "CLICK_CLASS_GOAL",
+        "trigger_color": null,
+        "goal_color": 4,
+        "godel_mdl_gain_bits": 1.585977,
+        "provenance_steps": [
+          0,
+          1423
+        ]
+      }
+    ]
+  }
+]
+
+7. RAW RESULT OF check_confirm_preconditions_07 (WITHOUT --i-acknowledge-single-shot-exam-arc3)
+-----------------------------------------------------------------------------------------------
+{
+  "allowed": false,
+  "reasons": [
+    "Missing explicit flag --i-acknowledge-single-shot-exam-arc3",
+    "Seed 71 fails §5B: full_omm_rsi_rhae 0.0184 < 4.50",
+    "Seed 71 fails §5B: full_omm_rsi_rhae - a1_omm_norsi_rhae = 0.0000 < 1.00",
+    "Seed 72 fails §5B: full_omm_rsi_rhae 0.0415 < 4.50",
+    "Seed 72 fails §5B: full_omm_rsi_rhae - a1_omm_norsi_rhae = 0.0000 < 1.00"
+  ]
+}
+
