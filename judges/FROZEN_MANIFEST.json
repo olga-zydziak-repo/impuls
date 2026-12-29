@@ -68,6 +68,18 @@
     "judges/judge_06_hoops.py": {
       "sha256_lf": "1eeb00c7573b712e11dfa4824a3e5b88017b0e3d7571aee0e4d30a3a34eb46e9",
       "size_lf_bytes": 47860
+    },
+    "judges/arc3_broker.py": {
+      "sha256_lf": "f75214a1b29034df592216521a39ba17c708677e9850124e8c2b71f6d98d8555",
+      "size_lf_bytes": 24561
+    },
+    "judges/arc3_synth_moore.py": {
+      "sha256_lf": "5d80e0e14909915b4b1e19e905eff9206da526074429931694f9f94014915ceb",
+      "size_lf_bytes": 8098
+    },
+    "judges/judge_07_arc3.py": {
+      "sha256_lf": "2e8c8b041460cc4d5016bf97196019d27fcca87b502c4cdf9acb0b0e3975c407",
+      "size_lf_bytes": 65933
     }
   },
   "frozen_artifacts": {

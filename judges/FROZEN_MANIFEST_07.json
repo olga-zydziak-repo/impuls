@@ -1,0 +1,38 @@
+{
+  "schema": "ARC3_07_FROZEN_MANIFEST_V1",
+  "contract": "docs/legs/PRE_07_ARC3_OMM.md",
+  "contract_version": "v1.0",
+  "frozen_utc": "2026-12-29T01:39:11.033815Z",
+  "frozen_files": {
+    "judges/arc3_07_splits.json": {
+      "sha256": "f8c41f4b9e1c66f4fb94272e5fc40719597dc2144e710c7c4a5671060c209001",
+      "size_bytes": 1016,
+      "hash_mode": "lf"
+    },
+    "judges/arc3_broker.py": {
+      "sha256": "f75214a1b29034df592216521a39ba17c708677e9850124e8c2b71f6d98d8555",
+      "size_bytes": 24561,
+      "hash_mode": "lf"
+    },
+    "judges/arc3_synth_moore.py": {
+      "sha256": "5d80e0e14909915b4b1e19e905eff9206da526074429931694f9f94014915ceb",
+      "size_bytes": 8098,
+      "hash_mode": "lf"
+    },
+    "judges/judge_07_arc3.py": {
+      "sha256": "2e8c8b041460cc4d5016bf97196019d27fcca87b502c4cdf9acb0b0e3975c407",
+      "size_bytes": 65933,
+      "hash_mode": "lf"
+    },
+    "tests/test_arc3_07_guards.py": {
+      "sha256": "c02f1b4e41a08afc258dcda028732a8dd2f7a6e56a4d3b569e08236ed6cf0b75",
+      "size_bytes": 15939,
+      "hash_mode": "lf"
+    },
+    "artifacts/s0_noga07_calibration.json": {
+      "sha256": "e01bc623baf1c5151b8d6a3b81c686b353443a09d9b8c02e85d2cd2d00294817",
+      "size_bytes": 30680,
+      "hash_mode": "lf"
+    }
+  }
+}
